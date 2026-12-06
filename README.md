@@ -124,7 +124,7 @@ Each run writes tables and figures to `output/` (not tracked), the two maps to `
 | [`data/`](data/) | Input data, province boundaries, and the generated dashboard data |
 | [`maps/`](maps/) | K-Means and Ward.D2 maps for `k = 2` (English `map_*`, Indonesian `peta_*`) |
 | [`tests/check_data.py`](tests/check_data.py) | Consistency check for the data and the dashboard |
-| [`CHANGELOG.md`](CHANGELOG.md) | Version history |
+| [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) | Commit-by-commit change history |
 
 ## Limitations
 
