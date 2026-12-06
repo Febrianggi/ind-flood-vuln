@@ -6,7 +6,14 @@ Riwayat perubahan per commit beserta daftar berkas yang berubah di repositori in
 
 Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
-## 2026-12-06 — Pembaruan latar hero dasbor, tombol tema beranimasi, dan overlay landmark interaktif di atas peta
+## 2026-12-06 — Menambahkan kredit kontributor proyek dan melengkapi kode commit catatan perubahan
+
+- **Ringkasan:** Menambahkan trailer co-author untuk mencantumkan kontributor proyek pada GitHub serta melengkapi kode commit `c6c08b7` pada kedua catatan perubahan.
+- **Berkas berubah (2):**
+  - `M` `CHANGELOG.id.md`
+  - `M` `CHANGELOG.md`
+
+## `c6c08b7` · 2026-12-06 — Pembaruan latar hero dasbor, tombol tema beranimasi, dan overlay landmark interaktif di atas peta
 
 - **Ringkasan:** Menambahkan latar hero lanskap sungai monsun yang dicerahkan dengan pudar opasitas dan gradien bertingkat sebelum konten (`dashboard/img/flood-hero-*.webp`), tipografi Archivo/Public Sans yang tegas, kapsul tombol tema bulan/matahari beranimasi, kartu sorotan landmark untuk ke-38 provinsi langsung di atas peta (`dashboard/img/landmarks/*.webp`) berdampingan dengan poligon provinsi yang tetap dapat digeser dan diklik, animasi zoom halus, reset peta saat pencarian dihapus, atribusi lisensi foto Wikimedia Commons (`data/DATA_LICENSE*.md`), serta pembaruan README dan catatan perubahan dwibahasa.
 <details>

@@ -6,7 +6,14 @@ Commit-by-commit change history and modified files in this repository (newest fi
 
 Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
-## 2026-12-06 — Upgrade dashboard hero, animated theme toggle, and interactive landmark map overlay
+## 2026-12-06 — Credit project contributors and backfill changelog commit hash
+
+- **Summary:** Added repository co-author trailers to credit project contributors on GitHub and backfilled commit `c6c08b7` into both changelogs.
+- **Changed files (2):**
+  - `M` `CHANGELOG.id.md`
+  - `M` `CHANGELOG.md`
+
+## `c6c08b7` · 2026-12-06 — Upgrade dashboard hero, animated theme toggle, and interactive landmark map overlay
 
 - **Summary:** Added a brightened, reframed monsoon river-basin hero backdrop with smooth bottom opacity fade and multi-stop transition gradient (`dashboard/img/flood-hero-*.webp`), strong Archivo/Public Sans typography, a frosted animated moon/sun theme toggle pill, an on-map province landmark spotlight overlay for all 38 provinces (`dashboard/img/landmarks/*.webp`) paired with a pannable/clickable zoomed province polygon, smooth zoom animation, search-clear map reset, Wikimedia Commons license attributions (`data/DATA_LICENSE*.md`), and updated bilingual README and changelogs.
 <details>
