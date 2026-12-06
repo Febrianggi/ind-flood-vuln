@@ -8,113 +8,330 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2314233A%27/%3E%3Cpath d=%27M6 13h20M6 19h20M6 25h20%27 stroke=%27%23B4530F%27 stroke-width=%273%27/%3E%3Cpath d=%27M6 7h12%27 stroke=%27%236C8FB3%27 stroke-width=%273%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Public+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #F2F5F7; --surface: #FFFFFF; --text: #14233A; --muted: #4E5D70; --line: #D5DDE4; --line-strong: #8796A8;
+  --bg: #F2F5F7; --page-bg: #F2F5F7; --surface: #FFFFFF; --surface-2: #E8EEF3;
+  --text: #14233A; --muted: #465568; --line: #D5DDE4; --line-strong: #8796A8;
   --accent: #0E6E87; --accent-soft: #DCEEF3; --low: #6C8FB3; --mid: #E2CF9F; --high: #B4530F; --stroke: #FFFFFF; --na: #C9D2DA;
-  --shadow: 0 1px 2px rgba(20, 35, 58, .08);
+  --shadow: 0 2px 6px rgba(20, 35, 58, .08);
+  --display: "Archivo", "Public Sans", system-ui, sans-serif;
+  --sans: "Public Sans", system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #0C1622; --surface: #132233; --text: #E6EDF3; --muted: #A8B6C6; --line: #26384D; --line-strong: #5E7189;
+  --bg: #0C1622; --page-bg: #0C1622; --surface: #132233; --surface-2: #1A2D42;
+  --text: #EDF3F8; --muted: #ADC0D3; --line: #26384D; --line-strong: #5E7189;
   --accent: #5CC4DC; --accent-soft: #163A49; --stroke: #0C1622; --na: #34465B;
   --shadow: none;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.5 "Public Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-a { color: var(--accent); }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 500 16px/1.55 var(--sans); font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 260ms ease, color 220ms ease;
+}
+a { color: var(--accent); font-weight: 600; }
 button, select, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
-header.top { border-bottom: 1px solid var(--line); background: var(--surface); }
-.top .wrap { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
-.brand { margin: 0; font-size: 1rem; font-weight: 800; letter-spacing: -.01em; }
-.brand small { display: block; font-weight: 400; color: var(--muted); font-size: .85rem; }
-.toggles { display: flex; gap: 8px; align-items: center; }
+/* Dark atmospheric hero masthead (matches biomass-paradox identity pattern) */
+.utility-dock, header.masthead {
+  color-scheme: dark;
+  --hero-bg: #0B1622;
+  --hero-text: #F4F7FA;
+  --hero-muted: #C2D0DD;
+  background: var(--hero-bg);
+  color: var(--hero-text);
+}
+.utility-dock {
+  position: relative; z-index: 20;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.topbar {
+  display: flex; gap: 16px; align-items: center; justify-content: space-between;
+  padding: 12px 0; flex-wrap: wrap;
+}
+.brand-group { display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 32px; height: 32px; flex: none; display: block; border-radius: 7px; overflow: hidden; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+.brand { display: block; margin: 0; font: 800 1.06rem/1.15 var(--display); letter-spacing: -.015em; color: var(--hero-text); }
+.brand-sub { display: block; font-weight: 600; color: var(--hero-muted); font-size: .84rem; margin-top: 2px; }
+.toggles { display: flex; gap: 10px; align-items: center; }
+
+/* Frosted rounded control pill + animated circular moon/sun toggle matching screenshot */
+.control-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 5px;
+  border-radius: 999px;
+  background: rgba(235, 236, 233, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 4px 16px rgba(6, 14, 24, 0.32);
+  backdrop-filter: blur(10px);
+  transition: background-color 280ms ease, border-color 280ms ease;
+}
+[data-theme="dark"] .control-pill {
+  background: rgba(19, 34, 51, 0.92);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.control-pill .seg {
+  display: inline-flex; border: 0; border-radius: 999px; gap: 2px; background: transparent; padding: 0;
+}
+.control-pill .seg button {
+  min-height: 44px; min-width: 44px; padding: 0 13px; border: 0; border-radius: 999px;
+  background: transparent; color: #36414C; font-weight: 700; font-size: .88rem; cursor: pointer;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+.control-pill .seg button:hover { background: rgba(20, 35, 58, 0.08); color: #14233A; }
+.control-pill .seg button[aria-pressed="true"] {
+  background: #14233A; color: #FFFFFF; font-weight: 800;
+}
+[data-theme="dark"] .control-pill .seg button { color: #BAC7D6; }
+[data-theme="dark"] .control-pill .seg button:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+[data-theme="dark"] .control-pill .seg button[aria-pressed="true"] { background: #EDF3F8; color: #0C1622; }
+
+.theme-btn {
+  position: relative; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 35, 58, 0.16);
+  background: rgba(20, 35, 58, 0.055);
+  color: #1D252C;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.theme-btn:hover { background: rgba(20, 35, 58, 0.11); transform: scale(1.06); }
+.theme-btn:active { transform: scale(0.94); }
+[data-theme="dark"] .theme-btn {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F4F7FA;
+}
+[data-theme="dark"] .theme-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.theme-btn::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  border: 2px solid currentColor; opacity: 0; pointer-events: none;
+}
+.theme-btn.is-animating::after { animation: theme-ripple 460ms ease-out; }
+@keyframes theme-ripple {
+  0% { transform: scale(0.75); opacity: 0.5; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+.theme-icons { position: relative; width: 22px; height: 22px; display: block; }
+.theme-icons svg {
+  position: absolute; inset: 0; width: 22px; height: 22px;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 240ms ease;
+}
+.theme-icons .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-icons .icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.42); }
+[data-theme="dark"] .theme-icons .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.42); }
+[data-theme="dark"] .theme-icons .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+
+/* Masthead with atmospheric photo + bottom opacity fade + transition gradient */
+header.masthead {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: var(--page-bg); transition: background-color 260ms ease;
+}
+header.masthead::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(95deg, rgba(9, 19, 30, 0.64) 0%, rgba(9, 19, 30, 0.36) 46%, rgba(9, 19, 30, 0.10) 78%, rgba(9, 19, 30, 0.04) 100%),
+    linear-gradient(180deg, rgba(9, 19, 30, 0.24) 0%, rgba(9, 19, 30, 0.04) 44%, rgba(9, 19, 30, 0) 78%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
+}
+header.masthead::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 124px; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(242, 245, 247, 0) 0%, var(--page-bg) 100%);
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--page-bg) 28%, transparent) 38%, color-mix(in srgb, var(--page-bg) 74%, transparent) 72%, var(--page-bg) 100%);
+  transition: background 260ms ease;
+}
+[data-theme="dark"] header.masthead::after {
+  background: linear-gradient(180deg, rgba(12, 22, 34, 0) 0%, var(--page-bg) 100%);
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--page-bg) 32%, transparent) 38%, color-mix(in srgb, var(--page-bg) 78%, transparent) 72%, var(--page-bg) 100%);
+}
+.mast-photo {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 54%; opacity: 1;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0, 0, 0, 0.78) 74%, rgba(0, 0, 0, 0.28) 89%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0, 0, 0, 0.78) 74%, rgba(0, 0, 0, 0.28) 89%, transparent 100%);
+}
+header.masthead .wrap { position: relative; z-index: 1; }
+.hero { padding: 44px 0 118px; }
+.hero h1 {
+  font: 900 clamp(1.85rem, 3.6vw, 2.85rem)/1.06 var(--display);
+  letter-spacing: -.025em; margin: 0 0 12px; max-width: 24ch;
+  color: #FFFFFF; text-shadow: 0 2px 16px rgba(6, 14, 24, 0.64), 0 1px 3px rgba(6, 14, 24, 0.74);
+}
+.hero .lede {
+  margin: 0; max-width: 72ch; color: #F2F6FA; font-size: 1.02rem; font-weight: 500;
+  text-shadow: 0 1px 10px rgba(6, 14, 24, 0.72);
+}
+
+/* Standard UI controls */
 .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
-.seg button { min-height: 44px; min-width: 44px; padding: 0 14px; background: transparent; border: 0; cursor: pointer; }
+.seg button { min-height: 44px; min-width: 44px; padding: 0 14px; background: transparent; border: 0; cursor: pointer; font-weight: 700; }
 .seg button + button { border-left: 1px solid var(--line-strong); }
-.seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); font-weight: 600; }
-.icon-btn { min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 6px; background: transparent; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); font-weight: 800; }
+.icon-btn { min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 6px; background: transparent; cursor: pointer; font-weight: 700; }
 
-.intro { padding: 28px 0 8px; }
-.intro h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.1; margin: 0 0 10px; font-weight: 800; letter-spacing: -.02em; max-width: 22ch; }
-.intro p { margin: 0; max-width: 70ch; color: var(--muted); }
-
-nav.tabs { display: flex; gap: 4px; margin: 22px 0 0; border-bottom: 2px solid var(--line); overflow-x: auto; }
-nav.tabs button { min-height: 48px; padding: 0 18px; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; cursor: pointer; color: var(--muted); font-weight: 600; white-space: nowrap; }
-nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+nav.tabs { display: flex; gap: 4px; margin: 2px 0 0; border-bottom: 2px solid var(--line); overflow-x: auto; }
+nav.tabs button {
+  min-height: 48px; padding: 0 18px; background: none; border: 0; border-bottom: 3px solid transparent;
+  margin-bottom: -2px; cursor: pointer; color: var(--muted); font: 700 .96rem/1 var(--display); white-space: nowrap;
+}
+nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 800; }
 
 .panel { padding: 20px 0 40px; }
 .panel[hidden] { display: none; }
 .controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; margin-bottom: 14px; }
-.control label, .control .lbl { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-.control select, .control input[type="search"] { min-height: 44px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); min-width: 12rem; }
+.control label, .control .lbl { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+.control select, .control input[type="search"] {
+  min-height: 44px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 6px;
+  background: var(--surface); min-width: 12rem; font-weight: 600;
+}
+.picker-wrap { position: relative; display: inline-flex; align-items: center; }
+.picker-wrap input[type="search"] { padding-right: 44px; min-width: 16.5rem; }
+#picker::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.clear-btn {
+  position: absolute; right: 0; top: 0; width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+  border: 0; background: transparent; color: var(--muted); font-size: 1.25rem; line-height: 1; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; border-radius: 0 6px 6px 0;
+}
+.clear-btn:hover { color: var(--text); }
+.clear-btn[hidden] { display: none; }
 .kbtns button { min-width: 44px; }
 
 .grid-map { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; box-shadow: var(--shadow); }
-.card h3 { margin: 0 0 4px; font-size: 1rem; }
-.card .sub { margin: 0 0 12px; color: var(--muted); font-size: .88rem; }
-.mapbox { position: relative; }
-#map { width: 100%; height: auto; display: block; }
-#map path { stroke: var(--stroke); stroke-width: calc(.6px * var(--sw, 1)); cursor: pointer; transition: opacity .15s; }
-#map path:hover, #map path:focus-visible { stroke: var(--text); stroke-width: calc(1.6px * var(--sw, 1)); outline: none; }
-#map path.sel { stroke: var(--text); stroke-width: calc(2.4px * var(--sw, 1)); }
+.map-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 4px; font: 800 1.06rem/1.25 var(--display); letter-spacing: -.01em; }
+.card .sub { margin: 0 0 12px; color: var(--muted); font-size: .88rem; font-weight: 500; }
+.mapbox {
+  position: relative; border-radius: 8px; overflow: hidden;
+  background: var(--surface-2); border: 1px solid var(--line);
+}
+.mapbox.has-spot { height: 500px; }
+.map-stage { position: relative; width: 100%; height: 100%; }
+#map { width: 100%; height: auto; display: block; aspect-ratio: 940 / 360; }
+.mapbox.has-spot #map { height: 100%; aspect-ratio: auto; }
+#map path { stroke: var(--stroke); stroke-width: calc(.6px * var(--sw, 1)); cursor: pointer; transition: opacity .18s, fill .18s; }
+#map path:hover, #map path:focus-visible { stroke: var(--text); stroke-width: calc(1.7px * var(--sw, 1)); outline: none; }
+#map path.sel { stroke: var(--text); stroke-width: calc(2.5px * var(--sw, 1)); }
 #map.dim path:not(.sel) { opacity: .45; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: .88rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: .88rem; font-weight: 600; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid var(--line-strong); }
-.tip { position: absolute; pointer-events: none; background: var(--text); color: var(--bg); padding: 6px 10px; border-radius: 6px; font-size: .85rem; max-width: 240px; transform: translate(-50%, calc(-100% - 12px)); white-space: nowrap; }
+.tip { position: absolute; z-index: 12; pointer-events: none; background: var(--text); color: var(--bg); padding: 6px 10px; border-radius: 6px; font-size: .85rem; max-width: 240px; transform: translate(-50%, calc(-100% - 12px)); white-space: nowrap; font-weight: 600; }
 .tip[hidden] { display: none; }
-.note { font-size: .85rem; color: var(--muted); margin: 10px 0 0; }
+.note { font-size: .85rem; color: var(--muted); margin: 10px 0 0; font-weight: 500; }
+.map-hint {
+  position: absolute; right: 10px; bottom: 10px; z-index: 7; pointer-events: none;
+  padding: 5px 11px; border-radius: 999px; font-size: .78rem; font-weight: 700;
+  background: rgba(255, 255, 255, 0.92); color: #1B2836;
+  border: 1px solid var(--line-strong); backdrop-filter: blur(8px);
+}
+[data-theme="dark"] .map-hint { background: rgba(16, 24, 33, 0.90); color: #E2E9F0; }
+.map-hint[hidden] { display: none; }
 
-.insp h3 { font-size: 1.35rem; margin: 0; letter-spacing: -.01em; }
+/* On-map Province Landmark Overlay docked beside the live zoomed polygon */
+.spot-overlay {
+  position: absolute; top: 12px; left: 12px; bottom: 12px; z-index: 6;
+  width: min(352px, 46%); display: flex; flex-direction: column;
+  background: rgba(255, 255, 255, 0.94); color: var(--text);
+  border: 1px solid var(--line-strong); border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(9, 19, 30, 0.22);
+  backdrop-filter: blur(12px); overflow: hidden;
+}
+[data-theme="dark"] .spot-overlay {
+  background: rgba(20, 27, 35, 0.93);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+.spot-overlay[hidden] { display: none; }
+.spot-overlay.is-open { animation: spot-in 280ms var(--ease); }
+@keyframes spot-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.spot-photo {
+  margin: 0; position: relative; flex: none; aspect-ratio: 16 / 8.2;
+  overflow: hidden; background: var(--surface-2); border-bottom: 1px solid var(--line);
+}
+.spot-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spot-close {
+  position: absolute; top: 8px; right: 8px; z-index: 2;
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(11, 22, 34, 0.68);
+  color: #FFFFFF; backdrop-filter: blur(6px); font-size: 1.35rem; line-height: 1;
+  font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: background-color 180ms ease;
+}
+.spot-close:hover { background: rgba(11, 22, 34, 0.88); }
+.spot-photo figcaption {
+  position: absolute; inset: auto 0 0 0; padding: 26px 12px 9px;
+  background: linear-gradient(180deg, rgba(11, 22, 34, 0) 0%, rgba(11, 22, 34, 0.86) 100%);
+  color: #FFFFFF; font: 700 .84rem/1.25 var(--sans);
+}
+.spot-body {
+  flex: 1 1 auto; overflow-y: auto; padding: 10px 13px 10px;
+  display: flex; flex-direction: column; gap: 5px; min-height: 0;
+}
+.spot-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.spot-eyebrow { font: 800 .72rem/1 var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.spot-meta-row .badge { font-size: .75rem; padding: 2px 7px; }
+.spot-body h3 { font: 900 1.2rem/1.15 var(--display); letter-spacing: -.02em; margin: 0; }
+.spot-desc { margin: 0; font-size: .82rem; line-height: 1.42; color: var(--text); }
+.spot-stats {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px;
+  font-size: .78rem; color: var(--muted); padding-top: 2px;
+}
+.spot-stats b { color: var(--text); font-weight: 800; }
+.spot-credit { margin: auto 0 0; padding-top: 5px; border-top: 1px solid var(--line); font-size: .72rem; line-height: 1.3; color: var(--muted); }
+
+.insp h3 { font: 800 1.42rem/1.15 var(--display); margin: 0; letter-spacing: -.02em; }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
-.badge { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; font-weight: 700; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; background: var(--surface); }
 .badge i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 .gauge { margin: 6px 0 16px; }
 .gauge svg { width: 100%; height: 56px; display: block; }
-.gauge .cap { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); }
+.gauge .cap { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); font-weight: 600; }
 table.kv { width: 100%; border-collapse: collapse; font-size: .9rem; }
-table.kv td { padding: 5px 0; border-bottom: 1px solid var(--line); }
-table.kv td:nth-child(2), table.kv td:nth-child(3) { text-align: right; }
-table.kv td:nth-child(3) { color: var(--muted); width: 4.5rem; font-size: .82rem; }
+table.kv td { padding: 6px 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+table.kv td:nth-child(2) { text-align: right; font-weight: 700; }
+table.kv td:nth-child(3) { text-align: right; color: var(--muted); width: 4.5rem; font-size: .82rem; font-weight: 600; }
 .zprof { margin-top: 14px; }
 .zprof svg { width: 100%; display: block; }
-.empty { color: var(--muted); }
+.empty { color: var(--muted); font-weight: 500; }
 
 .grid-2 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 #scatter, #curve { width: 100%; height: auto; display: block; }
 #scatter circle { cursor: pointer; stroke: var(--surface); stroke-width: 1; }
 #scatter circle.sel { stroke: var(--text); stroke-width: 2.5; }
-.axis text, .lab { fill: var(--muted); font-size: 11px; }
+.axis text, .lab { fill: var(--muted); font-size: 11px; font-weight: 600; }
 .axis line, .axis path { stroke: var(--line-strong); }
-.check { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
+.check { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 600; }
 .check input { width: 20px; height: 20px; accent-color: var(--accent); }
 
 table.data { width: 100%; border-collapse: collapse; font-size: .9rem; }
-table.data th, table.data td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
-table.data th:first-child, table.data td:first-child { text-align: left; }
+table.data th, table.data td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-weight: 500; }
+table.data th:first-child, table.data td:first-child { text-align: left; font-weight: 700; }
 table.data th { position: sticky; top: 0; background: var(--surface); }
-table.data th button { background: none; border: 0; padding: 4px 0; cursor: pointer; font-weight: 600; text-align: inherit; min-height: 36px; }
+table.data th button { background: none; border: 0; padding: 4px 0; cursor: pointer; font-weight: 800; text-align: inherit; min-height: 36px; }
 table.data tbody tr { cursor: pointer; }
 table.data tbody tr:hover, table.data tbody tr.sel { background: var(--accent-soft); }
 .tablewrap { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .cell-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
 .xtab { border-collapse: collapse; font-size: .9rem; }
-.xtab th, .xtab td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; }
+.xtab th, .xtab td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; font-weight: 600; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
 .stats div { border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; }
-.stats b { display: block; font-size: 1.3rem; }
-.stats span { font-size: .82rem; color: var(--muted); }
+.stats b { display: block; font: 800 1.35rem/1.2 var(--display); }
+.stats span { font-size: .82rem; color: var(--muted); font-weight: 600; }
 
-.state { padding: 60px 0; text-align: center; color: var(--muted); }
-.state.err { color: var(--text); font-weight: 600; }
+.state { padding: 60px 0; text-align: center; color: var(--muted); font-weight: 600; }
+.state.err { color: var(--text); font-weight: 700; }
 footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--muted); font-size: .88rem; }
 footer p { max-width: 80ch; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -122,41 +339,85 @@ footer p { max-width: 80ch; }
 @media (max-width: 960px) {
   .grid-map, .grid-2 { grid-template-columns: 1fr; }
 }
-.zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; }
-.zoom button { width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); cursor: pointer; font-size: 1.2rem; line-height: 1; }
+@media (max-width: 820px) {
+  .mapbox.has-spot { height: auto; display: flex; flex-direction: column; }
+  .spot-overlay {
+    position: static; width: 100%; max-height: none; border: 0;
+    border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none;
+  }
+  .mapbox.has-spot .map-stage { height: auto; }
+  .mapbox.has-spot #map { height: 290px; aspect-ratio: auto; }
+  .mapbox.has-spot .map-hint {
+    position: static; border-radius: 0; border: 0;
+    border-top: 1px solid var(--line); text-align: center; pointer-events: auto;
+  }
+}
+.zoom { position: absolute; right: 10px; top: 10px; z-index: 8; display: flex; flex-direction: column; gap: 6px; }
+.zoom button { width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); cursor: pointer; font-size: 1.2rem; line-height: 1; font-weight: 800; }
 #map.grab { cursor: grab; touch-action: none; }
 #map.dragging, #map.dragging path { cursor: grabbing; }
 @media (max-width: 520px) {
+  .hero { padding: 28px 0 84px; }
+  header.masthead::after { height: 84px; }
   nav.tabs { flex-wrap: wrap; overflow: visible; }
-  .zoom { position: static; flex-direction: row; margin-top: 8px; }
+  .zoom { position: static; flex-direction: row; justify-content: flex-end; padding: 8px 10px; background: var(--surface); border-top: 1px solid var(--line); }
   .wrap { padding: 0 14px; }
-  .control, .control select, .control input[type="search"] { width: 100%; min-width: 0; }
+  .control, .control select, .picker-wrap, .picker-wrap input[type="search"] { width: 100%; min-width: 0; }
   .controls { gap: 12px; }
   .kbtns { display: flex; flex-wrap: wrap; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
 </style>
 </head>
 <body>
-<header class="top">
+<div class="utility-dock">
   <div class="wrap">
-    <h1 class="brand"><span data-t="brand"></span><small data-t="brandSub"></small></h1>
-    <div class="toggles">
-      <div class="seg" role="group" aria-label="Bahasa / Language">
-        <button type="button" data-lang="id" aria-pressed="true">ID</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <div class="topbar">
+      <div class="brand-group">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14233A"/><path d="M6 13h20M6 19h20M6 25h20" stroke="#B4530F" stroke-width="3"/><path d="M6 7h12" stroke="#6C8FB3" stroke-width="3"/></svg>
+        <div class="brand-text">
+          <span class="brand" data-t="brand"></span>
+          <small class="brand-sub" data-t="brandSub"></small>
+        </div>
       </div>
-      <button type="button" class="icon-btn" id="theme" aria-pressed="false" data-t="themeDark"></button>
+      <div class="toggles">
+        <div class="control-pill">
+          <div class="seg" role="group" aria-label="Bahasa / Language">
+            <button type="button" data-lang="id" aria-pressed="true">ID</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="theme-btn" id="theme" aria-pressed="false" aria-label="Mode gelap">
+            <span class="theme-icons" aria-hidden="true">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z"/>
+              </svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4.2"/>
+                <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="masthead">
+  <img class="mast-photo" src="img/flood-hero-1280.webp"
+    srcset="img/flood-hero-768.webp 768w, img/flood-hero-1280.webp 1280w, img/flood-hero-1920.webp 1920w"
+    sizes="100vw" width="1920" height="860" alt="" decoding="async">
+  <div class="wrap">
+    <div class="hero">
+      <h1 data-t="headline"></h1>
+      <p class="lede" data-t="lede"></p>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="intro">
-    <h2 data-t="headline"></h2>
-    <p data-t="lede"></p>
-  </section>
-
   <div id="state" class="state" role="status" data-t="loading"></div>
 
   <div id="app" hidden>
@@ -181,32 +442,41 @@ footer p { max-width: 80ch; }
       </div>
       <div class="control">
         <label for="picker" data-t="pick"></label>
-        <input type="search" id="picker" list="provlist" autocomplete="off">
+        <div class="picker-wrap">
+          <input type="search" id="picker" list="provlist" autocomplete="off">
+          <button type="button" class="clear-btn" id="clear-picker" data-t-aria="clearPick" hidden>&times;</button>
+        </div>
         <datalist id="provlist"></datalist>
       </div>
     </div>
 
     <section class="panel" id="p-map" role="tabpanel" aria-labelledby="t-map">
       <div class="grid-map">
-        <div class="card">
-          <div class="controls" style="margin-bottom:8px">
-            <div class="control">
-              <label for="colorby" data-t="colorBy"></label>
-              <select id="colorby"></select>
+        <div class="map-col">
+          <div class="card">
+            <div class="controls" style="margin-bottom:8px">
+              <div class="control">
+                <label for="colorby" data-t="colorBy"></label>
+                <select id="colorby"></select>
+              </div>
             </div>
-          </div>
-          <div class="mapbox">
-            <svg id="map" viewBox="0 0 940 360" role="group" aria-label="Peta"></svg>
-            <div class="tip" id="tip" hidden></div>
-            <div class="zoom" role="group" id="zoomgrp">
-              <button type="button" id="zin" data-t-aria="zoomIn">+</button>
-              <button type="button" id="zout" data-t-aria="zoomOut">&minus;</button>
-              <button type="button" id="zreset" data-t-aria="zoomReset">&#8634;</button>
+            <div class="mapbox">
+              <aside class="spot-overlay" id="spot-overlay" hidden aria-live="polite"></aside>
+              <div class="map-stage">
+                <svg id="map" viewBox="0 0 940 360" role="group" aria-label="Peta"></svg>
+                <div class="tip" id="tip" hidden></div>
+                <div class="zoom" role="group" id="zoomgrp">
+                  <button type="button" id="zin" data-t-aria="zoomIn">+</button>
+                  <button type="button" id="zout" data-t-aria="zoomOut">&minus;</button>
+                  <button type="button" id="zreset" data-t-aria="zoomReset">&#8634;</button>
+                </div>
+                <div class="map-hint" id="map-hint" hidden></div>
+              </div>
             </div>
+            <div class="legend" id="legend"></div>
+            <p class="note" id="mapnote"></p>
+            <p class="note" data-t="zoomHint"></p>
           </div>
-          <div class="legend" id="legend"></div>
-          <p class="note" id="mapnote"></p>
-          <p class="note" data-t="zoomHint"></p>
         </div>
         <aside class="card insp" id="insp" aria-live="polite"></aside>
       </div>
@@ -272,21 +542,23 @@ footer p { max-width: 80ch; }
 <footer>
   <div class="wrap">
     <p data-t="foot1"></p>
-    <p><span data-t="foot2"></span> <a href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces" data-t="geoLink"></a> (CC BY 4.0).</p>
+    <p><span data-t="foot2"></span> <a href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces" data-t="geoLink"></a> (CC BY 4.0). <span data-t="footPhotos"></span></p>
     <p><a href="https://github.com/Febrianggi/ind-flood-vuln" data-t="repoLink"></a></p>
   </div>
 </footer>
 
 <script>
+const PROV_META = {"Aceh":{"slug":"aceh","lm":{"id":"Masjid Raya Baiturrahman","en":"Baiturrahman Grand Mosque"},"desc":{"id":"Berada di ujung barat Sumatra dengan bentang pesisir Samudra Hindia dan lembah sungai yang bermuara dari pegunungan Bukit Barisan.","en":"Located at Sumatra's westernmost tip, combining Indian Ocean coastlines with alluvial river valleys draining from the Bukit Barisan range."},"author":"Si_Gam","license":"CC BY-SA 3.0"},"Sumatera Utara":{"slug":"sumatera-utara","lm":{"id":"Danau Toba","en":"Lake Toba"},"desc":{"id":"Membentang dari dataran tinggi kaldera Danau Toba hingga dataran rendah pesisir timur yang dialiri sungai-sungai besar.","en":"Stretches from the Lake Toba caldera highlands down to broad eastern coastal plains crossed by major river basins."},"author":"Bisajunisa","license":"CC BY-SA 4.0"},"Sumatera Barat":{"slug":"sumatera-barat","lm":{"id":"Jam Gadang Bukittinggi","en":"Jam Gadang Clock Tower"},"desc":{"id":"Didominasi lereng curam Bukit Barisan, ngarai vulkanik, dan wilayah pesisir barat yang menghadap langsung ke Samudra Hindia.","en":"Shaped by steep Bukit Barisan slopes, volcanic canyons, and narrow western lowlands facing the Indian Ocean."},"author":"Crisco 1492","license":"CC BY-SA 4.0"},"Riau":{"slug":"riau","lm":{"id":"Istana Siak Sri Indrapura","en":"Siak Sri Indrapura Palace"},"desc":{"id":"Memiliki dataran aluvial luas serta sistem empat sungai besar (Siak, Rokan, Kampar, Indragiri) di pantai timur Sumatra.","en":"Characterized by wide alluvial lowlands and four major river basins (Siak, Rokan, Kampar, Indragiri) across eastern Sumatra."},"author":"Wagino 20100516","license":"CC BY-SA 3.0"},"Jambi":{"slug":"jambi","lm":{"id":"Candi Muaro Jambi","en":"Muaro Jambi Temple Compound"},"desc":{"id":"Dialiri Daerah Aliran Sungai Batanghari yang membentang dari pegunungan Kerinci di barat hingga rawa pesisir timur.","en":"Traversed by the Batanghari River basin from the western Kerinci highlands to low-lying eastern coastal peatlands."},"author":"Rd ramadrian","license":"CC BY-SA 4.0"},"Sumatera Selatan":{"slug":"sumatera-selatan","lm":{"id":"Jembatan Ampera","en":"Ampera Bridge"},"desc":{"id":"Berpusat di sekitar lembah Sungai Musi yang datar dan daerah pasang surut di bagian timur Sumatra.","en":"Centered around the broad Musi River floodplain and tidal lowlands across southeastern Sumatra."},"author":"Gunawan Kartapranata","license":"CC BY-SA 3.0"},"Bengkulu":{"slug":"bengkulu","lm":{"id":"Benteng Marlborough","en":"Fort Marlborough"},"desc":{"id":"Berupa jalur pesisir memanjang di kaki Bukit Barisan dengan sungai-sungai bergradien curam menuju Samudra Hindia.","en":"Forms a narrow coastal strip along the western flank of the Bukit Barisan range with steep rivers draining into the Indian Ocean."},"author":"Crisco 1492","license":"CC BY-SA 4.0"},"Lampung":{"slug":"lampung","lm":{"id":"Menara Siger Bakauheni","en":"Siger Tower"},"desc":{"id":"Terletak di ujung tenggara Sumatra dengan kombinasi perbukitan barat, dataran aluvial tengah, dan pesisir Selat Sunda.","en":"Occupies the southeastern tip of Sumatra, combining western hills, central alluvial plains, and Sunda Strait coastlines."},"author":"Sakurai Midori","license":"CC0"},"Kepulauan Bangka Belitung":{"slug":"bangka-belitung","lm":{"id":"Mercusuar Pulau Lengkuas","en":"Lengkuas Island Lighthouse"},"desc":{"id":"Wilayah kepulauan dataran rendah berbukit granit di timur Sumatra dengan aliran sungai pendek menuju Laut Natuna Selatan.","en":"A low-lying island province east of Sumatra featuring granite outcrops and short coastal watersheds."},"author":"Ayufib","license":"CC BY-SA 4.0"},"Kepulauan Riau":{"slug":"kepulauan-riau","lm":{"id":"Jembatan Barelang Batam","en":"Barelang Bridge"},"desc":{"id":"Provinsi maritim yang terdiri atas ribuan pulau kecil dengan dataran daratan terbatas dan kepadatan terpusat di Batam serta Bintan.","en":"An archipelagic province of small islands where population is concentrated on Batam and Bintan across modest land area."},"author":"toffeespin from Singapore, Singapore","license":"CC BY 2.0"},"DKI Jakarta":{"slug":"dki-jakarta","lm":{"id":"Kawasan Monumen Nasional (Monas) & Jakarta","en":"National Monument (Monas) & Jakarta Skyline"},"desc":{"id":"Dataran rendah delta di muara Sungai Ciliwung dan 12 sungai lain dengan kepadatan penduduk tertinggi di Indonesia.","en":"A dense deltaic lowland at the mouth of the Ciliwung and twelve other rivers, recording Indonesia's highest population density."},"author":"Gunawan Kartapranata","license":"CC BY-SA 3.0"},"Jawa Barat":{"slug":"jawa-barat","lm":{"id":"Gedung Sate Bandung","en":"Gedung Sate"},"desc":{"id":"Wilayah padat penduduk dengan cekungan pegunungan di tengah dan dataran banjir aluvial di pantai utara (Pantura).","en":"Densely populated province pairing central volcanic highlands with broad northern alluvial floodplains along the Java Sea."},"author":"Gunawan Kartapranata","license":"CC BY-SA 3.0"},"Jawa Tengah":{"slug":"jawa-tengah","lm":{"id":"Candi Borobudur","en":"Borobudur Temple"},"desc":{"id":"Memiliki dataran rendah utara dan selatan yang mengapit jalur gunung berapi tengah serta sistem sungai Bengawan Solo dan Serayu.","en":"Pairs northern and southern coastal plains flanking a central volcanic spine drained by the Bengawan Solo and Serayu basins."},"author":"Gunawan Kartapranata","license":"Public domain"},"DI Yogyakarta":{"slug":"di-yogyakarta","lm":{"id":"Tugu Yogyakarta","en":"Yogyakarta Monument"},"desc":{"id":"Terhampar dari lereng Gunung Merapi di utara melalui dataran aluvial Sungai Opak dan Progo hingga pesisir selatan.","en":"Spans from the slopes of Mount Merapi across the Opak and Progo river plains down to the southern coast."},"author":"CEphoto, Uwe Aranas","license":"CC BY-SA 3.0"},"Jawa Timur":{"slug":"jawa-timur","lm":{"id":"Gunung Bromo","en":"Mount Bromo"},"desc":{"id":"Wilayah luas yang mencakup lembah sungai Brantas dan Bengawan Solo, gugusan gunung berapi aktif, serta Pulau Madura.","en":"Expansive eastern Java landscape uniting the Brantas and lower Bengawan Solo basins, active volcanoes, and Madura Island."},"author":"Riza Nugraha ? from Utrecht, The Netherlands","license":"CC BY 2.0"},"Banten":{"slug":"banten","lm":{"id":"Masjid Agung Banten","en":"Great Mosque of Banten"},"desc":{"id":"Berada di ujung barat Pulau Jawa dengan dataran rendah utara yang padat serta wilayah berbukit di bagian selatan.","en":"Covers Java's western tip, combining densely settled northern lowlands with hillier watersheds in the south."},"author":"Firdaus31","license":"CC BY-SA 4.0"},"Bali":{"slug":"bali","lm":{"id":"Pura Ulun Danu Beratan","en":"Ulun Danu Beratan Temple"},"desc":{"id":"Pulau vulkanik dengan danau kaldera di tengah dan jaringan daerah aliran sungai pendek yang mengalir ke utara serta selatan.","en":"Volcanic island anchored by central caldera lakes feeding short radial river valleys toward northern and southern coasts."},"author":"CEphoto, Uwe Aranas","license":"CC BY-SA 3.0"},"Nusa Tenggara Barat":{"slug":"nusa-tenggara-barat","lm":{"id":"Gunung Rinjani","en":"Mount Rinjani"},"desc":{"id":"Terdiri atas Pulau Lombok dan Sumbawa yang didominasi gunung berapi Rinjani serta sabana pesisir beriklim lebih kering.","en":"Comprises Lombok and Sumbawa islands, dominated by Mount Rinjani and drier seasonal coastal plains."},"author":"Suryanata budi","license":"CC BY-SA 4.0"},"Nusa Tenggara Timur":{"slug":"nusa-tenggara-timur","lm":{"id":"Pulau Padar, Taman Nasional Komodo","en":"Padar Island, Komodo National Park"},"desc":{"id":"Provinsi kepulauan di selatan dengan topografi berbukit dan curah hujan tahunan terendah di antara seluruh provinsi.","en":"Southern archipelago of rugged islands with hilly terrain and among the lowest annual rainfall totals in Indonesia."},"author":"YUS JULIADI","license":"CC BY-SA 4.0"},"Kalimantan Barat":{"slug":"kalimantan-barat","lm":{"id":"Tugu Khatulistiwa Pontianak","en":"Equator Monument, Pontianak"},"desc":{"id":"Didominasi dataran aluvial datar sepanjang Daerah Aliran Sungai Kapuas yang melintasi garis khatulistiwa.","en":"Dominated by expansive flat floodplains along the Kapuas River basin straddling the equator."},"author":"Medelam","license":"CC BY-SA 4.0"},"Kalimantan Tengah":{"slug":"kalimantan-tengah","lm":{"id":"Taman Nasional Tanjung Puting","en":"Tanjung Puting National Park"},"desc":{"id":"Wilayah berhutan rawa gambut dan dataran rendah yang dialiri sungai-sungai besar seperti Kahayan, Kapuas, dan Barito.","en":"Low-lying peatland and rainforest province drained by major north-to-south rivers including the Kahayan and Barito."},"author":"Nanosanchez","license":"CC BY-SA 4.0"},"Kalimantan Selatan":{"slug":"kalimantan-selatan","lm":{"id":"Pemandangan Kota dan Sungai Banjarmasin","en":"Banjarmasin City & Riverfront"},"desc":{"id":"Memiliki cekungan aluvial Sungai Barito di barat dan deretan Pegunungan Meratus di sisi timur.","en":"Combines the broad lower Barito alluvial floodplain on the west with the Meratus mountain range to the east."},"author":"Halim Drone","license":"CC BY-SA 3.0"},"Kalimantan Timur":{"slug":"kalimantan-timur","lm":{"id":"Masjid Islamic Center Samarinda","en":"Samarinda Islamic Center Mosque"},"desc":{"id":"Berpusat di Daerah Aliran Sungai Mahakam dengan dataran berombak, lahan basah tengah, dan pesisir Selat Makassar.","en":"Centered on the Mahakam River basin, linking interior wetlands and undulating hills to the Makassar Strait coast."},"author":"Bloesafir Pamanjagau","license":"CC BY 3.0"},"Kalimantan Utara":{"slug":"kalimantan-utara","lm":{"id":"Islamic Center Baitul Izzah, Tarakan","en":"Islamic Center Baitul Izzah, Tarakan"},"desc":{"id":"Provinsi berpenduduk jarang di utara Kalimantan dengan kawasan hutan pegunungan pedalaman serta delta Sungai Kayan dan Sesayap.","en":"Sparsely populated northern Borneo province spanning interior mountain forests and the Kayan and Sesayap deltas."},"author":"Si Gam","license":"CC BY-SA 4.0"},"Sulawesi Utara":{"slug":"sulawesi-utara","lm":{"id":"Taman Nasional Bunaken","en":"Bunaken National Park"},"desc":{"id":"Semenanjung vulkanik memanjang di utara Sulawesi dengan garis pantai panjang dan kepulauan laut Bunaken hingga Sangihe.","en":"Narrow volcanic peninsula in northern Sulawesi bordered by coastal plains and offshore marine archipelagos."},"author":"User: (WT-shared) Jpatokal at wts wikivoyage","license":"CC BY-SA 3.0"},"Sulawesi Tengah":{"slug":"sulawesi-tengah","lm":{"id":"Danau Lindu, Taman Nasional Lore Lindu","en":"Lake Lindu, Lore Lindu National Park"},"desc":{"id":"Wilayah pegunungan berlekuk dengan lembah tektonik, Danau Poso dan Lindu, serta garis pantai teluk yang panjang.","en":"Mountainous province shaped by tectonic valleys, upland lakes such as Poso and Lindu, and deeply indented bays."},"author":"Aidenvironment, 2007","license":"CC BY-SA 2.0"},"Sulawesi Selatan":{"slug":"sulawesi-selatan","lm":{"id":"Benteng Rotterdam Makassar","en":"Fort Rotterdam"},"desc":{"id":"Mencakup dataran pertanian pesisir yang padat di sekitar Makassar serta dataran tinggi Toraja dan pegunungan Latimojong.","en":"Unites densely settled coastal lowlands around Makassar with the Toraja and Latimojong highlands."},"author":"Sanko.","license":"CC BY-SA 3.0"},"Sulawesi Tenggara":{"slug":"sulawesi-tenggara","lm":{"id":"Benteng Keraton Buton (Wolio)","en":"Buton Palace Fortress (Wolio)"},"desc":{"id":"Semenanjung dan kepulauan di tenggara Sulawesi dengan lembah Sungai Konaweha serta gugusan pulau Buton dan Wakatobi.","en":"Southeastern peninsula and island arc combining the Konaweha valley with Buton and the Wakatobi archipelago."},"author":"Government of Indonesia","license":"Public domain"},"Gorontalo":{"slug":"gorontalo","lm":{"id":"Benteng Otanaha","en":"Otanaha Fortress"},"desc":{"id":"Menghubungkan Teluk Tomini di selatan dan Laut Sulawesi di utara melalui cekungan Danau Limboto yang dikelilingi perbukitan.","en":"Spans from Tomini Bay to the Sulawesi Sea across the central Limboto basin framed by steep coastal hills."},"author":"Hendrik Saleh","license":"CC BY-SA 4.0"},"Sulawesi Barat":{"slug":"sulawesi-barat","lm":{"id":"Perahu Sandeq Mandar","en":"Sandeq Outrigger Boat"},"desc":{"id":"Menempati pesisir Selat Makassar di sisi barat Sulawesi dengan lembah Sungai Lariang dan pegunungan Quarles.","en":"Faces the Makassar Strait along western Sulawesi, backed by the Quarles range and the Lariang river valley."},"author":"Lfvalle1","license":"CC BY-SA 3.0"},"Maluku":{"slug":"maluku","lm":{"id":"Jembatan Merah Putih Ambon","en":"Merah Putih Bridge"},"desc":{"id":"Provinsi kepulauan di Laut Banda dan Seram dengan pulau-pulau bergunung yang berbatasan langsung dengan laut dalam.","en":"Archipelagic province across the Banda and Seram seas characterized by mountainous islands rising directly from deep water."},"author":"Toddy","license":"CC BY-SA 4.0"},"Maluku Utara":{"slug":"maluku-utara","lm":{"id":"Gunung Gamalama Ternate","en":"Mount Gamalama, Ternate"},"desc":{"id":"Gugusan pulau vulkanik di timur Laut Maluku termasuk Halmahera, Ternate, dan Tidore dengan curah hujan tropis tinggi.","en":"Volcanic island chain spanning Halmahera, Ternate, and Tidore with steep terrain and high tropical rainfall."},"author":"Eustaquio Santimano","license":"CC BY 2.0"},"Papua Barat":{"slug":"papua-barat","lm":{"id":"Pegunungan Arfak","en":"Arfak Mountains"},"desc":{"id":"Mencakup semenanjung Kepala Burung bagian timur dan Pegunungan Arfak dengan kepadatan penduduk yang sangat rendah.","en":"Covers the eastern Bird's Head Peninsula and the Arfak Mountains with very low overall population density."},"author":"David Worabay","license":"CC BY-SA 3.0"},"Papua Barat Daya":{"slug":"papua-barat-daya","lm":{"id":"Kepulauan Raja Ampat","en":"Raja Ampat Islands"},"desc":{"id":"Terletak di ujung barat laut Papua mencakup Sorong hingga gugusan pulau karst Raja Ampat yang bercurah hujan tinggi.","en":"Occupies northwestern Papua from Sorong out to the karst archipelago of Raja Ampat under high equatorial rainfall."},"author":"Jonathan Chase","license":"CC BY 2.5"},"Papua":{"slug":"papua","lm":{"id":"Jembatan Youtefa, Teluk Jayapura","en":"Youtefa Bridge, Jayapura Bay"},"desc":{"id":"Meliputi pesisir utara Papua, Teluk Jayapura, Danau Sentani, serta muara Sungai Mamberamo yang luas.","en":"Encompasses northern coastal Papua, Jayapura Bay, Lake Sentani, and the expansive Mamberamo river basin."},"author":"Ministry of Finance of the Republic of Indonesia","license":"Public domain"},"Papua Selatan":{"slug":"papua-selatan","lm":{"id":"Taman Nasional Wasur Merauke","en":"Wasur National Park, Merauke"},"desc":{"id":"Dataran rendah rawa dan sabana terluas di selatan Papua dengan curah hujan tinggi namun kepadatan penduduk paling rendah.","en":"Expansive southern Papuan wetlands and savannas combining very high rainfall with the lowest population density."},"author":"Standel","license":"CC BY 2.0"},"Papua Tengah":{"slug":"papua-tengah","lm":{"id":"Puncak Jaya, Taman Nasional Lorentz","en":"Puncak Jaya, Lorentz National Park"},"desc":{"id":"Membentang dari pesisir Mimika di selatan hingga puncak Pegunungan Sudirman dengan curah hujan tahunan sangat tinggi.","en":"Rises from the Mimika southern lowlands to the Sudirman alpine peaks under heavy annual precipitation."},"author":"Enda Kaban","license":"CC BY-SA 4.0"},"Papua Pegunungan":{"slug":"papua-pegunungan","lm":{"id":"Lembah Baliem Wamena","en":"Baliem Valley, Wamena"},"desc":{"id":"Provinsi dataran tinggi di bagian tengah Papua yang berpusat pada lembah-lembah sungai Pegunungan Jayawijaya.","en":"Landlocked highland province centered on populated river valleys across the Jayawijaya mountain range."},"author":"Spasimir Pilev","license":"CC BY-SA 4.0"}};
 const T = {
   id: {
     brand: "Kerentanan Banjir Indonesia 2025", brandSub: "38 provinsi, PCA, K-Means, dan Ward.D2",
-    themeDark: "Mode gelap", themeLight: "Mode terang",
+    themeDark: "Aktifkan mode gelap", themeLight: "Aktifkan mode terang",
     headline: "Provinsi mana yang berbagi pola kerawanan banjir?",
     lede: "Data 2025 untuk 38 provinsi: curah hujan, kepadatan penduduk, kejadian banjir, rumah rusak, dan korban terdampak. Lima variabel diringkas dengan PCA menjadi dua komponen, lalu dikelompokkan dengan K-Means dan Hierarchical Ward.D2. Pilih metode dan jumlah klaster, lalu klik provinsi untuk melihat profilnya.",
     loading: "Memuat data provinsi dan batas wilayah...", error: "Data gagal dimuat. Jalankan server lokal dari folder repo (python -m http.server 8000), lalu buka http://localhost:8000/dashboard/. Detail: ",
     tabMap: "Peta", tabPca: "Ruang PCA", tabK: "Memilih k", tabData: "Tabel data",
-    method: "Metode klaster", kLabel: "Jumlah klaster (k)", pick: "Cari provinsi", colorBy: "Warnai peta menurut",
+    method: "Metode klaster", kLabel: "Jumlah klaster (k)", pick: "Cari provinsi", clearPick: "Hapus pilihan provinsi", pickPh: "Ketik nama provinsi...",
+    colorBy: "Warnai peta menurut",
     cbCluster: "Klaster (metode terpilih)", cbAgree: "Kesepakatan K-Means dan Ward.D2",
     agreeSame: "Label sama", agreeDiff: "Label berbeda",
     mapNoteK2: "k = 2 adalah pilihan utama: menang voting silhouette, DBI, dan CH, dan K-Means dipilih karena kedua klasternya stabil.",
@@ -309,7 +581,7 @@ const T = {
     tableNote: "Klik judul kolom untuk mengurutkan, klik baris untuk membuka profil di tab Peta.",
     noRows: "Tidak ada provinsi yang cocok dengan saringan.",
     foot1: "Sumber data 2025: curah hujan CHIRPS v3.0 (Climate Hazards Center, UCSB); kepadatan penduduk dan luas wilayah dari BPS; kejadian banjir, rumah rusak, dan korban terdampak dari kompilasi data bencana BNPB. Label kerawanan bersifat relatif antarprovinsi, bukan ukuran risiko absolut.",
-    foot2: "Batas provinsi:", geoLink: "Indonesia GeoJSON & TopoJSON Maps (38 Provinces), Deny Herianto", repoLink: "Kode R, Rmd, dan data di GitHub",
+    foot2: "Batas provinsi:", geoLink: "Indonesia GeoJSON & TopoJSON Maps (38 Provinces), Deny Herianto", footPhotos: "Atribusi foto landmark tercantum di data/DATA_LICENSE.id.md.", repoLink: "Kode R, Rmd, dan data di GitHub",
     levels: { 2: ["Rendah", "Tinggi"], 3: ["Rendah", "Sedang", "Tinggi"], 4: ["Rendah", "Sedang", "Tinggi", "Sangat tinggi"], 5: ["Sangat rendah", "Rendah", "Sedang", "Tinggi", "Sangat tinggi"] },
     levelN: (i) => `Tingkat ${i}`,
     kmoStat: "KMO setelah luas wilayah keluar", eigStat: "Ragam dijelaskan PC1 + PC2",
@@ -317,16 +589,22 @@ const T = {
     m: { Silhouette: "Silhouette", Davies_Bouldin: "Davies-Bouldin (DBI)", Calinski_Harabasz: "Calinski-Harabasz (CH)", WSS_KMeans: "WSS / Elbow (K-Means)" },
     colProv: "Provinsi", colKm: "K-Means", colWard: "Ward.D2", value: "Nilai",
     zoomIn: "Perbesar peta", zoomOut: "Perkecil peta", zoomReset: "Kembalikan tampilan peta",
-    zoomHint: "Seret peta untuk menggeser, klik dua kali untuk memperbesar. Memilih provinsi lewat kotak Cari provinsi akan memusatkan peta ke provinsi itu."
+    zoomHint: "Seret peta untuk menggeser, klik dua kali untuk memperbesar, atau klik provinsi lain untuk mengganti kartu landmark di atas peta.",
+    spotDragHint: "Geser peta atau klik provinsi lain untuk ganti landmark",
+    spotEyebrow: "Sorotan Provinsi", spotClose: "Tutup sorotan provinsi", spotLandmark: "Landmark utama", spotPoly: "Poligon provinsi",
+    spotPolyAria: (n) => `Poligon wilayah ${n}`, perKm2: "jiwa/km²",
+    spotCredit: (au, lic) => `Foto: ${au} (${lic}) via Wikimedia Commons`,
+    spotDataLine: (p, lvName, methLabel, k) => `Pada 2025 tercatat ${fmt(p.events)} kejadian banjir, ${fmt(p.houses)} rumah rusak, dan ${fmt(p.affected)} jiwa terdampak dengan curah hujan rata-rata ${fmt(p.rain, 1)} mm/tahun (klaster ${lvName} pada ${methLabel}, k = ${k}).`
   },
   en: {
     brand: "Indonesia Flood Vulnerability 2025", brandSub: "38 provinces, PCA, K-Means, and Ward.D2",
-    themeDark: "Dark mode", themeLight: "Light mode",
+    themeDark: "Enable dark mode", themeLight: "Enable light mode",
     headline: "Which provinces share a flood vulnerability pattern?",
     lede: "2025 data for 38 provinces: rainfall, population density, flood events, damaged houses, and people affected. PCA reduces five variables to two components, which are then clustered with K-Means and hierarchical Ward.D2. Pick a method and a number of clusters, then click a province to see its profile.",
     loading: "Loading province data and boundaries...", error: "The data could not be loaded. Serve the repository folder locally (python -m http.server 8000) and open http://localhost:8000/dashboard/. Details: ",
     tabMap: "Map", tabPca: "PCA space", tabK: "Choosing k", tabData: "Data table",
-    method: "Clustering method", kLabel: "Number of clusters (k)", pick: "Find a province", colorBy: "Colour the map by",
+    method: "Clustering method", kLabel: "Number of clusters (k)", pick: "Find a province", clearPick: "Clear selected province", pickPh: "Type a province name...",
+    colorBy: "Colour the map by",
     cbCluster: "Cluster (selected method)", cbAgree: "Agreement between K-Means and Ward.D2",
     agreeSame: "Same label", agreeDiff: "Different label",
     mapNoteK2: "k = 2 is the main choice: it wins the silhouette, DBI, and CH vote, and K-Means is preferred because both of its clusters are stable.",
@@ -349,7 +627,7 @@ const T = {
     tableNote: "Click a column heading to sort, click a row to open the profile on the Map tab.",
     noRows: "No province matches the filter.",
     foot1: "2025 data sources: rainfall from CHIRPS v3.0 (Climate Hazards Center, UCSB); population density and area from BPS (Statistics Indonesia); flood events, damaged houses, and people affected from the BNPB disaster compilation. Vulnerability labels are relative between provinces, not an absolute measure of risk.",
-    foot2: "Province boundaries:", geoLink: "Indonesia GeoJSON & TopoJSON Maps (38 Provinces), Deny Herianto", repoLink: "R code, Rmd, and data on GitHub",
+    foot2: "Province boundaries:", geoLink: "Indonesia GeoJSON & TopoJSON Maps (38 Provinces), Deny Herianto", footPhotos: "Landmark photo credits are listed in data/DATA_LICENSE.md.", repoLink: "R code, Rmd, and data on GitHub",
     levels: { 2: ["Low", "High"], 3: ["Low", "Medium", "High"], 4: ["Low", "Medium", "High", "Very high"], 5: ["Very low", "Low", "Medium", "High", "Very high"] },
     levelN: (i) => `Level ${i}`,
     kmoStat: "KMO after dropping area", eigStat: "Variance explained by PC1 + PC2",
@@ -357,7 +635,12 @@ const T = {
     m: { Silhouette: "Silhouette", Davies_Bouldin: "Davies-Bouldin (DBI)", Calinski_Harabasz: "Calinski-Harabasz (CH)", WSS_KMeans: "WSS / Elbow (K-Means)" },
     colProv: "Province", colKm: "K-Means", colWard: "Ward.D2", value: "Value",
     zoomIn: "Zoom in", zoomOut: "Zoom out", zoomReset: "Reset map view",
-    zoomHint: "Drag the map to pan, double-click to zoom in. Choosing a province in the Find a province box centres the map on it."
+    zoomHint: "Drag the map to pan, double-click to zoom in, or click any other province to switch the landmark card over the map.",
+    spotDragHint: "Drag the map or click another province to switch landmarks",
+    spotEyebrow: "Province Spotlight", spotClose: "Close province spotlight", spotLandmark: "Signature landmark", spotPoly: "Province polygon",
+    spotPolyAria: (n) => `Polygon boundary of ${n}`, perKm2: "people/km²",
+    spotCredit: (au, lic) => `Photo: ${au} (${lic}) via Wikimedia Commons`,
+    spotDataLine: (p, lvName, methLabel, k) => `In 2025, ${fmt(p.events)} flood events, ${fmt(p.houses)} damaged houses, and ${fmt(p.affected)} affected residents were recorded, with mean rainfall of ${fmt(p.rain, 1)} mm/year (${lvName} cluster under ${methLabel}, k = ${k}).`
   }
 };
 const RAW = ["rain", "density", "area", "events", "houses", "affected"];
@@ -368,12 +651,14 @@ const $ = (s) => document.querySelector(s);
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 
 const S = { lang: "id", theme: "light", method: "kmeans", k: 2, sel: null, tab: "map", colorBy: "cluster", metric: "Silhouette", sort: { key: "s", dir: -1 }, filter: "" };
-let D, G, P = [];
+let D, G, P = [], GEO = [];
+let lastSpotSel = null;
 
 function t() { return T[S.lang]; }
 function fmt(x, d = 0) { return Number(x).toLocaleString(S.lang === "id" ? "id-ID" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
 function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
 function el(tag, attrs = {}, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function mix(a, b, f) {
   const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const A = p(a), B = p(b);
@@ -403,7 +688,12 @@ function applyText() {
   document.documentElement.lang = S.lang;
   document.querySelectorAll("[data-t]").forEach((n) => { const v = t()[n.dataset.t]; if (typeof v === "string") n.textContent = v; });
   document.querySelectorAll("[data-t-aria]").forEach((n) => { n.setAttribute("aria-label", t()[n.dataset.tAria]); n.title = t()[n.dataset.tAria]; });
-  $("#theme").textContent = S.theme === "dark" ? t().themeLight : t().themeDark;
+  const tb = $("#theme");
+  const tLbl = S.theme === "dark" ? t().themeLight : t().themeDark;
+  tb.setAttribute("aria-label", tLbl);
+  tb.title = tLbl;
+  tb.setAttribute("aria-pressed", S.theme === "dark");
+  $("#picker").placeholder = t().pickPh;
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === S.lang));
   document.title = t().brand;
 }
@@ -415,49 +705,124 @@ function pathOf(geom) {
 }
 function buildMap() {
   const svg = $("#map");
+  GEO = new Array(P.length);
   G.features.forEach((f) => {
     const name = f.properties.PROVINSI === "Daerah Istimewa Yogyakarta" ? "DI Yogyakarta" : f.properties.PROVINSI;
     const i = P.findIndex((p) => p.name === name);
     if (i < 0) throw new Error("No data for " + name);
-    const pth = el("path", { d: pathOf(f.geometry), tabindex: 0, role: "button", "data-i": i }, svg);
+    const d = pathOf(f.geometry);
+    const pth = el("path", { d, tabindex: 0, role: "button", "data-i": i }, svg);
+    GEO[i] = { d, pth, bbox: null };
     pth.addEventListener("mousemove", (e) => tip(i, e));
     pth.addEventListener("mouseleave", () => { $("#tip").hidden = true; });
     pth.addEventListener("focus", () => tip(i));
     pth.addEventListener("blur", () => { $("#tip").hidden = true; });
-    pth.addEventListener("click", () => { if (Date.now() - lastDrag > 250) select(i); });
+    pth.addEventListener("click", (e) => { e.stopPropagation(); if (Date.now() - lastDrag > 250) select(i); });
     pth.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(i); } });
   });
 }
+function cacheMapBBoxes() {
+  GEO.forEach((g) => {
+    if (g && g.pth) {
+      const b = g.pth.getBBox();
+      g.bbox = { x: b.x, y: b.y, width: b.width, height: b.height };
+    }
+  });
+}
+
 const HOME = [0, 0, 940, 360];
 let lastDrag = 0;
 let view = HOME.slice();
+let viewRaf = null;
+function isOverlaySide() { return S.sel !== null && window.innerWidth > 820; }
+function getMapRatio() {
+  const r = $("#map").getBoundingClientRect();
+  return (r.width > 40 && r.height > 40) ? (r.width / r.height) : (940 / 360);
+}
+function overlayFraction() {
+  if (!isOverlaySide()) return 0;
+  const ov = $("#spot-overlay");
+  if (!ov || ov.hidden) return 0;
+  const svgRect = $("#map").getBoundingClientRect();
+  const ovRect = ov.getBoundingClientRect();
+  if (svgRect.width <= 40 || ovRect.width <= 0) return 0;
+  return Math.max(0, Math.min(0.56, (ovRect.right - svgRect.left + 12) / svgRect.width));
+}
+function cancelViewAnim() { if (viewRaf) { cancelAnimationFrame(viewRaf); viewRaf = null; } }
+function clampView(v) {
+  const ratio = getMapRatio();
+  const w = Math.min(940, Math.max(80, v[2])), h = w / ratio;
+  if (w >= 939) return [0, (360 - h) / 2, 940, h];
+  const padLeft = isOverlaySide() ? w * 0.65 : w * 0.15;
+  const padRight = w * 0.18;
+  const padY = h * 0.22;
+  const minX = -padLeft, maxX = Math.max(minX, 940 - w + padRight);
+  const minY = -padY, maxY = Math.max(minY, 360 - h + padY);
+  const x = Math.min(maxX, Math.max(minX, v[0]));
+  const y = Math.min(maxY, Math.max(minY, v[1]));
+  return [x, y, w, h];
+}
 function setView(v) {
-  const w = Math.min(940, Math.max(60, v[2])), h = w * 360 / 940;
-  const x = Math.min(940 - w, Math.max(0, v[0])), y = Math.min(360 - h, Math.max(0, v[1]));
-  view = [x, y, w, h]; $("#map").setAttribute("viewBox", view.map((n) => n.toFixed(1)).join(" "));
-  $("#map").style.setProperty("--sw", (w / 940).toFixed(3));
+  view = clampView(v);
+  $("#map").setAttribute("viewBox", view.map((n) => n.toFixed(1)).join(" "));
+  $("#map").style.setProperty("--sw", (view[2] / 940).toFixed(3));
 }
-function zoomAt(f, cx = view[0] + view[2] / 2, cy = view[1] + view[3] / 2) {
-  const w = view[2] / f, h = view[3] / f;
-  setView([cx - (cx - view[0]) / f, cy - (cy - view[1]) / f, w, h]);
+function animateView(target, duration = 540) {
+  cancelViewAnim();
+  const dst = clampView(target);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || duration <= 0) { setView(dst); return; }
+  const src = view.slice();
+  if (src.every((val, idx) => Math.abs(val - dst[idx]) < 0.2)) { setView(dst); return; }
+  const t0 = performance.now();
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / duration);
+    const e = 1 - Math.pow(1 - p, 3);
+    setView(src.map((sv, idx) => sv + (dst[idx] - sv) * e));
+    if (p < 1) viewRaf = requestAnimationFrame(step);
+    else viewRaf = null;
+  };
+  viewRaf = requestAnimationFrame(step);
 }
-function focusProvince(i) {
-  const b = document.querySelector(`#map path[data-i="${i}"]`).getBBox();
-  const w = Math.max(160, Math.max(b.width, b.height * 940 / 360) * 3);
-  setView([b.x + b.width / 2 - w / 2, b.y + b.height / 2 - w * 360 / 940 / 2, w]);
+function resetMapView(instant = false) {
+  const h = 940 / getMapRatio();
+  animateView([0, (360 - h) / 2, 940, h], instant ? 0 : 520);
+}
+function focusProvince(i, instant = false) {
+  const g = GEO[i];
+  if (!g) return;
+  const b = g.bbox || g.pth.getBBox();
+  if (!b || (!b.width && !b.height)) return;
+  const ratio = getMapRatio();
+  const ovFrac = overlayFraction();
+  const availFrac = Math.max(0.38, 1 - ovFrac);
+  const centerFrac = ovFrac + availFrac / 2;
+  const needW = (b.width * 1.95) / availFrac;
+  const needH = b.height * 2.15;
+  const w = Math.min(940, Math.max(150, needW, needH * ratio));
+  const h = w / ratio;
+  const cx = b.x + b.width / 2;
+  const cy = b.y + b.height / 2;
+  animateView([cx - centerFrac * w, cy - 0.5 * h, w, h], instant ? 0 : 560);
+}
+function zoomAt(f, cx = view[0] + view[2] * (overlayFraction() + (1 - overlayFraction()) / 2), cy = view[1] + view[3] / 2) {
+  const w = view[2] / f;
+  animateView([cx - (cx - view[0]) / f, cy - (cy - view[1]) / f, w], 260);
 }
 function wireZoom() {
   const svg = $("#map");
   svg.classList.add("grab");
   $("#zin").addEventListener("click", () => zoomAt(1.6));
   $("#zout").addEventListener("click", () => zoomAt(1 / 1.6));
-  $("#zreset").addEventListener("click", () => setView(HOME));
+  $("#zreset").addEventListener("click", () => resetMapView());
+  svg.addEventListener("click", (e) => {
+    if (e.target === svg && Date.now() - lastDrag > 250 && S.sel !== null) select(S.sel);
+  });
   svg.addEventListener("dblclick", (e) => {
     const r = svg.getBoundingClientRect();
     zoomAt(1.8, view[0] + (e.clientX - r.left) / r.width * view[2], view[1] + (e.clientY - r.top) / r.height * view[3]);
   });
   let drag = null;
-  svg.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, v: view.slice(), moved: false }; });
+  svg.addEventListener("pointerdown", (e) => { cancelViewAnim(); drag = { x: e.clientX, y: e.clientY, v: view.slice(), moved: false }; });
   svg.addEventListener("pointermove", (e) => {
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
@@ -469,6 +834,7 @@ function wireZoom() {
   const end = () => { if (drag && drag.moved) { svg.classList.remove("dragging"); lastDrag = Date.now(); } drag = null; };
   svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
 }
+
 function quintile(key) {
   const vals = P.map((p) => p[key]).slice().sort((a, b) => a - b);
   const cuts = [.2, .4, .6, .8].map((q) => vals[Math.floor(q * (vals.length - 1))]);
@@ -509,7 +875,7 @@ function tipText(i) {
   const v = t().v[S.colorBy]; return `${v[0]} ${fmt(P[i][S.colorBy], S.colorBy === "s" || S.colorBy.startsWith("pc") ? 2 : (S.colorBy === "rain" ? 1 : 0))} ${v[1]}`;
 }
 function tip(i, e) {
-  const box = $(".mapbox").getBoundingClientRect(), tp = $("#tip");
+  const box = $(".map-stage").getBoundingClientRect(), tp = $("#tip");
   let x, y;
   if (e) { x = e.clientX - box.left; y = e.clientY - box.top; }
   else { const r = document.querySelector(`#map path[data-i="${i}"]`).getBoundingClientRect(); x = r.left + r.width / 2 - box.left; y = r.top - box.top; }
@@ -518,10 +884,61 @@ function tip(i, e) {
   tp.style.left = Math.min(Math.max(x, 120), box.width - 120) + "px"; tp.style.top = Math.max(y, 56) + "px";
 }
 
+function drawSpotlight() {
+  const box = $("#spot-overlay");
+  const mapbox = $(".mapbox");
+  const hint = $("#map-hint");
+  if (S.sel === null) {
+    box.hidden = true;
+    box.classList.remove("is-open");
+    box.innerHTML = "";
+    hint.hidden = true;
+    mapbox.classList.remove("has-spot");
+    lastSpotSel = null;
+    return;
+  }
+  const i = S.sel, p = P[i], meta = PROV_META[p.name];
+  const lv = labelOf(i), lvName = levelName(lv, S.k);
+  const methLabel = S.method === "kmeans" ? "K-Means" : "Ward.D2";
+  const licFile = S.lang === "id" ? "../data/DATA_LICENSE.id.md" : "../data/DATA_LICENSE.md";
+  const dataLine = t().spotDataLine(p, lvName, methLabel, S.k);
+
+  mapbox.classList.add("has-spot");
+  box.innerHTML = `
+    <figure class="spot-photo">
+      <button type="button" class="spot-close" id="spot-close" aria-label="${esc(t().spotClose)}" title="${esc(t().spotClose)}">&times;</button>
+      <img src="img/landmarks/${esc(meta.slug)}.webp" alt="${esc(meta.lm[S.lang])} (${esc(p.name)})" width="640" height="400" decoding="async">
+      <figcaption>${esc(meta.lm[S.lang])}</figcaption>
+    </figure>
+    <div class="spot-body">
+      <div class="spot-meta-row">
+        <span class="spot-eyebrow">${esc(t().spotEyebrow)}</span>
+        <span class="badge"><i style="background:${levelColor(lv, S.k)}"></i>${esc(methLabel)}: ${esc(lvName)}</span>
+      </div>
+      <h3>${esc(p.name)}</h3>
+      <p class="spot-desc">${esc(meta.desc[S.lang])} ${esc(dataLine)}</p>
+      <div class="spot-stats">
+        <span>${esc(t().v.area[0])}: <b>${fmt(p.area, 0)}</b> km&sup2;</span>
+        <span>${esc(t().v.density[0])}: <b>${fmt(p.density, 0)}</b> ${esc(t().perKm2)}</span>
+      </div>
+      <p class="spot-credit"><a href="${licFile}">${esc(t().spotCredit(meta.author, meta.license))}</a></p>
+    </div>`;
+  box.hidden = false;
+  hint.textContent = t().spotDragHint;
+  hint.hidden = false;
+  if (lastSpotSel !== i) {
+    box.classList.remove("is-open");
+    void box.offsetWidth;
+    box.classList.add("is-open");
+    lastSpotSel = i;
+  }
+  $("#spot-close").addEventListener("click", (e) => { e.stopPropagation(); select(S.sel); });
+}
+
 function rankOf(i, key) { return P.filter((p) => p[key] > P[i][key]).length + 1; }
 function drawInspector() {
   const box = $("#insp");
-  if (S.sel === null) { box.innerHTML = `<h3 style="font-size:1rem">${t().pick}</h3><p class="empty">${t().selectHint}</p>`; return; }
+  if (S.sel === null) { box.innerHTML = `<h3 style="font-size:1.06rem">${t().pick}</h3><p class="empty">${t().selectHint}</p>`; return; }
   const i = S.sel, p = P[i], c = clus(), lv = labelOf(i);
   const badge = (m, name) => { const l = c[m][i]; return `<span class="badge"><i style="background:${levelColor(l, S.k)}"></i>${name}: ${levelName(l, S.k)}</span>`; };
   const sOrder = P.map((q, j) => [q.s, j]).sort((a, b) => a[0] - b[0]);
@@ -534,7 +951,7 @@ function drawInspector() {
   const rows = RAW.map((key) => `<tr><td>${t().v[key][0]} <span class="empty">(${t().v[key][1]})</span></td><td>${fmt(p[key], key === "rain" ? 1 : 0)}</td><td>#${rankOf(i, key)}</td></tr>`).join("");
   box.innerHTML = `<h3>${p.name}</h3>
     <div class="badges">${badge("kmeans", "K-Means")}${badge("ward", "Ward.D2")}<span class="badge">${t().silh} ${fmt(c["sil_" + S.method][i], 3)}</span></div>
-    <div class="gauge"><div style="font-size:.85rem;font-weight:600">${t().impact} = ${fmt(p.s, 3)} <span class="empty" style="font-weight:400">(${t().rankOf(sRank)})</span></div>
+    <div class="gauge"><div style="font-size:.85rem;font-weight:700">${t().impact} = ${fmt(p.s, 3)} <span class="empty" style="font-weight:500">(${t().rankOf(sRank)})</span></div>
       <svg viewBox="0 0 320 44" aria-hidden="true">${ticks}</svg>
       <div class="cap"><span>${t().impactCap[0]}</span><span>${t().impactCap[1]}</span></div></div>
     <table class="kv"><thead><tr><td></td><td class="empty">${t().value}</td><td class="empty">${t().rank}</td></tr></thead><tbody>${rows}</tbody></table>
@@ -557,7 +974,7 @@ function drawZ(i, lv) {
   });
   [-3, 0, 3].forEach((v) => { const tx = el("text", { x: mid + v * sc, y: H - 6, class: "lab", "text-anchor": "middle" }, svg); tx.textContent = v; });
   const box = $("#zprof");
-  box.innerHTML = `<div style="font-size:.85rem;font-weight:600;margin-bottom:4px">${t().zTitle(levelName(lv, S.k))}</div>`;
+  box.innerHTML = `<div style="font-size:.85rem;font-weight:700;margin-bottom:4px">${t().zTitle(levelName(lv, S.k))}</div>`;
   box.appendChild(svg);
   box.insertAdjacentHTML("beforeend", `<div class="legend"><span><i style="background:${levelColor(lv, S.k)}"></i>${t().zProv}</span><span><i style="background:${css("--text")};width:3px"></i>${t().zMean}</span></div>`);
 }
@@ -594,7 +1011,7 @@ function drawScatter() {
     D.loadings.forEach((r) => {
       const x2 = X(r.PC1 * sc), y2 = Y(r.PC2 * sc);
       el("line", { x1: X(0), y1: Y(0), x2, y2, stroke: css("--accent"), "stroke-width": 2, "marker-end": "url(#arr)" }, svg);
-      const tx = el("text", { x: x2 + (r.PC1 < 0 ? -4 : 4), y: y2 + (r.PC2 < 0 ? 14 : -6), "text-anchor": r.PC1 < 0 ? "end" : "start", fill: css("--accent"), "font-size": 12, "font-weight": 600 }, svg);
+      const tx = el("text", { x: x2 + (r.PC1 < 0 ? -4 : 4), y: y2 + (r.PC2 < 0 ? 14 : -6), "text-anchor": r.PC1 < 0 ? "end" : "start", fill: css("--accent"), "font-size": 12, "font-weight": 700 }, svg);
       tx.textContent = t().v[LOADKEY[r.Variabel]][0];
     });
     const defs = el("defs", {}, svg), mk = el("marker", { id: "arr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, defs);
@@ -608,7 +1025,7 @@ function drawScatter() {
     c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(i); } });
   });
   if (S.sel !== null) {
-    const p = P[S.sel], tx = el("text", { x: X(p.pc1) + 10, y: Y(p.pc2) - 10, "font-size": 13, "font-weight": 700, fill: css("--text") }, svg);
+    const p = P[S.sel], tx = el("text", { x: X(p.pc1) + 10, y: Y(p.pc2) - 10, "font-size": 13, "font-weight": 800, fill: css("--text") }, svg);
     tx.textContent = p.name;
   }
   legendLevels("#legend2");
@@ -666,7 +1083,7 @@ function drawXtab() {
   h += "</tr></thead><tbody>";
   for (let a = 1; a <= S.k; a++) {
     h += `<tr><th><span class="cell-dot" style="background:${levelColor(a, S.k)}"></span>${levelName(a, S.k)}</th>`;
-    for (let b = 1; b <= S.k; b++) { const n = c.kmeans.filter((x, i) => x === a && c.ward[i] === b).length; h += `<td${a === b ? ' style="font-weight:700"' : ""}>${n || ""}</td>`; }
+    for (let b = 1; b <= S.k; b++) { const n = c.kmeans.filter((x, i) => x === a && c.ward[i] === b).length; h += `<td${a === b ? ' style="font-weight:800"' : ""}>${n || ""}</td>`; }
     h += "</tr>";
   }
   $("#xtab").innerHTML = h + "</tbody></table>";
@@ -705,7 +1122,12 @@ function drawTable() {
     tb.querySelector(`[data-sort="${k}"]`).focus();
   }));
   tb.querySelectorAll("tbody tr[data-i]").forEach((r) => {
-    const go = () => { select(+r.dataset.i); setTab("map"); };
+    const go = () => {
+      const idx = +r.dataset.i;
+      S.sel = null;
+      setTab("map");
+      select(idx);
+    };
     r.addEventListener("click", go);
     r.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
   });
@@ -715,11 +1137,15 @@ function downloadCsv() {
   const lines = [head, ...rowsView().map((i) => [P[i].name, ...COLS.map((k) => k === "km" || k === "ward" ? levelName(cellVal(i, k), S.k) : P[i][k])])];
   const csv = lines.map((r) => r.map((v) => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v).join(",")).join("\n");
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
   a.download = `flood_vulnerability_2025_k${S.k}_${S.lang}.csv`;
   document.body.appendChild(a); a.click(); a.remove();
 }
 
+function updateClearBtn() {
+  const cb = $("#clear-picker");
+  if (cb) cb.hidden = $("#picker").value.trim().length === 0;
+}
 function fillSelects() {
   const cb = $("#colorby"), keep = S.colorBy;
   cb.innerHTML = `<option value="cluster">${t().cbCluster}</option><option value="agree">${t().cbAgree}</option>` +
@@ -729,11 +1155,12 @@ function fillSelects() {
   $("#provlist").innerHTML = P.map((p) => `<option value="${p.name}">`).join("");
   $("#kbtns").innerHTML = [2, 3, 4, 5, 6, 7, 8].map((k) => `<button type="button" data-k="${k}" data-f="k${k}" aria-pressed="${k === S.k}">${k}</button>`).join("");
   $("#kbtns").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => setK(+b.dataset.k)));
+  updateClearBtn();
 }
 function render() {
   applyText(); fillSelects();
   document.querySelectorAll("[data-method]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.method === S.method));
-  drawMap(); drawInspector(); drawScatter(); drawCurve(); drawXtab(); drawTable();
+  drawMap(); drawSpotlight(); drawInspector(); drawScatter(); drawCurve(); drawXtab(); drawTable();
   writeHash();
 }
 function keepFocus(fn) {
@@ -741,27 +1168,77 @@ function keepFocus(fn) {
   fn();
   const n = f && document.querySelector(`[data-f="${f}"]`); if (n) n.focus();
 }
-function select(i) { keepFocus(() => { S.sel = i === S.sel ? null : i; $("#picker").value = S.sel === null ? "" : P[S.sel].name; render(); }); }
+function select(i, opts = {}) {
+  const zoom = opts.zoom !== false;
+  keepFocus(() => {
+    S.sel = i === S.sel ? null : i;
+    $("#picker").value = S.sel === null ? "" : P[S.sel].name;
+    render();
+  });
+  if (zoom) {
+    if (S.sel !== null) focusProvince(S.sel);
+    else resetMapView();
+  }
+}
 function setK(k) { keepFocus(() => { S.k = k; render(); }); }
 function setTab(name) {
   S.tab = name;
   document.querySelectorAll('[role="tab"]').forEach((b) => { const on = b.id === "t-" + name; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $("#" + b.getAttribute("aria-controls")).hidden = !on; });
+  if (name === "map") {
+    if (S.sel !== null) focusProvince(S.sel);
+    else resetMapView(true);
+  }
   writeHash();
+}
+
+function handlePickerValue(val) {
+  const q = val.trim().toLowerCase();
+  updateClearBtn();
+  if (!q) {
+    if (S.sel !== null) {
+      S.sel = null;
+      render();
+    }
+    resetMapView();
+    return;
+  }
+  const i = P.findIndex((p) => p.name.toLowerCase() === q);
+  if (i >= 0 && i !== S.sel) {
+    S.sel = null;
+    if (S.tab !== "map") setTab("map");
+    select(i);
+  }
 }
 
 function wire() {
   document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => { S.lang = b.dataset.lang; store.set("fv-lang", S.lang); render(); }));
   $("#theme").addEventListener("click", () => {
-    S.theme = S.theme === "dark" ? "light" : "dark"; store.set("fv-theme", S.theme);
-    document.documentElement.dataset.theme = S.theme; $("#theme").setAttribute("aria-pressed", S.theme === "dark"); render();
+    const btn = $("#theme");
+    S.theme = S.theme === "dark" ? "light" : "dark";
+    store.set("fv-theme", S.theme);
+    document.documentElement.dataset.theme = S.theme;
+    btn.classList.remove("is-animating");
+    void btn.offsetWidth;
+    btn.classList.add("is-animating");
+    render();
   });
   document.querySelectorAll("[data-method]").forEach((b) => b.addEventListener("click", () => { S.method = b.dataset.method; render(); }));
-  $("#colorby").addEventListener("change", (e) => { S.colorBy = e.target.value; drawMap(); });
+  $("#colorby").addEventListener("change", (e) => { S.colorBy = e.target.value; drawMap(); drawSpotlight(); });
   $("#metric").addEventListener("change", (e) => { S.metric = e.target.value; drawCurve(); });
   $("#arrows").addEventListener("change", drawScatter);
   $("#filter").addEventListener("input", (e) => { S.filter = e.target.value; drawTable(); });
   $("#csv").addEventListener("click", downloadCsv);
-  $("#picker").addEventListener("change", (e) => { const i = P.findIndex((p) => p.name.toLowerCase() === e.target.value.trim().toLowerCase()); if (i >= 0) { S.sel = null; select(i); setTab("map"); focusProvince(i); } });
+
+  const picker = $("#picker");
+  picker.addEventListener("input", (e) => handlePickerValue(e.target.value));
+  picker.addEventListener("search", (e) => handlePickerValue(e.target.value));
+  picker.addEventListener("change", (e) => handlePickerValue(e.target.value));
+  $("#clear-picker").addEventListener("click", () => {
+    picker.value = "";
+    handlePickerValue("");
+    picker.focus();
+  });
+
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   tabs.forEach((b, n) => {
     b.addEventListener("click", () => setTab(b.id.slice(2)));
@@ -771,13 +1248,26 @@ function wire() {
     });
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.sel !== null) select(S.sel); });
+  const ov = $("#spot-overlay");
+  ov.addEventListener("pointerdown", (e) => e.stopPropagation());
+  ov.addEventListener("click", (e) => e.stopPropagation());
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (S.tab === "map") {
+        if (S.sel !== null) focusProvince(S.sel, true);
+        else resetMapView(true);
+      }
+    }, 120);
+  });
 }
 
 async function start() {
   S.lang = store.get("fv-lang") || ((navigator.language || "id").startsWith("en") ? "en" : "id");
   S.theme = store.get("fv-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   readHash();
-  document.documentElement.dataset.theme = S.theme; $("#theme").setAttribute("aria-pressed", S.theme === "dark");
+  document.documentElement.dataset.theme = S.theme;
   applyText();
   try {
     const [d, g] = await Promise.all(["../data/dashboard_2025.json", "../data/indonesia-38-provinces.geojson"].map(async (u) => {
@@ -786,9 +1276,13 @@ async function start() {
     D = d; G = g; P = D.provinces;
     if (P.length !== 38 || D.clusters.length !== 7) throw new Error("unexpected data shape");
     buildMap();
-    if (S.selName) S.sel = P.findIndex((p) => p.name === S.selName); if (S.sel < 0) S.sel = null;
+    if (S.selName) S.sel = P.findIndex((p) => p.name === S.selName);
+    if (S.sel < 0 || S.sel === undefined) S.sel = null;
+    if (S.sel !== null) $("#picker").value = P[S.sel].name;
     $("#state").hidden = true; $("#app").hidden = false;
+    cacheMapBBoxes();
     wire(); wireZoom(); render(); setTab(S.tab);
+    if (S.sel !== null && S.tab === "map") focusProvince(S.sel, true);
   } catch (err) {
     const st = $("#state"); st.classList.add("err"); st.textContent = t().error + err.message;
   }

@@ -29,15 +29,15 @@ The two methods agree on 31 of 38 provinces (Adjusted Rand Index 0.318). Ward.D2
 
 ## How to read the dashboard
 
-Use **ID / EN** in the top right to switch language and **Dark mode / Light mode** to switch theme. Three controls apply to every tab:
+Use the frosted pill in the top right (**ID / EN** and the animated circular moon/sun toggle) to switch language and theme. Three controls apply to every tab:
 
 - **Clustering method:** `K-Means` or `Ward.D2`.
 - **Number of clusters (k):** `2` to `8`. `k = 2` is the main result; higher `k` values show how the groups split further. Labels always run from the lowest to the highest mean flood impact score.
-- **Find a province:** type a name to select it and centre the map on it.
+- **Find a province:** type a name to select it and smoothly zoom the map onto that province. Clearing the box (or pressing `×` / `Esc`) deselects the province and smoothly restores the full Indonesia view.
 
 The four tabs:
 
-1. **Map:** click a province to open its profile on the right: both cluster labels, its silhouette, its position on the flood impact score scale (one tick per province), its six values with their rank, and a z-score profile against its cluster mean. **Colour the map by** switches between the cluster, the agreement between K-Means and Ward.D2, and any single variable (coloured by quintile). Drag to pan, double-click or use `+` and `−` to zoom, and press `↺` to reset. `Esc` clears the selection.
+1. **Map:** selecting a province smoothly zooms and frames it on the right side of the map while docking its **Province Spotlight** card directly over the map on the left (showing the **landmark photograph and province context** next to the live, interactive province polygon), alongside its quantitative profile (both cluster labels, silhouette, impact score scale, six values with ranks, and z-score profile). You can still drag/pan the zoomed map and click any other province directly to switch landmarks live. **Colour the map by** switches between the cluster, K-Means vs Ward.D2 agreement, and any single variable (coloured by quintile). Double-click or use `+` and `−` to zoom, and press `×`, `↺`, `Esc`, or clear the search box to reset.
 2. **PCA space:** every province on the PC1 and PC2 plane with the cluster outlines. **Show variable directions** draws the loading arrows. The table on the right lists the loadings.
 3. **Choosing k:** silhouette, Davies-Bouldin, Calinski-Harabasz, and WSS for `k = 2` to `8` with both methods. Click a point to change `k`. The cross-table compares the K-Means and Ward.D2 labels at the selected `k` with its Adjusted Rand Index, and the stability table lists the bootstrap Jaccard index of each `k = 2` cluster.
 4. **Data table:** click a column heading to sort, type in **Filter province names**, click a row to open that province on the map, and press **Download this view as CSV** to save the current table.
@@ -117,7 +117,8 @@ Each run writes tables and figures to `output/` (not tracked), the two maps to `
 
 | Path | Contents |
 |---|---|
-| [`dashboard/index.html`](dashboard/index.html) | Interactive dashboard (single file, no build step) |
+| [`dashboard/index.html`](dashboard/index.html) | Interactive dashboard (no build step) |
+| `dashboard/img/` | Atmospheric hero WebP variants and 38 province landmark WebP images |
 | [`index.html`](index.html) | Redirects to the dashboard |
 | [`analysis/flood_vulnerability_2025.R`](analysis/flood_vulnerability_2025.R), [`.Rmd`](analysis/flood_vulnerability_2025.Rmd) | Analysis, English labels |
 | [`analysis/kerawanan_banjir_2025.R`](analysis/kerawanan_banjir_2025.R), [`.Rmd`](analysis/kerawanan_banjir_2025.Rmd) | Analysis, Indonesian labels |

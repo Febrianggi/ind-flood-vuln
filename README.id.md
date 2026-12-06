@@ -29,15 +29,15 @@ Kedua metode sepakat pada 31 dari 38 provinsi (Adjusted Rand Index 0,318). Ward.
 
 ## Cara membaca dasbor
 
-Pakai **ID / EN** di kanan atas untuk mengganti bahasa dan **Mode gelap / Mode terang** untuk mengganti tema. Tiga kontrol berlaku di semua tab:
+Pakai kapsul kontrol di kanan atas (**ID / EN** dan tombol bulan/matahari beranimasi) untuk mengganti bahasa dan tema. Tiga kontrol berlaku di semua tab:
 
 - **Metode klaster:** `K-Means` atau `Ward.D2`.
 - **Jumlah klaster (k):** `2` sampai `8`. `k = 2` adalah hasil utama; `k` yang lebih besar menunjukkan bagaimana kelompok terpecah lebih jauh. Label selalu diurutkan dari skor dampak banjir rata-rata terendah ke tertinggi.
-- **Cari provinsi:** ketik nama untuk memilih provinsi dan memusatkan peta ke provinsi itu.
+- **Cari provinsi:** ketik nama untuk memilih provinsi dan mengarahkan zoom peta secara halus ke wilayah tersebut. Menghapus isi kotak (atau menekan `×` / `Esc`) membatalkan pilihan dan mengembalikan tampilan peta seluruh Indonesia seperti semula.
 
 Empat tab:
 
-1. **Peta:** klik provinsi untuk membuka profilnya di sebelah kanan: label kedua metode, silhouette, posisinya pada skala skor dampak banjir (satu garis per provinsi), enam nilai beserta peringkatnya, dan profil nilai z dibanding rata-rata klasternya. **Warnai peta menurut** mengganti warna antara klaster, kesepakatan K-Means dan Ward.D2, atau satu variabel (diwarnai per kuintil). Seret untuk menggeser, klik dua kali atau tekan `+` dan `−` untuk memperbesar dan memperkecil, lalu `↺` untuk kembali. `Esc` membatalkan pilihan.
+1. **Peta:** memilih provinsi mengarahkan zoom peta secara halus ke kanan sambil memunculkan kartu **Sorotan Provinsi** langsung di atas sisi kiri peta (menampilkan **foto landmark beserta penjelasan provinsi** berdampingan dengan poligon peta yang aktif), bersama profil kuantitatif di panel kanan (label kedua metode, silhouette, skala skor dampak, enam nilai beserta peringkat, dan profil nilai z). Poligon peta tetap bisa digeser dan provinsi lain bisa diklik langsung untuk mengganti kartu landmark seketika. **Warnai peta menurut** mengganti warna antara klaster, kesepakatan K-Means dan Ward.D2, atau satu variabel (per kuintil). Klik dua kali atau tekan `+` dan `−` untuk zoom, lalu tekan `×`, `↺`, `Esc`, atau hapus kotak pencarian untuk kembali ke tampilan penuh.
 2. **Ruang PCA:** setiap provinsi pada bidang PC1 dan PC2 beserta batas klasternya. **Tampilkan arah variabel** menggambar panah loading. Tabel di kanan berisi nilai loading.
 3. **Memilih k:** silhouette, Davies-Bouldin, Calinski-Harabasz, dan WSS untuk `k = 2` sampai `8` pada kedua metode. Klik titik untuk mengganti `k`. Tabulasi silang membandingkan label K-Means dan Ward.D2 pada `k` terpilih beserta Adjusted Rand Index-nya, dan tabel stabilitas berisi indeks Jaccard bootstrap setiap klaster `k = 2`.
 4. **Tabel data:** klik judul kolom untuk mengurutkan, ketik di **Saring nama provinsi**, klik baris untuk membuka provinsi itu di peta, dan tekan **Unduh CSV tampilan ini** untuk menyimpan tabel yang sedang tampil.
@@ -117,7 +117,8 @@ Setiap kali dijalankan, tabel dan gambar ditulis ke `output/` (tidak dilacak git
 
 | Jalur | Isi |
 |---|---|
-| [`dashboard/index.html`](dashboard/index.html) | Dasbor interaktif (satu berkas, tanpa build) |
+| [`dashboard/index.html`](dashboard/index.html) | Dasbor interaktif (tanpa build) |
+| `dashboard/img/` | Latar hero WebP responsif dan 38 gambar landmark provinsi WebP |
 | [`index.html`](index.html) | Mengarahkan ke dasbor |
 | [`analysis/kerawanan_banjir_2025.R`](analysis/kerawanan_banjir_2025.R), [`.Rmd`](analysis/kerawanan_banjir_2025.Rmd) | Analisis, label bahasa Indonesia |
 | [`analysis/flood_vulnerability_2025.R`](analysis/flood_vulnerability_2025.R), [`.Rmd`](analysis/flood_vulnerability_2025.Rmd) | Analisis, label bahasa Inggris |
