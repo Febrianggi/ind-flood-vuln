@@ -1,0 +1,7 @@
+output/
+analysis/*.html
+analysis/*_files/
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf

@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerentanan Banjir 38 Provinsi Indonesia 2025</title>
+<meta name="description" content="Dasbor interaktif pengelompokan 38 provinsi Indonesia menurut pola kerawanan banjir tahun 2025 dengan PCA, K-Means, dan Ward.D2.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2314233A%27/%3E%3Cpath d=%27M6 13h20M6 19h20M6 25h20%27 stroke=%27%23B4530F%27 stroke-width=%273%27/%3E%3Cpath d=%27M6 7h12%27 stroke=%27%236C8FB3%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F2F5F7; --surface: #FFFFFF; --text: #14233A; --muted: #4E5D70; --line: #D5DDE4; --line-strong: #8796A8;
+  --accent: #0E6E87; --accent-soft: #DCEEF3; --low: #6C8FB3; --mid: #E2CF9F; --high: #B4530F; --stroke: #FFFFFF; --na: #C9D2DA;
+  --shadow: 0 1px 2px rgba(20, 35, 58, .08);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0C1622; --surface: #132233; --text: #E6EDF3; --muted: #A8B6C6; --line: #26384D; --line-strong: #5E7189;
+  --accent: #5CC4DC; --accent-soft: #163A49; --stroke: #0C1622; --na: #34465B;
+  --shadow: none;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.5 "Public Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+a { color: var(--accent); }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+header.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+.top .wrap { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+.brand { margin: 0; font-size: 1rem; font-weight: 800; letter-spacing: -.01em; }
+.brand small { display: block; font-weight: 400; color: var(--muted); font-size: .85rem; }
+.toggles { display: flex; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
+.seg button { min-height: 44px; min-width: 44px; padding: 0 14px; background: transparent; border: 0; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line-strong); }
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); font-weight: 600; }
+.icon-btn { min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 6px; background: transparent; cursor: pointer; }
+
+.intro { padding: 28px 0 8px; }
+.intro h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.1; margin: 0 0 10px; font-weight: 800; letter-spacing: -.02em; max-width: 22ch; }
+.intro p { margin: 0; max-width: 70ch; color: var(--muted); }
+
+nav.tabs { display: flex; gap: 4px; margin: 22px 0 0; border-bottom: 2px solid var(--line); overflow-x: auto; }
+nav.tabs button { min-height: 48px; padding: 0 18px; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; cursor: pointer; color: var(--muted); font-weight: 600; white-space: nowrap; }
+nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+
+.panel { padding: 20px 0 40px; }
+.panel[hidden] { display: none; }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; margin-bottom: 14px; }
+.control label, .control .lbl { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+.control select, .control input[type="search"] { min-height: 44px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); min-width: 12rem; }
+.kbtns button { min-width: 44px; }
+
+.grid-map { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 4px; font-size: 1rem; }
+.card .sub { margin: 0 0 12px; color: var(--muted); font-size: .88rem; }
+.mapbox { position: relative; }
+#map { width: 100%; height: auto; display: block; }
+#map path { stroke: var(--stroke); stroke-width: calc(.6px * var(--sw, 1)); cursor: pointer; transition: opacity .15s; }
+#map path:hover, #map path:focus-visible { stroke: var(--text); stroke-width: calc(1.6px * var(--sw, 1)); outline: none; }
+#map path.sel { stroke: var(--text); stroke-width: calc(2.4px * var(--sw, 1)); }
+#map.dim path:not(.sel) { opacity: .45; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: .88rem; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid var(--line-strong); }
+.tip { position: absolute; pointer-events: none; background: var(--text); color: var(--bg); padding: 6px 10px; border-radius: 6px; font-size: .85rem; max-width: 240px; transform: translate(-50%, calc(-100% - 12px)); white-space: nowrap; }
+.tip[hidden] { display: none; }
+.note { font-size: .85rem; color: var(--muted); margin: 10px 0 0; }
+
+.insp h3 { font-size: 1.35rem; margin: 0; letter-spacing: -.01em; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+.badge i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.gauge { margin: 6px 0 16px; }
+.gauge svg { width: 100%; height: 56px; display: block; }
+.gauge .cap { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); }
+table.kv { width: 100%; border-collapse: collapse; font-size: .9rem; }
+table.kv td { padding: 5px 0; border-bottom: 1px solid var(--line); }
+table.kv td:nth-child(2), table.kv td:nth-child(3) { text-align: right; }
+table.kv td:nth-child(3) { color: var(--muted); width: 4.5rem; font-size: .82rem; }
+.zprof { margin-top: 14px; }
+.zprof svg { width: 100%; display: block; }
+.empty { color: var(--muted); }
+
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+#scatter, #curve { width: 100%; height: auto; display: block; }
+#scatter circle { cursor: pointer; stroke: var(--surface); stroke-width: 1; }
+#scatter circle.sel { stroke: var(--text); stroke-width: 2.5; }
+.axis text, .lab { fill: var(--muted); font-size: 11px; }
+.axis line, .axis path { stroke: var(--line-strong); }
+.check { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
+.check input { width: 20px; height: 20px; accent-color: var(--accent); }
+
+table.data { width: 100%; border-collapse: collapse; font-size: .9rem; }
+table.data th, table.data td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+table.data th { position: sticky; top: 0; background: var(--surface); }
+table.data th button { background: none; border: 0; padding: 4px 0; cursor: pointer; font-weight: 600; text-align: inherit; min-height: 36px; }
+table.data tbody tr { cursor: pointer; }
+table.data tbody tr:hover, table.data tbody tr.sel { background: var(--accent-soft); }
+.tablewrap { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.cell-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.xtab { border-collapse: collapse; font-size: .9rem; }
+.xtab th, .xtab td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+.stats div { border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; }
+.stats b { display: block; font-size: 1.3rem; }
+.stats span { font-size: .82rem; color: var(--muted); }
+
+.state { padding: 60px 0; text-align: center; color: var(--muted); }
+.state.err { color: var(--text); font-weight: 600; }
+footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--muted); font-size: .88rem; }
+footer p { max-width: 80ch; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 960px) {
+  .grid-map, .grid-2 { grid-template-columns: 1fr; }
+}
+.zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.zoom button { width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); cursor: pointer; font-size: 1.2rem; line-height: 1; }
+#map.grab { cursor: grab; touch-action: none; }
+#map.dragging, #map.dragging path { cursor: grabbing; }
+@media (max-width: 520px) {
+  nav.tabs { flex-wrap: wrap; overflow: visible; }
+  .zoom { position: static; flex-direction: row; margin-top: 8px; }
+  .wrap { padding: 0 14px; }
+  .control, .control select, .control input[type="search"] { width: 100%; min-width: 0; }
+  .controls { gap: 12px; }
+  .kbtns { display: flex; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1 class="brand"><span data-t="brand"></span><small data-t="brandSub"></small></h1>
+    <div class="toggles">
+      <div class="seg" role="group" aria-label="Bahasa / Language">
+        <button type="button" data-lang="id" aria-pressed="true">ID</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="theme" aria-pressed="false" data-t="themeDark"></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h2 data-t="headline"></h2>
+    <p data-t="lede"></p>
+  </section>
+
+  <div id="state" class="state" role="status" data-t="loading"></div>
+
+  <div id="app" hidden>
+    <nav class="tabs" role="tablist" aria-label="Bagian dasbor">
+      <button role="tab" id="t-map" aria-controls="p-map" aria-selected="true" data-t="tabMap"></button>
+      <button role="tab" id="t-pca" aria-controls="p-pca" aria-selected="false" tabindex="-1" data-t="tabPca"></button>
+      <button role="tab" id="t-k" aria-controls="p-k" aria-selected="false" tabindex="-1" data-t="tabK"></button>
+      <button role="tab" id="t-data" aria-controls="p-data" aria-selected="false" tabindex="-1" data-t="tabData"></button>
+    </nav>
+
+    <div class="controls" style="margin-top:18px">
+      <div class="control">
+        <span class="lbl" id="lbl-method" data-t="method"></span>
+        <div class="seg" role="group" aria-labelledby="lbl-method">
+          <button type="button" data-method="kmeans" aria-pressed="true">K-Means</button>
+          <button type="button" data-method="ward" aria-pressed="false">Ward.D2</button>
+        </div>
+      </div>
+      <div class="control">
+        <span class="lbl" id="lbl-k" data-t="kLabel"></span>
+        <div class="seg kbtns" role="group" aria-labelledby="lbl-k" id="kbtns"></div>
+      </div>
+      <div class="control">
+        <label for="picker" data-t="pick"></label>
+        <input type="search" id="picker" list="provlist" autocomplete="off">
+        <datalist id="provlist"></datalist>
+      </div>
+    </div>
+
+    <section class="panel" id="p-map" role="tabpanel" aria-labelledby="t-map">
+      <div class="grid-map">
+        <div class="card">
+          <div class="controls" style="margin-bottom:8px">
+            <div class="control">
+              <label for="colorby" data-t="colorBy"></label>
+              <select id="colorby"></select>
+            </div>
+          </div>
+          <div class="mapbox">
+            <svg id="map" viewBox="0 0 940 360" role="group" aria-label="Peta"></svg>
+            <div class="tip" id="tip" hidden></div>
+            <div class="zoom" role="group" id="zoomgrp">
+              <button type="button" id="zin" data-t-aria="zoomIn">+</button>
+              <button type="button" id="zout" data-t-aria="zoomOut">&minus;</button>
+              <button type="button" id="zreset" data-t-aria="zoomReset">&#8634;</button>
+            </div>
+          </div>
+          <div class="legend" id="legend"></div>
+          <p class="note" id="mapnote"></p>
+          <p class="note" data-t="zoomHint"></p>
+        </div>
+        <aside class="card insp" id="insp" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section class="panel" id="p-pca" role="tabpanel" aria-labelledby="t-pca" hidden>
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-t="pcaTitle"></h3>
+          <p class="sub" data-t="pcaSub"></p>
+          <label class="check"><input type="checkbox" id="arrows" checked> <span data-t="showLoadings"></span></label>
+          <svg id="scatter" viewBox="0 0 640 460" role="group" aria-label="PCA"></svg>
+          <div class="legend" id="legend2"></div>
+        </div>
+        <div class="card">
+          <h3 data-t="loadTitle"></h3>
+          <p class="sub" data-t="loadSub"></p>
+          <table class="kv" id="loadtab"></table>
+          <div class="stats" id="pcastats"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-k" role="tabpanel" aria-labelledby="t-k" hidden>
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-t="curveTitle"></h3>
+          <p class="sub" id="curvesub"></p>
+          <div class="control" style="margin-bottom:8px">
+            <label for="metric" data-t="metric"></label>
+            <select id="metric"></select>
+          </div>
+          <svg id="curve" viewBox="0 0 640 340" role="group" aria-label="Kurva"></svg>
+          <div class="legend" id="legend3"></div>
+          <p class="note" data-t="curveNote"></p>
+        </div>
+        <div class="card">
+          <h3 id="xtitle"></h3>
+          <p class="sub" data-t="xSub"></p>
+          <div id="xtab" style="overflow-x:auto"></div>
+          <div class="stats" id="kstats"></div>
+          <h3 style="margin-top:20px" data-t="stabTitle"></h3>
+          <p class="sub" data-t="stabSub"></p>
+          <table class="kv" id="stab"></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-data" role="tabpanel" aria-labelledby="t-data" hidden>
+      <div class="controls">
+        <div class="control">
+          <label for="filter" data-t="filter"></label>
+          <input type="search" id="filter">
+        </div>
+        <button type="button" class="icon-btn" id="csv" data-t="download"></button>
+      </div>
+      <div class="tablewrap"><table class="data" id="table"></table></div>
+      <p class="note" data-t="tableNote"></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-t="foot1"></p>
+    <p><span data-t="foot2"></span> <a href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces" data-t="geoLink"></a> (CC BY 4.0).</p>
+    <p><a href="https://github.com/Febrianggi/ind-flood-vuln" data-t="repoLink"></a></p>
+  </div>
+</footer>
+
+<script>
+const T = {
+  id: {
+    brand: "Kerentanan Banjir Indonesia 2025", brandSub: "38 provinsi, PCA, K-Means, dan Ward.D2",
+    themeDark: "Mode gelap", themeLight: "Mode terang",
+    headline: "Provinsi mana yang berbagi pola kerawanan banjir?",
+    lede: "Data 2025 untuk 38 provinsi: curah hujan, kepadatan penduduk, kejadian banjir, rumah rusak, dan korban terdampak. Lima variabel diringkas dengan PCA menjadi dua komponen, lalu dikelompokkan dengan K-Means dan Hierarchical Ward.D2. Pilih metode dan jumlah klaster, lalu klik provinsi untuk melihat profilnya.",
+    loading: "Memuat data provinsi dan batas wilayah...", error: "Data gagal dimuat. Jalankan server lokal dari folder repo (python -m http.server 8000), lalu buka http://localhost:8000/dashboard/. Detail: ",
+    tabMap: "Peta", tabPca: "Ruang PCA", tabK: "Memilih k", tabData: "Tabel data",
+    method: "Metode klaster", kLabel: "Jumlah klaster (k)", pick: "Cari provinsi", colorBy: "Warnai peta menurut",
+    cbCluster: "Klaster (metode terpilih)", cbAgree: "Kesepakatan K-Means dan Ward.D2",
+    agreeSame: "Label sama", agreeDiff: "Label berbeda",
+    mapNoteK2: "k = 2 adalah pilihan utama: menang voting silhouette, DBI, dan CH, dan K-Means dipilih karena kedua klasternya stabil.",
+    mapNoteK: "Label diurutkan dari skor dampak banjir rata-rata terendah ke tertinggi, relatif terhadap 38 provinsi tahun 2025.",
+    mapNoteVar: "Warna mengikuti peringkat (kuintil) agar provinsi ekstrem tidak menenggelamkan yang lain.",
+    provinces: "provinsi", selectHint: "Klik provinsi di peta, titik di ruang PCA, atau baris tabel. Bisa juga mengetik nama di kotak Cari provinsi.",
+    impact: "Skor dampak banjir S", impactCap: ["terendah", "tertinggi"], rankOf: (r) => `peringkat ${r} dari 38`,
+    silh: "Silhouette", rank: "Peringkat",
+    zTitle: (lab) => `Profil nilai z dibanding rata-rata klaster ${lab}`, zProv: "Provinsi", zMean: "Rata-rata klaster",
+    pcaTitle: "Provinsi pada bidang PC1 dan PC2", pcaSub: "PC1 (54,48% ragam) = intensitas kejadian dan dampak banjir. PC2 (20,74%) = wilayah padat (atas) lawan wilayah basah (bawah).",
+    showLoadings: "Tampilkan arah variabel", loadTitle: "Loading variabel", loadSub: "Korelasi setiap variabel dengan komponen utama. Luas wilayah dikeluarkan karena MSA = 0,406 < 0,50.",
+    curveTitle: "Kriteria internal untuk k = 2 sampai 8", metric: "Kriteria",
+    curveNote: "Klik titik untuk mengganti k. Voting tiga kriteria pada dua metode memberi 3 dari 6 suara untuk k = 2.",
+    better: { hi: "makin tinggi makin baik", lo: "makin rendah makin baik" },
+    xTitle: (k) => `K-Means lawan Ward.D2 pada k = ${k}`, xSub: "Baris: label K-Means. Kolom: label Ward.D2. Diagonal = provinsi dengan label sama.",
+    ari: "Adjusted Rand Index", same: "Provinsi berlabel sama",
+    stabTitle: "Stabilitas klaster pada k = 2", stabSub: "Rata-rata indeks Jaccard dari 200 sampel bootstrap. Di atas 0,75 stabil, di bawah 0,60 tidak stabil.",
+    stable: "stabil", unstable: "tidak stabil", members: "anggota",
+    filter: "Saring nama provinsi", download: "Unduh CSV tampilan ini",
+    tableNote: "Klik judul kolom untuk mengurutkan, klik baris untuk membuka profil di tab Peta.",
+    noRows: "Tidak ada provinsi yang cocok dengan saringan.",
+    foot1: "Sumber data 2025: curah hujan CHIRPS v3.0 (Climate Hazards Center, UCSB); kepadatan penduduk dan luas wilayah dari BPS; kejadian banjir, rumah rusak, dan korban terdampak dari kompilasi data bencana BNPB. Label kerawanan bersifat relatif antarprovinsi, bukan ukuran risiko absolut.",
+    foot2: "Batas provinsi:", geoLink: "Indonesia GeoJSON & TopoJSON Maps (38 Provinces), Deny Herianto", repoLink: "Kode R, Rmd, dan data di GitHub",
+    levels: { 2: ["Rendah", "Tinggi"], 3: ["Rendah", "Sedang", "Tinggi"], 4: ["Rendah", "Sedang", "Tinggi", "Sangat tinggi"], 5: ["Sangat rendah", "Rendah", "Sedang", "Tinggi", "Sangat tinggi"] },
+    levelN: (i) => `Tingkat ${i}`,
+    kmoStat: "KMO setelah luas wilayah keluar", eigStat: "Ragam dijelaskan PC1 + PC2",
+    v: { rain: ["Curah hujan", "mm/tahun"], density: ["Kepadatan penduduk", "jiwa/km²"], area: ["Luas wilayah", "km²"], events: ["Kejadian banjir", "kali"], houses: ["Rumah rusak", "unit"], affected: ["Korban terdampak", "jiwa"], s: ["Skor dampak S", "rata-rata z"], pc1: ["PC1", "skor"], pc2: ["PC2", "skor"] },
+    m: { Silhouette: "Silhouette", Davies_Bouldin: "Davies-Bouldin (DBI)", Calinski_Harabasz: "Calinski-Harabasz (CH)", WSS_KMeans: "WSS / Elbow (K-Means)" },
+    colProv: "Provinsi", colKm: "K-Means", colWard: "Ward.D2", value: "Nilai",
+    zoomIn: "Perbesar peta", zoomOut: "Perkecil peta", zoomReset: "Kembalikan tampilan peta",
+    zoomHint: "Seret peta untuk menggeser, klik dua kali untuk memperbesar. Memilih provinsi lewat kotak Cari provinsi akan memusatkan peta ke provinsi itu."
+  },
+  en: {
+    brand: "Indonesia Flood Vulnerability 2025", brandSub: "38 provinces, PCA, K-Means, and Ward.D2",
+    themeDark: "Dark mode", themeLight: "Light mode",
+    headline: "Which provinces share a flood vulnerability pattern?",
+    lede: "2025 data for 38 provinces: rainfall, population density, flood events, damaged houses, and people affected. PCA reduces five variables to two components, which are then clustered with K-Means and hierarchical Ward.D2. Pick a method and a number of clusters, then click a province to see its profile.",
+    loading: "Loading province data and boundaries...", error: "The data could not be loaded. Serve the repository folder locally (python -m http.server 8000) and open http://localhost:8000/dashboard/. Details: ",
+    tabMap: "Map", tabPca: "PCA space", tabK: "Choosing k", tabData: "Data table",
+    method: "Clustering method", kLabel: "Number of clusters (k)", pick: "Find a province", colorBy: "Colour the map by",
+    cbCluster: "Cluster (selected method)", cbAgree: "Agreement between K-Means and Ward.D2",
+    agreeSame: "Same label", agreeDiff: "Different label",
+    mapNoteK2: "k = 2 is the main choice: it wins the silhouette, DBI, and CH vote, and K-Means is preferred because both of its clusters are stable.",
+    mapNoteK: "Labels are ordered from the lowest to the highest mean flood impact score, relative to the 38 provinces in 2025.",
+    mapNoteVar: "Colours follow rank (quintiles) so extreme provinces do not wash out the rest.",
+    provinces: "provinces", selectHint: "Click a province on the map, a point in the PCA space, or a table row. You can also type a name in the Find a province box.",
+    impact: "Flood impact score S", impactCap: ["lowest", "highest"], rankOf: (r) => `rank ${r} of 38`,
+    silh: "Silhouette", rank: "Rank",
+    zTitle: (lab) => `z-score profile against the ${lab} cluster mean`, zProv: "Province", zMean: "Cluster mean",
+    pcaTitle: "Provinces on the PC1 and PC2 plane", pcaSub: "PC1 (54.48% of variance) = intensity of flood events and impacts. PC2 (20.74%) = dense regions (top) against wet regions (bottom).",
+    showLoadings: "Show variable directions", loadTitle: "Variable loadings", loadSub: "Correlation of each variable with the principal components. Area was dropped because its MSA = 0.406 < 0.50.",
+    curveTitle: "Internal criteria for k = 2 to 8", metric: "Criterion",
+    curveNote: "Click a point to change k. Voting on three criteria across two methods gives 3 of 6 votes to k = 2.",
+    better: { hi: "higher is better", lo: "lower is better" },
+    xTitle: (k) => `K-Means against Ward.D2 at k = ${k}`, xSub: "Rows: K-Means label. Columns: Ward.D2 label. The diagonal counts provinces with the same label.",
+    ari: "Adjusted Rand Index", same: "Provinces with the same label",
+    stabTitle: "Cluster stability at k = 2", stabSub: "Mean Jaccard index over 200 bootstrap samples. Above 0.75 is stable, below 0.60 is unstable.",
+    stable: "stable", unstable: "unstable", members: "members",
+    filter: "Filter province names", download: "Download this view as CSV",
+    tableNote: "Click a column heading to sort, click a row to open the profile on the Map tab.",
+    noRows: "No province matches the filter.",
+    foot1: "2025 data sources: rainfall from CHIRPS v3.0 (Climate Hazards Center, UCSB); population density and area from BPS (Statistics Indonesia); flood events, damaged houses, and people affected from the BNPB disaster compilation. Vulnerability labels are relative between provinces, not an absolute measure of risk.",
+    foot2: "Province boundaries:", geoLink: "Indonesia GeoJSON & TopoJSON Maps (38 Provinces), Deny Herianto", repoLink: "R code, Rmd, and data on GitHub",
+    levels: { 2: ["Low", "High"], 3: ["Low", "Medium", "High"], 4: ["Low", "Medium", "High", "Very high"], 5: ["Very low", "Low", "Medium", "High", "Very high"] },
+    levelN: (i) => `Level ${i}`,
+    kmoStat: "KMO after dropping area", eigStat: "Variance explained by PC1 + PC2",
+    v: { rain: ["Rainfall", "mm/year"], density: ["Population density", "people/km²"], area: ["Area", "km²"], events: ["Flood events", "count"], houses: ["Damaged houses", "units"], affected: ["People affected", "people"], s: ["Impact score S", "mean z"], pc1: ["PC1", "score"], pc2: ["PC2", "score"] },
+    m: { Silhouette: "Silhouette", Davies_Bouldin: "Davies-Bouldin (DBI)", Calinski_Harabasz: "Calinski-Harabasz (CH)", WSS_KMeans: "WSS / Elbow (K-Means)" },
+    colProv: "Province", colKm: "K-Means", colWard: "Ward.D2", value: "Value",
+    zoomIn: "Zoom in", zoomOut: "Zoom out", zoomReset: "Reset map view",
+    zoomHint: "Drag the map to pan, double-click to zoom in. Choosing a province in the Find a province box centres the map on it."
+  }
+};
+const RAW = ["rain", "density", "area", "events", "houses", "affected"];
+const ZK = { rain: "Curah_Hujan_Rata2_mm", density: "Kepadatan_Penduduk_jiwa_km2", events: "Kejadian_Banjir", houses: "Rumah_Rusak_Akibat_Banjir", affected: "Korban_Terdampak_Banjir" };
+const LOADKEY = { Curah_Hujan_Rata2_mm: "rain", Kepadatan_Penduduk_jiwa_km2: "density", Kejadian_Banjir: "events", Rumah_Rusak_Akibat_Banjir: "houses", Korban_Terdampak_Banjir: "affected" };
+const NS = "http://www.w3.org/2000/svg";
+const $ = (s) => document.querySelector(s);
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+const S = { lang: "id", theme: "light", method: "kmeans", k: 2, sel: null, tab: "map", colorBy: "cluster", metric: "Silhouette", sort: { key: "s", dir: -1 }, filter: "" };
+let D, G, P = [];
+
+function t() { return T[S.lang]; }
+function fmt(x, d = 0) { return Number(x).toLocaleString(S.lang === "id" ? "id-ID" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function el(tag, attrs = {}, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+function mix(a, b, f) {
+  const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const A = p(a), B = p(b);
+  return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * f).toString(16).padStart(2, "0")).join("");
+}
+function ramp(f) { const lo = css("--low"), md = css("--mid"), hi = css("--high"); return f <= .5 ? mix(lo, md, f * 2) : mix(md, hi, (f - .5) * 2); }
+function levelColor(level, k) { return ramp(k === 1 ? 1 : (level - 1) / (k - 1)); }
+function levelName(level, k) { const L = t().levels[k]; return L ? L[level - 1] : t().levelN(level); }
+function clus(k = S.k) { return D.clusters.find((c) => c.k === k); }
+function labelOf(i, method = S.method, k = S.k) { return clus(k)[method][i]; }
+
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("lang") in T) S.lang = h.get("lang");
+  if (["kmeans", "ward"].includes(h.get("m"))) S.method = h.get("m");
+  const k = +h.get("k"); if (k >= 2 && k <= 8) S.k = k;
+  if (["map", "pca", "k", "data"].includes(h.get("tab"))) S.tab = h.get("tab");
+  if (h.get("p")) S.selName = h.get("p");
+}
+function writeHash() {
+  const h = new URLSearchParams({ lang: S.lang, m: S.method, k: S.k, tab: S.tab });
+  if (S.sel !== null) h.set("p", P[S.sel].name);
+  history.replaceState(null, "", "#" + h.toString());
+}
+
+function applyText() {
+  document.documentElement.lang = S.lang;
+  document.querySelectorAll("[data-t]").forEach((n) => { const v = t()[n.dataset.t]; if (typeof v === "string") n.textContent = v; });
+  document.querySelectorAll("[data-t-aria]").forEach((n) => { n.setAttribute("aria-label", t()[n.dataset.tAria]); n.title = t()[n.dataset.tAria]; });
+  $("#theme").textContent = S.theme === "dark" ? t().themeLight : t().themeDark;
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === S.lang));
+  document.title = t().brand;
+}
+
+function project(lon, lat) { return [(lon - 94.5) * 20, (6.5 - lat) * 20]; }
+function pathOf(geom) {
+  const polys = geom.type === "MultiPolygon" ? geom.coordinates : [geom.coordinates];
+  return polys.map((poly) => poly.map((ring) => "M" + ring.map(([x, y]) => project(x, y).map((v) => v.toFixed(1)).join(",")).join("L") + "Z").join("")).join("");
+}
+function buildMap() {
+  const svg = $("#map");
+  G.features.forEach((f) => {
+    const name = f.properties.PROVINSI === "Daerah Istimewa Yogyakarta" ? "DI Yogyakarta" : f.properties.PROVINSI;
+    const i = P.findIndex((p) => p.name === name);
+    if (i < 0) throw new Error("No data for " + name);
+    const pth = el("path", { d: pathOf(f.geometry), tabindex: 0, role: "button", "data-i": i }, svg);
+    pth.addEventListener("mousemove", (e) => tip(i, e));
+    pth.addEventListener("mouseleave", () => { $("#tip").hidden = true; });
+    pth.addEventListener("focus", () => tip(i));
+    pth.addEventListener("blur", () => { $("#tip").hidden = true; });
+    pth.addEventListener("click", () => { if (Date.now() - lastDrag > 250) select(i); });
+    pth.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(i); } });
+  });
+}
+const HOME = [0, 0, 940, 360];
+let lastDrag = 0;
+let view = HOME.slice();
+function setView(v) {
+  const w = Math.min(940, Math.max(60, v[2])), h = w * 360 / 940;
+  const x = Math.min(940 - w, Math.max(0, v[0])), y = Math.min(360 - h, Math.max(0, v[1]));
+  view = [x, y, w, h]; $("#map").setAttribute("viewBox", view.map((n) => n.toFixed(1)).join(" "));
+  $("#map").style.setProperty("--sw", (w / 940).toFixed(3));
+}
+function zoomAt(f, cx = view[0] + view[2] / 2, cy = view[1] + view[3] / 2) {
+  const w = view[2] / f, h = view[3] / f;
+  setView([cx - (cx - view[0]) / f, cy - (cy - view[1]) / f, w, h]);
+}
+function focusProvince(i) {
+  const b = document.querySelector(`#map path[data-i="${i}"]`).getBBox();
+  const w = Math.max(160, Math.max(b.width, b.height * 940 / 360) * 3);
+  setView([b.x + b.width / 2 - w / 2, b.y + b.height / 2 - w * 360 / 940 / 2, w]);
+}
+function wireZoom() {
+  const svg = $("#map");
+  svg.classList.add("grab");
+  $("#zin").addEventListener("click", () => zoomAt(1.6));
+  $("#zout").addEventListener("click", () => zoomAt(1 / 1.6));
+  $("#zreset").addEventListener("click", () => setView(HOME));
+  svg.addEventListener("dblclick", (e) => {
+    const r = svg.getBoundingClientRect();
+    zoomAt(1.8, view[0] + (e.clientX - r.left) / r.width * view[2], view[1] + (e.clientY - r.top) / r.height * view[3]);
+  });
+  let drag = null;
+  svg.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, v: view.slice(), moved: false }; });
+  svg.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    if (!drag.moved) { drag.moved = true; svg.setPointerCapture(e.pointerId); svg.classList.add("dragging"); $("#tip").hidden = true; }
+    const r = svg.getBoundingClientRect();
+    setView([drag.v[0] - dx / r.width * drag.v[2], drag.v[1] - dy / r.height * drag.v[3], drag.v[2]]);
+  });
+  const end = () => { if (drag && drag.moved) { svg.classList.remove("dragging"); lastDrag = Date.now(); } drag = null; };
+  svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+}
+function quintile(key) {
+  const vals = P.map((p) => p[key]).slice().sort((a, b) => a - b);
+  const cuts = [.2, .4, .6, .8].map((q) => vals[Math.floor(q * (vals.length - 1))]);
+  return { bin: (v) => cuts.filter((c) => v > c).length, cuts, min: vals[0], max: vals[vals.length - 1] };
+}
+function fillFor(i) {
+  if (S.colorBy === "cluster") return levelColor(labelOf(i), S.k);
+  if (S.colorBy === "agree") return labelOf(i, "kmeans") === labelOf(i, "ward") ? css("--na") : css("--high");
+  const q = quintile(S.colorBy); return ramp(q.bin(P[i][S.colorBy]) / 4);
+}
+function drawMap() {
+  document.querySelectorAll("#map path").forEach((p) => {
+    const i = +p.dataset.i;
+    p.setAttribute("fill", fillFor(i));
+    p.classList.toggle("sel", i === S.sel);
+    p.setAttribute("aria-label", `${P[i].name}: ${tipText(i)}`);
+  });
+  $("#map").classList.toggle("dim", S.sel !== null);
+  const sel = document.querySelector("#map path.sel"); if (sel) sel.parentNode.appendChild(sel);
+  const lg = $("#legend"); lg.innerHTML = "";
+  const add = (c, txt) => { const s = document.createElement("span"); s.innerHTML = `<i style="background:${c}"></i>`; s.append(txt); lg.appendChild(s); };
+  if (S.colorBy === "cluster") {
+    for (let l = 1; l <= S.k; l++) add(levelColor(l, S.k), `${levelName(l, S.k)} (${clus()[S.method].filter((x) => x === l).length} ${t().provinces})`);
+    $("#mapnote").textContent = S.k === 2 ? t().mapNoteK2 + " " + t().mapNoteK : t().mapNoteK;
+  } else if (S.colorBy === "agree") {
+    const same = P.filter((_, i) => labelOf(i, "kmeans") === labelOf(i, "ward")).length;
+    add(css("--na"), `${t().agreeSame} (${same})`); add(css("--high"), `${t().agreeDiff} (${38 - same})`);
+    $("#mapnote").textContent = t().mapNoteK;
+  } else {
+    const q = quintile(S.colorBy), d = S.colorBy === "s" || S.colorBy.startsWith("pc") || S.colorBy === "rain" ? 1 : 0;
+    const edges = [q.min, ...q.cuts, q.max];
+    for (let b = 0; b < 5; b++) add(ramp(b / 4), `${fmt(edges[b], d)} ${S.lang === "id" ? "sampai" : "to"} ${fmt(edges[b + 1], d)}`);
+    $("#mapnote").textContent = t().mapNoteVar;
+  }
+}
+function tipText(i) {
+  if (S.colorBy === "cluster" || S.colorBy === "agree") return `K-Means ${levelName(labelOf(i, "kmeans"), S.k)}, Ward.D2 ${levelName(labelOf(i, "ward"), S.k)}`;
+  const v = t().v[S.colorBy]; return `${v[0]} ${fmt(P[i][S.colorBy], S.colorBy === "s" || S.colorBy.startsWith("pc") ? 2 : (S.colorBy === "rain" ? 1 : 0))} ${v[1]}`;
+}
+function tip(i, e) {
+  const box = $(".mapbox").getBoundingClientRect(), tp = $("#tip");
+  let x, y;
+  if (e) { x = e.clientX - box.left; y = e.clientY - box.top; }
+  else { const r = document.querySelector(`#map path[data-i="${i}"]`).getBoundingClientRect(); x = r.left + r.width / 2 - box.left; y = r.top - box.top; }
+  tp.innerHTML = `<b>${P[i].name}</b><br>${tipText(i)}`;
+  tp.hidden = false;
+  tp.style.left = Math.min(Math.max(x, 120), box.width - 120) + "px"; tp.style.top = Math.max(y, 56) + "px";
+}
+
+function rankOf(i, key) { return P.filter((p) => p[key] > P[i][key]).length + 1; }
+function drawInspector() {
+  const box = $("#insp");
+  if (S.sel === null) { box.innerHTML = `<h3 style="font-size:1rem">${t().pick}</h3><p class="empty">${t().selectHint}</p>`; return; }
+  const i = S.sel, p = P[i], c = clus(), lv = labelOf(i);
+  const badge = (m, name) => { const l = c[m][i]; return `<span class="badge"><i style="background:${levelColor(l, S.k)}"></i>${name}: ${levelName(l, S.k)}</span>`; };
+  const sOrder = P.map((q, j) => [q.s, j]).sort((a, b) => a[0] - b[0]);
+  const sRank = rankOf(i, "s");
+  let ticks = "";
+  sOrder.forEach(([v, j], n) => {
+    const x = 6 + n * (308 / 37), on = j === i;
+    ticks += `<line x1="${x}" x2="${x}" y1="${on ? 4 : 18}" y2="40" stroke="${on ? css("--text") : levelColor(c[S.method][j], S.k)}" stroke-width="${on ? 4 : 3}"></line>`;
+  });
+  const rows = RAW.map((key) => `<tr><td>${t().v[key][0]} <span class="empty">(${t().v[key][1]})</span></td><td>${fmt(p[key], key === "rain" ? 1 : 0)}</td><td>#${rankOf(i, key)}</td></tr>`).join("");
+  box.innerHTML = `<h3>${p.name}</h3>
+    <div class="badges">${badge("kmeans", "K-Means")}${badge("ward", "Ward.D2")}<span class="badge">${t().silh} ${fmt(c["sil_" + S.method][i], 3)}</span></div>
+    <div class="gauge"><div style="font-size:.85rem;font-weight:600">${t().impact} = ${fmt(p.s, 3)} <span class="empty" style="font-weight:400">(${t().rankOf(sRank)})</span></div>
+      <svg viewBox="0 0 320 44" aria-hidden="true">${ticks}</svg>
+      <div class="cap"><span>${t().impactCap[0]}</span><span>${t().impactCap[1]}</span></div></div>
+    <table class="kv"><thead><tr><td></td><td class="empty">${t().value}</td><td class="empty">${t().rank}</td></tr></thead><tbody>${rows}</tbody></table>
+    <div class="zprof" id="zprof"></div>`;
+  drawZ(i, lv);
+}
+function drawZ(i, lv) {
+  const keys = Object.keys(ZK), members = P.map((_, j) => j).filter((j) => labelOf(j) === lv);
+  const mean = (k) => members.reduce((a, j) => a + D.z[j][ZK[k]], 0) / members.length;
+  const W = 320, rowH = 30, H = keys.length * rowH + 30, x0 = 120, sc = (W - x0 - 10) / 6, mid = x0 + (W - x0 - 10) / 2;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": t().zTitle(levelName(lv, S.k)) });
+  el("line", { x1: mid, x2: mid, y1: 4, y2: H - 22, stroke: css("--line-strong") }, svg);
+  keys.forEach((k, r) => {
+    const y = 10 + r * rowH, z = D.z[i][ZK[k]], m = mean(k);
+    const lab = el("text", { x: 0, y: y + 12, class: "lab" }, svg); lab.textContent = t().v[k][0];
+    const zx = mid + Math.max(-3, Math.min(3, z)) * sc;
+    el("rect", { x: Math.min(mid, zx), y: y + 2, width: Math.abs(zx - mid), height: 14, fill: levelColor(lv, S.k), rx: 2 }, svg);
+    const mx = mid + Math.max(-3, Math.min(3, m)) * sc;
+    el("line", { x1: mx, x2: mx, y1: y - 2, y2: y + 20, stroke: css("--text"), "stroke-width": 2 }, svg);
+  });
+  [-3, 0, 3].forEach((v) => { const tx = el("text", { x: mid + v * sc, y: H - 6, class: "lab", "text-anchor": "middle" }, svg); tx.textContent = v; });
+  const box = $("#zprof");
+  box.innerHTML = `<div style="font-size:.85rem;font-weight:600;margin-bottom:4px">${t().zTitle(levelName(lv, S.k))}</div>`;
+  box.appendChild(svg);
+  box.insertAdjacentHTML("beforeend", `<div class="legend"><span><i style="background:${levelColor(lv, S.k)}"></i>${t().zProv}</span><span><i style="background:${css("--text")};width:3px"></i>${t().zMean}</span></div>`);
+}
+
+function scale(v, a, b, c, d) { return c + (v - a) * (d - c) / (b - a); }
+function hull(pts) {
+  pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (pts.length < 3) return pts;
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const p of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (const p of pts.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+function drawScatter() {
+  const svg = $("#scatter"); svg.innerHTML = "";
+  const W = 640, H = 460, m = { l: 44, r: 16, t: 14, b: 40 };
+  const xs = [-5, 3.2], ys = [-2.2, 3.4];
+  const X = (v) => scale(v, xs[0], xs[1], m.l, W - m.r), Y = (v) => scale(v, ys[0], ys[1], H - m.b, m.t);
+  const ax = el("g", { class: "axis" }, svg);
+  el("line", { x1: X(xs[0]), x2: X(xs[1]), y1: Y(0), y2: Y(0), "stroke-dasharray": "4 4" }, ax);
+  el("line", { x1: X(0), x2: X(0), y1: Y(ys[0]), y2: Y(ys[1]), "stroke-dasharray": "4 4" }, ax);
+  for (let v = -4; v <= 3; v++) { const tx = el("text", { x: X(v), y: H - m.b + 16, "text-anchor": "middle" }, ax); tx.textContent = v; }
+  for (let v = -2; v <= 3; v++) { const tx = el("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end" }, ax); tx.textContent = v; }
+  const xl = el("text", { x: W - m.r, y: H - 6, "text-anchor": "end", class: "lab" }, svg); xl.textContent = "PC1 (54,48%)".replace(",", S.lang === "id" ? "," : ".");
+  const yl = el("text", { x: m.l, y: m.t + 4, class: "lab" }, svg); yl.textContent = "PC2 (20,74%)".replace(",", S.lang === "id" ? "," : ".");
+  for (let l = 1; l <= S.k; l++) {
+    const pts = P.map((p, i) => [X(p.pc1), Y(p.pc2), i]).filter((q) => labelOf(q[2]) === l);
+    const h = hull(pts);
+    if (h.length >= 3) el("polygon", { points: h.map((q) => q.slice(0, 2).join(",")).join(" "), fill: levelColor(l, S.k), "fill-opacity": .14, stroke: levelColor(l, S.k), "stroke-opacity": .6 }, svg);
+  }
+  if ($("#arrows").checked) {
+    const sc = 2.6;
+    D.loadings.forEach((r) => {
+      const x2 = X(r.PC1 * sc), y2 = Y(r.PC2 * sc);
+      el("line", { x1: X(0), y1: Y(0), x2, y2, stroke: css("--accent"), "stroke-width": 2, "marker-end": "url(#arr)" }, svg);
+      const tx = el("text", { x: x2 + (r.PC1 < 0 ? -4 : 4), y: y2 + (r.PC2 < 0 ? 14 : -6), "text-anchor": r.PC1 < 0 ? "end" : "start", fill: css("--accent"), "font-size": 12, "font-weight": 600 }, svg);
+      tx.textContent = t().v[LOADKEY[r.Variabel]][0];
+    });
+    const defs = el("defs", {}, svg), mk = el("marker", { id: "arr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, defs);
+    el("path", { d: "M0,0L10,5L0,10Z", fill: css("--accent") }, mk);
+  }
+  P.forEach((p, i) => {
+    const c = el("circle", { "data-f": "p" + i, cx: X(p.pc1), cy: Y(p.pc2), r: i === S.sel ? 8 : 6, fill: levelColor(labelOf(i), S.k), tabindex: 0, role: "button", "aria-label": `${p.name}, PC1 ${fmt(p.pc1, 2)}, PC2 ${fmt(p.pc2, 2)}, ${levelName(labelOf(i), S.k)}` }, svg);
+    if (i === S.sel) c.classList.add("sel");
+    const tt = el("title", {}, c); tt.textContent = `${p.name} (${levelName(labelOf(i), S.k)})`;
+    c.addEventListener("click", () => select(i));
+    c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(i); } });
+  });
+  if (S.sel !== null) {
+    const p = P[S.sel], tx = el("text", { x: X(p.pc1) + 10, y: Y(p.pc2) - 10, "font-size": 13, "font-weight": 700, fill: css("--text") }, svg);
+    tx.textContent = p.name;
+  }
+  legendLevels("#legend2");
+  const lt = $("#loadtab");
+  lt.innerHTML = `<thead><tr><td></td><td><b>PC1</b></td><td><b>PC2</b></td></tr></thead><tbody>` +
+    D.loadings.map((r) => `<tr><td>${t().v[LOADKEY[r.Variabel]][0]}</td><td>${fmt(r.PC1, 3)}</td><td>${fmt(r.PC2, 3)}</td></tr>`).join("") + "</tbody>";
+  const cum = D.eigen[1].Varians_Kumulatif * 100;
+  $("#pcastats").innerHTML = `<div><b>${fmt(D.kmo.after, 3)}</b><span>${t().kmoStat}</span></div><div><b>${fmt(cum, 2)}%</b><span>${t().eigStat}</span></div>`;
+}
+function legendLevels(sel) {
+  const lg = $(sel); lg.innerHTML = "";
+  for (let l = 1; l <= S.k; l++) lg.insertAdjacentHTML("beforeend", `<span><i style="background:${levelColor(l, S.k)}"></i>${levelName(l, S.k)}</span>`);
+}
+
+function drawCurve() {
+  const svg = $("#curve"); svg.innerHTML = "";
+  const W = 640, H = 340, m = { l: 54, r: 16, t: 16, b: 40 };
+  const meth = [["K-Means", "kmeans", css("--accent")], ["Hierarchical Ward", "ward", css("--high")]];
+  const key = S.metric;
+  const rows = D.evaluation.filter((r) => key !== "WSS_KMeans" || r.Metode === "K-Means");
+  const vals = rows.map((r) => r[key]), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * .12 || 1;
+  const X = (k) => scale(k, 2, 8, m.l, W - m.r), Y = (v) => scale(v, lo - pad, hi + pad, H - m.b, m.t);
+  const ax = el("g", { class: "axis" }, svg);
+  el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }, ax);
+  for (let k = 2; k <= 8; k++) { const tx = el("text", { x: X(k), y: H - m.b + 18, "text-anchor": "middle" }, ax); tx.textContent = "k = " + k; }
+  for (let j = 0; j <= 4; j++) { const v = lo - pad + (hi - lo + 2 * pad) * j / 4; const tx = el("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end" }, ax); tx.textContent = fmt(v, key === "Silhouette" || key === "Davies_Bouldin" ? 2 : 0); el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), "stroke-opacity": .25 }, ax); }
+  el("rect", { x: X(S.k) - 14, y: m.t, width: 28, height: H - m.b - m.t, fill: css("--accent-soft") }, svg).parentNode.insertBefore(svg.lastChild, ax);
+  const lg = $("#legend3"); lg.innerHTML = "";
+  meth.forEach(([name, mk, col]) => {
+    const pts = D.evaluation.filter((r) => r.Metode === name);
+    if (key === "WSS_KMeans" && mk === "ward") return;
+    el("polyline", { points: pts.map((r) => X(r.k) + "," + Y(r[key])).join(" "), fill: "none", stroke: col, "stroke-width": 2.5 }, svg);
+    pts.forEach((r) => {
+      const c = el("circle", { "data-f": `c${mk}${r.k}`, cx: X(r.k), cy: Y(r[key]), r: r.k === S.k ? 7 : 5, fill: col, stroke: css("--surface"), "stroke-width": 2, tabindex: 0, role: "button", "aria-label": `${name}, k = ${r.k}, ${t().m[key]} ${fmt(r[key], 3)}`, style: "cursor:pointer" }, svg);
+      const tt = el("title", {}, c); tt.textContent = `${name}, k = ${r.k}: ${fmt(r[key], 3)}`;
+      c.addEventListener("click", () => setK(r.k));
+      c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setK(r.k); } });
+    });
+    lg.insertAdjacentHTML("beforeend", `<span><i style="background:${col}"></i>${name === "K-Means" ? "K-Means" : "Ward.D2"}</span>`);
+  });
+  $("#curvesub").textContent = `${t().m[key]}: ${key === "Davies_Bouldin" || key === "WSS_KMeans" ? t().better.lo : t().better.hi}.`;
+}
+function ari(a, b) {
+  const n = a.length, c2 = (x) => x * (x - 1) / 2, tab = {}, ra = {}, rb = {};
+  a.forEach((x, i) => { const key = x + "_" + b[i]; tab[key] = (tab[key] || 0) + 1; ra[x] = (ra[x] || 0) + 1; rb[b[i]] = (rb[b[i]] || 0) + 1; });
+  const sij = Object.values(tab).reduce((s, v) => s + c2(v), 0), sa = Object.values(ra).reduce((s, v) => s + c2(v), 0), sb = Object.values(rb).reduce((s, v) => s + c2(v), 0);
+  const e = sa * sb / c2(n);
+  return (sij - e) / ((sa + sb) / 2 - e);
+}
+function drawXtab() {
+  const c = clus();
+  $("#xtitle").textContent = t().xTitle(S.k);
+  let h = `<table class="xtab"><thead><tr><th></th>`;
+  for (let b = 1; b <= S.k; b++) h += `<th><span class="cell-dot" style="background:${levelColor(b, S.k)}"></span>${levelName(b, S.k)}</th>`;
+  h += "</tr></thead><tbody>";
+  for (let a = 1; a <= S.k; a++) {
+    h += `<tr><th><span class="cell-dot" style="background:${levelColor(a, S.k)}"></span>${levelName(a, S.k)}</th>`;
+    for (let b = 1; b <= S.k; b++) { const n = c.kmeans.filter((x, i) => x === a && c.ward[i] === b).length; h += `<td${a === b ? ' style="font-weight:700"' : ""}>${n || ""}</td>`; }
+    h += "</tr>";
+  }
+  $("#xtab").innerHTML = h + "</tbody></table>";
+  const same = c.kmeans.filter((x, i) => x === c.ward[i]).length;
+  $("#kstats").innerHTML = `<div><b>${fmt(ari(c.kmeans, c.ward), 3)}</b><span>${t().ari}</span></div><div><b>${same} / 38</b><span>${t().same}</span></div>`;
+  $("#stab").innerHTML = "<tbody>" + D.stability.map((r) => {
+    const m = r.Metode === "K-Means" ? "kmeans" : "ward", n = clus(2)[m].filter((x) => x === r.Level).length;
+    return `<tr><td><span class="cell-dot" style="background:${levelColor(r.Level, 2)}"></span>${r.Metode === "K-Means" ? "K-Means" : "Ward.D2"} ${levelName(r.Level, 2)} (${n} ${t().members})</td><td>${fmt(r.Jaccard, 3)}</td><td>${r.Jaccard >= .75 ? t().stable : r.Jaccard < .6 ? t().unstable : ""}</td></tr>`;
+  }).join("") + "</tbody>";
+}
+
+const COLS = ["s", "pc1", "pc2", "km", "ward", ...RAW];
+function cellVal(i, key) { return key === "km" ? labelOf(i, "kmeans") : key === "ward" ? labelOf(i, "ward") : P[i][key]; }
+function cellTxt(i, key) {
+  if (key === "km" || key === "ward") { const l = cellVal(i, key); return `<span class="cell-dot" style="background:${levelColor(l, S.k)}"></span>${levelName(l, S.k)}`; }
+  return fmt(P[i][key], key === "s" || key.startsWith("pc") ? 3 : key === "rain" ? 1 : 0);
+}
+function colName(key) { return key === "km" ? t().colKm : key === "ward" ? t().colWard : t().v[key][0]; }
+function rowsView() {
+  const f = S.filter.trim().toLowerCase();
+  const idx = P.map((_, i) => i).filter((i) => !f || P[i].name.toLowerCase().includes(f));
+  const { key, dir } = S.sort;
+  return idx.sort((a, b) => key === "name" ? dir * P[a].name.localeCompare(P[b].name) : dir * (cellVal(a, key) - cellVal(b, key)));
+}
+function drawTable() {
+  const tb = $("#table"), arrow = (k) => S.sort.key === k ? (S.sort.dir > 0 ? " ▲" : " ▼") : "";
+  const sortAttr = (k) => S.sort.key === k ? (S.sort.dir > 0 ? "ascending" : "descending") : "none";
+  let h = `<thead><tr><th aria-sort="${sortAttr("name")}"><button type="button" data-sort="name">${t().colProv}${arrow("name")}</button></th>` +
+    COLS.map((k) => `<th aria-sort="${sortAttr(k)}"><button type="button" data-sort="${k}">${colName(k)}${arrow(k)}</button></th>`).join("") + "</tr></thead><tbody>";
+  const rows = rowsView();
+  if (!rows.length) h += `<tr><td colspan="${COLS.length + 1}" class="empty" style="text-align:left">${t().noRows}</td></tr>`;
+  rows.forEach((i) => { h += `<tr data-i="${i}" tabindex="0"${i === S.sel ? ' class="sel"' : ""}><td>${P[i].name}</td>` + COLS.map((k) => `<td>${cellTxt(i, k)}</td>`).join("") + "</tr>"; });
+  tb.innerHTML = h + "</tbody>";
+  tb.querySelectorAll("[data-sort]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.sort; S.sort = S.sort.key === k ? { key: k, dir: -S.sort.dir } : { key: k, dir: k === "name" ? 1 : -1 }; drawTable();
+    tb.querySelector(`[data-sort="${k}"]`).focus();
+  }));
+  tb.querySelectorAll("tbody tr[data-i]").forEach((r) => {
+    const go = () => { select(+r.dataset.i); setTab("map"); };
+    r.addEventListener("click", go);
+    r.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+  });
+}
+function downloadCsv() {
+  const head = [t().colProv, ...COLS.map((k) => k === "km" || k === "ward" ? `${colName(k)} (k=${S.k})` : colName(k))];
+  const lines = [head, ...rowsView().map((i) => [P[i].name, ...COLS.map((k) => k === "km" || k === "ward" ? levelName(cellVal(i, k), S.k) : P[i][k])])];
+  const csv = lines.map((r) => r.map((v) => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `flood_vulnerability_2025_k${S.k}_${S.lang}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function fillSelects() {
+  const cb = $("#colorby"), keep = S.colorBy;
+  cb.innerHTML = `<option value="cluster">${t().cbCluster}</option><option value="agree">${t().cbAgree}</option>` +
+    ["s", ...RAW, "pc1", "pc2"].map((k) => `<option value="${k}">${t().v[k][0]} (${t().v[k][1]})</option>`).join("");
+  cb.value = keep;
+  const ms = $("#metric"); ms.innerHTML = Object.keys(t().m).map((k) => `<option value="${k}">${t().m[k]}</option>`).join(""); ms.value = S.metric;
+  $("#provlist").innerHTML = P.map((p) => `<option value="${p.name}">`).join("");
+  $("#kbtns").innerHTML = [2, 3, 4, 5, 6, 7, 8].map((k) => `<button type="button" data-k="${k}" data-f="k${k}" aria-pressed="${k === S.k}">${k}</button>`).join("");
+  $("#kbtns").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => setK(+b.dataset.k)));
+}
+function render() {
+  applyText(); fillSelects();
+  document.querySelectorAll("[data-method]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.method === S.method));
+  drawMap(); drawInspector(); drawScatter(); drawCurve(); drawXtab(); drawTable();
+  writeHash();
+}
+function keepFocus(fn) {
+  const f = document.activeElement && document.activeElement.getAttribute("data-f");
+  fn();
+  const n = f && document.querySelector(`[data-f="${f}"]`); if (n) n.focus();
+}
+function select(i) { keepFocus(() => { S.sel = i === S.sel ? null : i; $("#picker").value = S.sel === null ? "" : P[S.sel].name; render(); }); }
+function setK(k) { keepFocus(() => { S.k = k; render(); }); }
+function setTab(name) {
+  S.tab = name;
+  document.querySelectorAll('[role="tab"]').forEach((b) => { const on = b.id === "t-" + name; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $("#" + b.getAttribute("aria-controls")).hidden = !on; });
+  writeHash();
+}
+
+function wire() {
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => { S.lang = b.dataset.lang; store.set("fv-lang", S.lang); render(); }));
+  $("#theme").addEventListener("click", () => {
+    S.theme = S.theme === "dark" ? "light" : "dark"; store.set("fv-theme", S.theme);
+    document.documentElement.dataset.theme = S.theme; $("#theme").setAttribute("aria-pressed", S.theme === "dark"); render();
+  });
+  document.querySelectorAll("[data-method]").forEach((b) => b.addEventListener("click", () => { S.method = b.dataset.method; render(); }));
+  $("#colorby").addEventListener("change", (e) => { S.colorBy = e.target.value; drawMap(); });
+  $("#metric").addEventListener("change", (e) => { S.metric = e.target.value; drawCurve(); });
+  $("#arrows").addEventListener("change", drawScatter);
+  $("#filter").addEventListener("input", (e) => { S.filter = e.target.value; drawTable(); });
+  $("#csv").addEventListener("click", downloadCsv);
+  $("#picker").addEventListener("change", (e) => { const i = P.findIndex((p) => p.name.toLowerCase() === e.target.value.trim().toLowerCase()); if (i >= 0) { S.sel = null; select(i); setTab("map"); focusProvince(i); } });
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  tabs.forEach((b, n) => {
+    b.addEventListener("click", () => setTab(b.id.slice(2)));
+    b.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+      const nb = tabs[(n + d + tabs.length) % tabs.length]; setTab(nb.id.slice(2)); nb.focus();
+    });
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.sel !== null) select(S.sel); });
+}
+
+async function start() {
+  S.lang = store.get("fv-lang") || ((navigator.language || "id").startsWith("en") ? "en" : "id");
+  S.theme = store.get("fv-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  readHash();
+  document.documentElement.dataset.theme = S.theme; $("#theme").setAttribute("aria-pressed", S.theme === "dark");
+  applyText();
+  try {
+    const [d, g] = await Promise.all(["../data/dashboard_2025.json", "../data/indonesia-38-provinces.geojson"].map(async (u) => {
+      const r = await fetch(u); if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return r.json();
+    }));
+    D = d; G = g; P = D.provinces;
+    if (P.length !== 38 || D.clusters.length !== 7) throw new Error("unexpected data shape");
+    buildMap();
+    if (S.selName) S.sel = P.findIndex((p) => p.name === S.selName); if (S.sel < 0) S.sel = null;
+    $("#state").hidden = true; $("#app").hidden = false;
+    wire(); wireZoom(); render(); setTab(S.tab);
+  } catch (err) {
+    const st = $("#state"); st.classList.add("err"); st.textContent = t().error + err.message;
+  }
+}
+start();
+</script>
+</body>
+</html>
