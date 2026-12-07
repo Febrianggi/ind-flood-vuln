@@ -6,111 +6,174 @@ Riwayat perubahan per commit beserta daftar berkas yang berubah di repositori in
 
 Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
-## 2026-12-06 — Menambahkan kredit kontributor proyek dan melengkapi kode commit catatan perubahan
+## Daftar Isi
 
-- **Ringkasan:** Menambahkan trailer co-author untuk mencantumkan kontributor proyek pada GitHub serta melengkapi kode commit `c6c08b7` pada kedua catatan perubahan.
-- **Berkas berubah (2):**
-  - `M` `CHANGELOG.id.md`
-  - `M` `CHANGELOG.md`
+- [2026-12-07 — Pembaruan catatan perubahan dwibahasa dengan daftar isi dan penjelasan berkas](#2026-12-07-pembaruan-catatan-perubahan-dwibahasa-dengan-daftar-isi-dan-penjelasan-berkas)
+- [`2c02630` · 2026-12-06 — Menambahkan kredit kontributor proyek dan melengkapi kode commit catatan perubahan](#2c02630-2026-12-06-menambahkan-kredit-kontributor-proyek-dan-melengkapi-kode-commit-catatan-perubahan)
+- [`c6c08b7` · 2026-12-06 — Pembaruan latar hero dasbor, tombol tema beranimasi, dan overlay landmark interaktif di atas peta](#c6c08b7-2026-12-06-pembaruan-latar-hero-dasbor-tombol-tema-beranimasi-dan-overlay-landmark-interaktif-di-atas-peta)
+- [`809983e` · 2026-12-06 — Mengganti catatan perubahan menjadi riwayat per commit beserta daftar berkas](#809983e-2026-12-06-mengganti-catatan-perubahan-menjadi-riwayat-per-commit-beserta-daftar-berkas)
+- [`0aad5fe` · 2026-12-06 — Menambahkan analisis kerawanan banjir, peta statis, dan dasbor interaktif](#0aad5fe-2026-12-06-menambahkan-analisis-kerawanan-banjir-peta-statis-dan-dasbor-interaktif)
+- [`00c43aa` · 2026-12-06 — Commit awal](#00c43aa-2026-12-06-commit-awal)
 
-## `c6c08b7` · 2026-12-06 — Pembaruan latar hero dasbor, tombol tema beranimasi, dan overlay landmark interaktif di atas peta
+---
 
-- **Ringkasan:** Menambahkan latar hero lanskap sungai monsun yang dicerahkan dengan pudar opasitas dan gradien bertingkat sebelum konten (`dashboard/img/flood-hero-*.webp`), tipografi Archivo/Public Sans yang tegas, kapsul tombol tema bulan/matahari beranimasi, kartu sorotan landmark untuk ke-38 provinsi langsung di atas peta (`dashboard/img/landmarks/*.webp`) berdampingan dengan poligon provinsi yang tetap dapat digeser dan diklik, animasi zoom halus, reset peta saat pencarian dihapus, atribusi lisensi foto Wikimedia Commons (`data/DATA_LICENSE*.md`), serta pembaruan README dan catatan perubahan dwibahasa.
+## 2026-12-07: Pembaruan catatan perubahan dwibahasa dengan daftar isi dan penjelasan berkas
+
+Menata ulang kedua catatan perubahan menjadi dokumentasi teknis per commit yang dapat dinavigasi, lengkap dengan ringkasan naratif, rincian perubahan, penjelasan tiap berkas, serta pelengkapan kode commit yang belum tercantum.
+
+### Ringkasan perubahan
+
+- **Daftar isi interaktif (`CHANGELOG.md`, `CHANGELOG.id.md`):** Menambahkan tautan navigasi dari yang terbaru menggunakan jangkar tanda hubung tunggal yang cocok dengan setiap judul commit.
+- **Pelengkapan kode commit (`CHANGELOG.md`, `CHANGELOG.id.md`):** Melengkapi kode commit singkat `2c02630` (2026-12-06) pada entri kredit kontributor yang sebelumnya belum memiliki hash.
+- **Rincian perubahan dan anotasi berkas (`CHANGELOG.md`, `CHANGELOG.id.md`):** Menambahkan paragraf ringkasan naratif, poin `Ringkasan perubahan` untuk commit substantif, dan keterangan singkat pada setiap berkas yang berubah.
+
+### Berkas berubah (2)
+
+- `M` `CHANGELOG.id.md` — Memperbarui catatan perubahan Indonesia dengan Daftar Isi, pelengkapan hash `2c02630`, ringkasan naratif, dan penjelasan per berkas
+- `M` `CHANGELOG.md` — Memperbarui catatan perubahan Inggris dengan Table of Contents, pelengkapan hash `2c02630`, ringkasan naratif, dan penjelasan per berkas
+
+---
+
+## `2c02630` (2026-12-06): Menambahkan kredit kontributor proyek dan melengkapi kode commit catatan perubahan
+
+Menambahkan trailer `Co-authored-by` pada metadata commit untuk mencantumkan ketiga kontributor proyek di GitHub serta melengkapi kode commit `c6c08b7` pada kedua catatan perubahan dwibahasa.
+
+### Berkas berubah (2)
+
+- `M` `CHANGELOG.id.md` — Menambahkan entri commit kredit kontributor dan melengkapi kode commit `c6c08b7`
+- `M` `CHANGELOG.md` — Menambahkan entri commit kredit kontributor dan melengkapi kode commit `c6c08b7`
+
+---
+
+## `c6c08b7` (2026-12-06): Pembaruan latar hero dasbor, tombol tema beranimasi, dan overlay landmark interaktif di atas peta
+
+Menghadirkan pembaruan visual dan interaktivitas utama pada dasbor kerawanan banjir 2025, memadukan latar hero sungai monsun dan kapsul tema beranimasi dengan kartu sorotan landmark 38 provinsi langsung di atas peta interaktif.
+
+### Ringkasan perubahan
+
+- **Latar hero & tipografi (`dashboard/index.html`, `dashboard/img/flood-hero-*.webp`):** Menambahkan gambar hero sungai monsun WebP responsif (768/1280/1920 px) dengan pudar opasitas bawah, gradien transisi bertingkat, dan tipografi Archivo/Public Sans.
+- **Kapsul kontrol beranimasi (`dashboard/index.html`):** Membangun kapsul kontrol frosted yang menggabungkan pengalih bahasa `ID / EN` dengan tombol tema bulan/matahari melingkar beranimasi.
+- **Sorotan landmark 38 provinsi di peta (`dashboard/index.html`, `dashboard/img/landmarks/*.webp`):** Menyematkan kartu foto landmark dan konteks provinsi di sisi kiri peta yang diperbesar sambil mempertahankan poligon provinsi yang dapat digeser/diklik, animasi zoom halus, dan reset pencarian.
+- **Atribusi lisensi & dokumentasi (`data/DATA_LICENSE*.md`, `README*.md`, `CHANGELOG*.md`):** Mendokumentasikan pencipta dan lisensi Wikimedia Commons untuk ke-38 foto landmark serta memperbarui README dan catatan perubahan dwibahasa.
+
 <details>
 <summary>Berkas berubah (48)</summary>
 
-- `M` `CHANGELOG.id.md`
-- `M` `CHANGELOG.md`
-- `M` `README.id.md`
-- `M` `README.md`
-- `A` `dashboard/img/flood-hero-1280.webp`
-- `A` `dashboard/img/flood-hero-1920.webp`
-- `A` `dashboard/img/flood-hero-768.webp`
-- `A` `dashboard/img/landmarks/aceh.webp`
-- `A` `dashboard/img/landmarks/bali.webp`
-- `A` `dashboard/img/landmarks/bangka-belitung.webp`
-- `A` `dashboard/img/landmarks/banten.webp`
-- `A` `dashboard/img/landmarks/bengkulu.webp`
-- `A` `dashboard/img/landmarks/di-yogyakarta.webp`
-- `A` `dashboard/img/landmarks/dki-jakarta.webp`
-- `A` `dashboard/img/landmarks/gorontalo.webp`
-- `A` `dashboard/img/landmarks/jambi.webp`
-- `A` `dashboard/img/landmarks/jawa-barat.webp`
-- `A` `dashboard/img/landmarks/jawa-tengah.webp`
-- `A` `dashboard/img/landmarks/jawa-timur.webp`
-- `A` `dashboard/img/landmarks/kalimantan-barat.webp`
-- `A` `dashboard/img/landmarks/kalimantan-selatan.webp`
-- `A` `dashboard/img/landmarks/kalimantan-tengah.webp`
-- `A` `dashboard/img/landmarks/kalimantan-timur.webp`
-- `A` `dashboard/img/landmarks/kalimantan-utara.webp`
-- `A` `dashboard/img/landmarks/kepulauan-riau.webp`
-- `A` `dashboard/img/landmarks/lampung.webp`
-- `A` `dashboard/img/landmarks/maluku-utara.webp`
-- `A` `dashboard/img/landmarks/maluku.webp`
-- `A` `dashboard/img/landmarks/nusa-tenggara-barat.webp`
-- `A` `dashboard/img/landmarks/nusa-tenggara-timur.webp`
-- `A` `dashboard/img/landmarks/papua-barat-daya.webp`
-- `A` `dashboard/img/landmarks/papua-barat.webp`
-- `A` `dashboard/img/landmarks/papua-pegunungan.webp`
-- `A` `dashboard/img/landmarks/papua-selatan.webp`
-- `A` `dashboard/img/landmarks/papua-tengah.webp`
-- `A` `dashboard/img/landmarks/papua.webp`
-- `A` `dashboard/img/landmarks/riau.webp`
-- `A` `dashboard/img/landmarks/sulawesi-barat.webp`
-- `A` `dashboard/img/landmarks/sulawesi-selatan.webp`
-- `A` `dashboard/img/landmarks/sulawesi-tengah.webp`
-- `A` `dashboard/img/landmarks/sulawesi-tenggara.webp`
-- `A` `dashboard/img/landmarks/sulawesi-utara.webp`
-- `A` `dashboard/img/landmarks/sumatera-barat.webp`
-- `A` `dashboard/img/landmarks/sumatera-selatan.webp`
-- `A` `dashboard/img/landmarks/sumatera-utara.webp`
-- `M` `dashboard/index.html`
-- `M` `data/DATA_LICENSE.id.md`
-- `M` `data/DATA_LICENSE.md`
+- `M` `CHANGELOG.id.md` — Menambahkan entri untuk latar hero dasbor, tombol tema beranimasi, dan overlay landmark
+- `M` `CHANGELOG.md` — Menambahkan entri bahasa Inggris untuk pembaruan latar hero, tombol tema, dan overlay landmark
+- `M` `README.id.md` — Mendokumentasikan kapsul kontrol frosted, reset zoom halus, dan kartu Sorotan Provinsi di peta
+- `M` `README.md` — Memperbarui panduan dasbor untuk kapsul tombol frosted, reset zoom peta, dan kartu sorotan landmark
+- `A` `dashboard/img/flood-hero-1280.webp` — Menambahkan gambar latar hero sungai monsun WebP responsif lebar 1280 px
+- `A` `dashboard/img/flood-hero-1920.webp` — Menambahkan gambar latar hero sungai monsun WebP responsif lebar 1920 px
+- `A` `dashboard/img/flood-hero-768.webp` — Menambahkan gambar latar hero sungai monsun WebP responsif lebar 768 px
+- `A` `dashboard/img/landmarks/aceh.webp` — Menambahkan foto landmark Aceh (Masjid Raya Baiturrahman)
+- `A` `dashboard/img/landmarks/bali.webp` — Menambahkan foto landmark Bali (Pura Ulun Danu Beratan)
+- `A` `dashboard/img/landmarks/bangka-belitung.webp` — Menambahkan foto landmark Kepulauan Bangka Belitung (Mercusuar Pulau Lengkuas)
+- `A` `dashboard/img/landmarks/banten.webp` — Menambahkan foto landmark Banten (Masjid Agung Banten)
+- `A` `dashboard/img/landmarks/bengkulu.webp` — Menambahkan foto landmark Bengkulu (Benteng Marlborough)
+- `A` `dashboard/img/landmarks/di-yogyakarta.webp` — Menambahkan foto landmark DI Yogyakarta (Tugu Yogyakarta)
+- `A` `dashboard/img/landmarks/dki-jakarta.webp` — Menambahkan foto landmark DKI Jakarta (Monumen Nasional (Monas) dan lanskap Jakarta)
+- `A` `dashboard/img/landmarks/gorontalo.webp` — Menambahkan foto landmark Gorontalo (Benteng Otanaha)
+- `A` `dashboard/img/landmarks/jambi.webp` — Menambahkan foto landmark Jambi (Kompleks Candi Muaro Jambi)
+- `A` `dashboard/img/landmarks/jawa-barat.webp` — Menambahkan foto landmark Jawa Barat (Gedung Sate)
+- `A` `dashboard/img/landmarks/jawa-tengah.webp` — Menambahkan foto landmark Jawa Tengah (Candi Borobudur)
+- `A` `dashboard/img/landmarks/jawa-timur.webp` — Menambahkan foto landmark Jawa Timur (Gunung Bromo)
+- `A` `dashboard/img/landmarks/kalimantan-barat.webp` — Menambahkan foto landmark Kalimantan Barat (Tugu Khatulistiwa, Pontianak)
+- `A` `dashboard/img/landmarks/kalimantan-selatan.webp` — Menambahkan foto landmark Kalimantan Selatan (Kota Banjarmasin dan tepian sungai)
+- `A` `dashboard/img/landmarks/kalimantan-tengah.webp` — Menambahkan foto landmark Kalimantan Tengah (Taman Nasional Tanjung Puting)
+- `A` `dashboard/img/landmarks/kalimantan-timur.webp` — Menambahkan foto landmark Kalimantan Timur (Masjid Islamic Center Samarinda)
+- `A` `dashboard/img/landmarks/kalimantan-utara.webp` — Menambahkan foto landmark Kalimantan Utara (Islamic Center Baitul Izzah, Tarakan)
+- `A` `dashboard/img/landmarks/kepulauan-riau.webp` — Menambahkan foto landmark Kepulauan Riau (Jembatan Barelang)
+- `A` `dashboard/img/landmarks/lampung.webp` — Menambahkan foto landmark Lampung (Menara Siger)
+- `A` `dashboard/img/landmarks/maluku-utara.webp` — Menambahkan foto landmark Maluku Utara (Gunung Gamalama, Ternate)
+- `A` `dashboard/img/landmarks/maluku.webp` — Menambahkan foto landmark Maluku (Jembatan Merah Putih)
+- `A` `dashboard/img/landmarks/nusa-tenggara-barat.webp` — Menambahkan foto landmark Nusa Tenggara Barat (Gunung Rinjani)
+- `A` `dashboard/img/landmarks/nusa-tenggara-timur.webp` — Menambahkan foto landmark Nusa Tenggara Timur (Pulau Padar, Taman Nasional Komodo)
+- `A` `dashboard/img/landmarks/papua-barat-daya.webp` — Menambahkan foto landmark Papua Barat Daya (Kepulauan Raja Ampat)
+- `A` `dashboard/img/landmarks/papua-barat.webp` — Menambahkan foto landmark Papua Barat (Pegunungan Arfak)
+- `A` `dashboard/img/landmarks/papua-pegunungan.webp` — Menambahkan foto landmark Papua Pegunungan (Lembah Baliem, Wamena)
+- `A` `dashboard/img/landmarks/papua-selatan.webp` — Menambahkan foto landmark Papua Selatan (Taman Nasional Wasur, Merauke)
+- `A` `dashboard/img/landmarks/papua-tengah.webp` — Menambahkan foto landmark Papua Tengah (Puncak Jaya, Taman Nasional Lorentz)
+- `A` `dashboard/img/landmarks/papua.webp` — Menambahkan foto landmark Papua (Jembatan Youtefa, Teluk Jayapura)
+- `A` `dashboard/img/landmarks/riau.webp` — Menambahkan foto landmark Riau (Istana Siak Sri Indrapura)
+- `A` `dashboard/img/landmarks/sulawesi-barat.webp` — Menambahkan foto landmark Sulawesi Barat (Perahu layar Sandeq)
+- `A` `dashboard/img/landmarks/sulawesi-selatan.webp` — Menambahkan foto landmark Sulawesi Selatan (Benteng Rotterdam)
+- `A` `dashboard/img/landmarks/sulawesi-tengah.webp` — Menambahkan foto landmark Sulawesi Tengah (Danau Lindu, Taman Nasional Lore Lindu)
+- `A` `dashboard/img/landmarks/sulawesi-tenggara.webp` — Menambahkan foto landmark Sulawesi Tenggara (Benteng Keraton Buton (Wolio))
+- `A` `dashboard/img/landmarks/sulawesi-utara.webp` — Menambahkan foto landmark Sulawesi Utara (Taman Nasional Bunaken)
+- `A` `dashboard/img/landmarks/sumatera-barat.webp` — Menambahkan foto landmark Sumatera Barat (Jam Gadang)
+- `A` `dashboard/img/landmarks/sumatera-selatan.webp` — Menambahkan foto landmark Sumatera Selatan (Jembatan Ampera)
+- `A` `dashboard/img/landmarks/sumatera-utara.webp` — Menambahkan foto landmark Sumatera Utara (Danau Toba)
+- `M` `dashboard/index.html` — Memperbarui latar hero, kapsul tema beranimasi, animasi zoom peta halus, dan overlay kartu landmark 38 provinsi
+- `M` `data/DATA_LICENSE.id.md` — Menambahkan tabel atribusi Wikimedia Commons untuk ke-38 foto landmark provinsi dan ilustrasi hero
+- `M` `data/DATA_LICENSE.md` — Mendokumentasikan pencipta dan lisensi bebas Wikimedia Commons untuk ke-38 foto landmark dan visual hero
 
 </details>
 
-## `809983e` · 2026-12-06 — Mengganti catatan perubahan menjadi riwayat per commit beserta daftar berkas
+---
 
-- **Ringkasan:** Mengganti ringkasan catatan perubahan menjadi riwayat perubahan per commit beserta daftar berkas lengkap dalam bahasa Inggris dan Indonesia, serta memperbarui tautan catatan perubahan di kedua README.
-- **Berkas berubah (4):**
-  - `M` `CHANGELOG.id.md`
-  - `M` `CHANGELOG.md`
-  - `M` `README.id.md`
-  - `M` `README.md`
+## `809983e` (2026-12-06): Mengganti catatan perubahan menjadi riwayat per commit beserta daftar berkas
 
-## `0aad5fe` · 2026-12-06 — Menambahkan analisis kerawanan banjir, peta statis, dan dasbor interaktif
+Mengubah format catatan perubahan dari ringkasan umum menjadi riwayat per commit lengkap dengan daftar berkas di kedua bahasa, serta memperbarui tautannya di kedua README.
 
-- **Ringkasan:** Menambahkan skrip analisis R dan R Markdown dwibahasa (`analysis/flood_vulnerability_2025.*`, `analysis/kerawanan_banjir_2025.*`), GeoJSON 38 provinsi, dataset, data dasbor (`data/dashboard_2025.json`), peta statis K-Means dan Ward.D2 (`maps/`), dasbor interaktif dwibahasa (`dashboard/index.html`, pengalihan `index.html`), uji konsistensi (`tests/check_data.py`), catatan lisensi (`data/DATA_LICENSE*.md`), `.gitignore`, serta README dan catatan perubahan dwibahasa.
+### Ringkasan perubahan
+
+- **Penulisan ulang riwayat per commit (`CHANGELOG.md`, `CHANGELOG.id.md`):** Mencatat seluruh commit repositori secara kronologis beserta inventaris status berkas `A`/`M`/`D`/`R`.
+- **Tautan dokumentasi (`README.md`, `README.id.md`):** Memperbarui kalimat rujukan catatan perubahan pada kedua berkas README.
+
+### Berkas berubah (4)
+
+- `M` `CHANGELOG.id.md` — Mengganti ringkasan catatan perubahan menjadi riwayat per commit dan daftar berkas berbahasa Indonesia
+- `M` `CHANGELOG.md` — Mengganti ringkasan catatan perubahan menjadi riwayat per commit dan daftar berkas berbahasa Inggris
+- `M` `README.id.md` — Memperbarui rujukan tautan catatan perubahan pada README Indonesia
+- `M` `README.md` — Memperbarui rujukan tautan catatan perubahan pada README Inggris
+
+---
+
+## `0aad5fe` (2026-12-06): Menambahkan analisis kerawanan banjir, peta statis, dan dasbor interaktif
+
+Membangun proyek lengkap analisis kerawanan banjir 38 provinsi Indonesia 2025, mencakup alur analisis R/R Markdown dwibahasa (PCA, K-Means, dan Ward.D2), peta klaster statis, dataset tervalidasi, dan dasbor interaktif empat tab.
+
+### Ringkasan perubahan
+
+- **Alur analisis R & R Markdown dwibahasa (`analysis/`):** Mengimplementasikan uji kualitas data, transformasi kecondongan `ln(1 + x)`, seleksi KMO/MSA, PCA, K-Means (`k = 2`), Ward.D2, dan uji stabilitas bootstrap Jaccard dalam bahasa Inggris dan Indonesia.
+- **Data geospasial & tabular (`data/`):** Menambahkan dataset CSV kerawanan banjir 38 provinsi, batas wilayah GeoJSON provinsi, berkas `dashboard_2025.json` hasil komputasi, dan lisensi data dwibahasa.
+- **Dasbor & peta statis (`dashboard/index.html`, `index.html`, `maps/`):** Membuat dasbor web empat tab dwibahasa (Peta, Ruang PCA, Memilih k, Tabel data), pengalihan HTML root, serta peta koroplet statis K-Means dan Ward.D2.
+- **Validasi & dokumentasi (`tests/check_data.py`, `README*.md`, `CHANGELOG*.md`, `.gitignore`):** Menambahkan skrip uji konsistensi CSV/JSON/GeoJSON beserta README dwibahasa dan catatan perubahan awal.
+
 <details>
 <summary>Berkas berubah (21)</summary>
 
-- `A` `.gitignore`
-- `A` `CHANGELOG.id.md`
-- `A` `CHANGELOG.md`
-- `A` `README.id.md`
-- `M` `README.md`
-- `A` `analysis/flood_vulnerability_2025.R`
-- `A` `analysis/flood_vulnerability_2025.Rmd`
-- `A` `analysis/kerawanan_banjir_2025.R`
-- `A` `analysis/kerawanan_banjir_2025.Rmd`
-- `A` `dashboard/index.html`
-- `A` `data/DATA_LICENSE.id.md`
-- `A` `data/DATA_LICENSE.md`
-- `A` `data/dashboard_2025.json`
-- `A` `data/dataset_kerawanan_banjir_indonesia_2025.csv`
-- `A` `data/indonesia-38-provinces.geojson`
-- `A` `index.html`
-- `A` `maps/map_kmeans_k2.png`
-- `A` `maps/map_ward_k2.png`
-- `A` `maps/peta_kmeans_k2.png`
-- `A` `maps/peta_ward_k2.png`
-- `A` `tests/check_data.py`
+- `A` `.gitignore` — Mengecualikan keluaran lokal R/knitr dan berkas sementara dari pelacakan Git
+- `A` `CHANGELOG.id.md` — Membuat berkas catatan perubahan awal berbahasa Indonesia
+- `A` `CHANGELOG.md` — Membuat berkas catatan perubahan awal berbahasa Inggris
+- `A` `README.id.md` — Menambahkan dokumentasi proyek dan panduan reproduksi lengkap berbahasa Indonesia
+- `M` `README.md` — Mengembangkan README awal menjadi dokumentasi lengkap berbahasa Inggris beserta panduan dasbor
+- `A` `analysis/flood_vulnerability_2025.R` — Menambahkan skrip analisis R berbahasa Inggris untuk PCA, K-Means, Ward.D2, dan ekspor peta
+- `A` `analysis/flood_vulnerability_2025.Rmd` — Menambahkan laporan naratif R Markdown berbahasa Inggris
+- `A` `analysis/kerawanan_banjir_2025.R` — Menambahkan skrip analisis R berbahasa Indonesia yang setara dengan versi Inggris
+- `A` `analysis/kerawanan_banjir_2025.Rmd` — Menambahkan laporan naratif R Markdown berbahasa Indonesia
+- `A` `dashboard/index.html` — Membangun dasbor interaktif dwibahasa empat tab mandiri
+- `A` `data/DATA_LICENSE.id.md` — Menambahkan keterangan lisensi CC BY 4.0 berbahasa Indonesia untuk GeoJSON provinsi
+- `A` `data/DATA_LICENSE.md` — Menambahkan keterangan lisensi CC BY 4.0 berbahasa Inggris untuk GeoJSON provinsi
+- `A` `data/dashboard_2025.json` — Mengekspor muatan hasil PCA, klastering, stabilitas, dan metrik untuk dasbor
+- `A` `data/dataset_kerawanan_banjir_indonesia_2025.csv` — Menambahkan dataset kerawanan banjir 38 provinsi 2025 (CHIRPS, BPS, BNPB)
+- `A` `data/indonesia-38-provinces.geojson` — Menambahkan poligon batas 38 provinsi Indonesia untuk pemetaan
+- `A` `index.html` — Menambahkan halaman pengalihan root HTML menuju `dashboard/`
+- `A` `maps/map_kmeans_k2.png` — Menambahkan peta koroplet statis K-Means (`k = 2`) versi bahasa Inggris
+- `A` `maps/map_ward_k2.png` — Menambahkan peta koroplet statis Ward.D2 (`k = 2`) versi bahasa Inggris
+- `A` `maps/peta_kmeans_k2.png` — Menambahkan peta koroplet statis K-Means (`k = 2`) versi bahasa Indonesia
+- `A` `maps/peta_ward_k2.png` — Menambahkan peta koroplet statis Ward.D2 (`k = 2`) versi bahasa Indonesia
+- `A` `tests/check_data.py` — Menambahkan skrip Python untuk memvalidasi konsistensi CSV, JSON, GeoJSON, dan aset dasbor
 
 </details>
 
-## `00c43aa` · 2026-12-06 — Commit awal
+---
 
-- **Ringkasan:** Membuat repositori dengan berkas awal `README.md`.
-- **Berkas berubah (1):**
-  - `A` `README.md`
+## `00c43aa` (2026-12-06): Commit awal
+
+Menginisialisasi repositori dengan berkas `README.md` awal.
+
+### Berkas berubah (1)
+
+- `A` `README.md` — Membuat berkas `README.md` awal sebagai penanda repositori
