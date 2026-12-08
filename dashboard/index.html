@@ -28,6 +28,11 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+/* Custom cursor (SVG data URI, falls back to the system cursor). Touch screens never show it. */
+:root { --cur: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M3 2l16 9.5-7 1.4L8.6 19.5z%22 fill=%22%23fff%22 stroke=%22%2314233A%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14.5 21.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0M14.5 25.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14.5 21.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0M14.5 25.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0%22 fill=%22none%22 stroke=%22%232F6DB5%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 3 2, auto; --cur-pointer: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M3 2l16 9.5-7 1.4L8.6 19.5z%22 fill=%22%2314233A%22 stroke=%22%23fff%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14.5 21.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0M14.5 25.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14.5 21.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0M14.5 25.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0%22 fill=%22none%22 stroke=%22%23C25A0D%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 3 2, pointer; }
+html { cursor: var(--cur); }
+a[href], button:not(:disabled), select, summary, label[for], [role="button"], [role="tab"], [role="switch"], [role="option"], input[type="checkbox"], input[type="radio"], input[type="range"] { cursor: var(--cur-pointer); }
+input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="button"],[type="submit"],[type="color"]), textarea, [contenteditable="true"] { cursor: text; }
 html { -webkit-text-size-adjust: 100%; background: var(--bg); }
 body {
   margin: 0; background: var(--bg); color: var(--text);
@@ -82,7 +87,7 @@ button, select, input { font: inherit; color: inherit; }
 }
 .control-pill .seg button {
   min-height: 44px; min-width: 44px; padding: 0 13px; border: 0; border-radius: 999px;
-  background: transparent; color: #36414C; font-weight: 700; font-size: .88rem; cursor: pointer;
+  background: transparent; color: #36414C; font-weight: 700; font-size: .88rem; cursor: var(--cur-pointer);
   transition: background-color 220ms ease, color 220ms ease;
 }
 .control-pill .seg button:hover { background: rgba(20, 35, 58, 0.08); color: #14233A; }
@@ -99,7 +104,7 @@ button, select, input { font: inherit; color: inherit; }
   border: 1px solid rgba(20, 35, 58, 0.16);
   background: rgba(20, 35, 58, 0.055);
   color: #1D252C;
-  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; cursor: var(--cur-pointer);
   transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .theme-btn:hover { background: rgba(20, 35, 58, 0.11); transform: scale(1.06); }
@@ -172,15 +177,15 @@ header.masthead .wrap { position: relative; z-index: 1; }
 
 /* Standard UI controls */
 .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
-.seg button { min-height: 44px; min-width: 44px; padding: 0 14px; background: transparent; border: 0; cursor: pointer; font-weight: 700; }
+.seg button { min-height: 44px; min-width: 44px; padding: 0 14px; background: transparent; border: 0; cursor: var(--cur-pointer); font-weight: 700; }
 .seg button + button { border-left: 1px solid var(--line-strong); }
 .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); font-weight: 800; }
-.icon-btn { min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 6px; background: transparent; cursor: pointer; font-weight: 700; }
+.icon-btn { min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 6px; background: transparent; cursor: var(--cur-pointer); font-weight: 700; }
 
 nav.tabs { display: flex; gap: 4px; margin: 2px 0 0; border-bottom: 2px solid var(--line); overflow-x: auto; }
 nav.tabs button {
   min-height: 48px; padding: 0 18px; background: none; border: 0; border-bottom: 3px solid transparent;
-  margin-bottom: -2px; cursor: pointer; color: var(--muted); font: 700 .96rem/1 var(--display); white-space: nowrap;
+  margin-bottom: -2px; cursor: var(--cur-pointer); color: var(--muted); font: 700 .96rem/1 var(--display); white-space: nowrap;
 }
 nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 800; }
 
@@ -198,7 +203,7 @@ nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color:
 .clear-btn {
   position: absolute; right: 0; top: 0; width: 44px; height: 44px; min-width: 44px; min-height: 44px;
   border: 0; background: transparent; color: var(--muted); font-size: 1.25rem; line-height: 1; font-weight: 700;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; border-radius: 0 6px 6px 0;
+  cursor: var(--cur-pointer); display: inline-flex; align-items: center; justify-content: center; border-radius: 0 6px 6px 0;
 }
 .clear-btn:hover { color: var(--text); }
 .clear-btn[hidden] { display: none; }
@@ -217,7 +222,7 @@ nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color:
 .map-stage { position: relative; width: 100%; height: 100%; }
 #map { width: 100%; height: auto; display: block; aspect-ratio: 940 / 360; }
 .mapbox.has-spot #map { height: 100%; aspect-ratio: auto; }
-#map path { stroke: var(--stroke); stroke-width: calc(.6px * var(--sw, 1)); cursor: pointer; transition: opacity .18s, fill .18s; }
+#map path { stroke: var(--stroke); stroke-width: calc(.6px * var(--sw, 1)); cursor: var(--cur-pointer); transition: opacity .18s, fill .18s; }
 #map path:hover, #map path:focus-visible { stroke: var(--text); stroke-width: calc(1.7px * var(--sw, 1)); outline: none; }
 #map path.sel { stroke: var(--text); stroke-width: calc(2.5px * var(--sw, 1)); }
 #map.dim path:not(.sel) { opacity: .45; }
@@ -265,7 +270,7 @@ nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color:
   width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(11, 22, 34, 0.68);
   color: #FFFFFF; backdrop-filter: blur(6px); font-size: 1.35rem; line-height: 1;
-  font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: var(--cur-pointer);
   transition: background-color 180ms ease;
 }
 .spot-close:hover { background: rgba(11, 22, 34, 0.88); }
@@ -307,7 +312,7 @@ table.kv td:nth-child(3) { text-align: right; color: var(--muted); width: 4.5rem
 
 .grid-2 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 #scatter, #curve { width: 100%; height: auto; display: block; }
-#scatter circle { cursor: pointer; stroke: var(--surface); stroke-width: 1; }
+#scatter circle { cursor: var(--cur-pointer); stroke: var(--surface); stroke-width: 1; }
 #scatter circle.sel { stroke: var(--text); stroke-width: 2.5; }
 .axis text, .lab { fill: var(--muted); font-size: 11px; font-weight: 600; }
 .axis line, .axis path { stroke: var(--line-strong); }
@@ -318,8 +323,8 @@ table.data { width: 100%; border-collapse: collapse; font-size: .9rem; }
 table.data th, table.data td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-weight: 500; }
 table.data th:first-child, table.data td:first-child { text-align: left; font-weight: 700; }
 table.data th { position: sticky; top: 0; background: var(--surface); }
-table.data th button { background: none; border: 0; padding: 4px 0; cursor: pointer; font-weight: 800; text-align: inherit; min-height: 36px; }
-table.data tbody tr { cursor: pointer; }
+table.data th button { background: none; border: 0; padding: 4px 0; cursor: var(--cur-pointer); font-weight: 800; text-align: inherit; min-height: 36px; }
+table.data tbody tr { cursor: var(--cur-pointer); }
 table.data tbody tr:hover, table.data tbody tr.sel { background: var(--accent-soft); }
 .tablewrap { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .cell-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
@@ -353,9 +358,11 @@ footer p { max-width: 80ch; }
   }
 }
 .zoom { position: absolute; right: 10px; top: 10px; z-index: 8; display: flex; flex-direction: column; gap: 6px; }
-.zoom button { width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); cursor: pointer; font-size: 1.2rem; line-height: 1; font-weight: 800; }
-#map.grab { cursor: grab; touch-action: none; }
-#map.dragging, #map.dragging path { cursor: grabbing; }
+.zoom button { width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); cursor: var(--cur-pointer); font-size: 1.2rem; line-height: 1; font-weight: 800; }
+/* Map panning gets its own cursor: four arrows (move) with a blue water dot; while dragging the arrows pull in and the dot turns orange. */
+#map { --cur-grab: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 3l-4 4h8z M16 29l-4 -4h8z M3 16l4 -4v8z M29 16l-4 -4v8z M16 6V26 M6 16H26%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M16 3l-4 4h8z M16 29l-4 -4h8z M3 16l4 -4v8z M29 16l-4 -4v8z M16 6V26 M6 16H26%22 fill=%22%2314233A%22 stroke=%22%2314233A%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%223.2%22 fill=%22%232F6DB5%22 stroke=%22%23fff%22 stroke-width=%221.5%22/%3E%3C/svg%3E") 16 16, grab; --cur-grabbing: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 6l-4 4h8z M16 26l-4 -4h8z M6 16l4 -4v8z M26 16l-4 -4v8z M16 9V23 M9 16H23%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M16 6l-4 4h8z M16 26l-4 -4h8z M6 16l4 -4v8z M26 16l-4 -4v8z M16 9V23 M9 16H23%22 fill=%22%2314233A%22 stroke=%22%2314233A%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%23C25A0D%22 stroke=%22%23fff%22 stroke-width=%221.5%22/%3E%3C/svg%3E") 16 16, grabbing; }
+#map.grab { cursor: var(--cur-grab); touch-action: none; }
+#map.dragging, #map.dragging path { cursor: var(--cur-grabbing); }
 @media (max-width: 520px) {
   .hero { padding: 28px 0 84px; }
   header.masthead::after { height: 84px; }
@@ -1059,7 +1066,7 @@ function drawCurve() {
     if (key === "WSS_KMeans" && mk === "ward") return;
     el("polyline", { points: pts.map((r) => X(r.k) + "," + Y(r[key])).join(" "), fill: "none", stroke: col, "stroke-width": 2.5 }, svg);
     pts.forEach((r) => {
-      const c = el("circle", { "data-f": `c${mk}${r.k}`, cx: X(r.k), cy: Y(r[key]), r: r.k === S.k ? 7 : 5, fill: col, stroke: css("--surface"), "stroke-width": 2, tabindex: 0, role: "button", "aria-label": `${name}, k = ${r.k}, ${t().m[key]} ${fmt(r[key], 3)}`, style: "cursor:pointer" }, svg);
+      const c = el("circle", { "data-f": `c${mk}${r.k}`, cx: X(r.k), cy: Y(r[key]), r: r.k === S.k ? 7 : 5, fill: col, stroke: css("--surface"), "stroke-width": 2, tabindex: 0, role: "button", "aria-label": `${name}, k = ${r.k}, ${t().m[key]} ${fmt(r[key], 3)}`, style: "cursor:var(--cur-pointer)" }, svg);
       const tt = el("title", {}, c); tt.textContent = `${name}, k = ${r.k}: ${fmt(r[key], 3)}`;
       c.addEventListener("click", () => setK(r.k));
       c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setK(r.k); } });

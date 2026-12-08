@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-07 — Overhaul bilingual changelogs with navigation and annotated file lists](#2026-12-07-overhaul-bilingual-changelogs-with-navigation-and-annotated-file-lists)
+- [2026-12-08 — Wave cursor and map panning cursor](#2026-12-08-wave-cursor-and-map-panning-cursor)
+- [`b027206` · 2026-12-07 — Overhaul bilingual changelogs with navigation and annotated file lists](#b027206-2026-12-07-overhaul-bilingual-changelogs-with-navigation-and-annotated-file-lists)
 - [`2c02630` · 2026-12-06 — Credit project contributors and backfill changelog commit hash](#2c02630-2026-12-06-credit-project-contributors-and-backfill-changelog-commit-hash)
 - [`c6c08b7` · 2026-12-06 — Upgrade dashboard hero, animated theme toggle, and interactive landmark map overlay](#c6c08b7-2026-12-06-upgrade-dashboard-hero-animated-theme-toggle-and-interactive-landmark-map-overlay)
 - [`809983e` · 2026-12-06 — Replace changelogs with per-commit history and file lists](#809983e-2026-12-06-replace-changelogs-with-per-commit-history-and-file-lists)
@@ -17,7 +18,24 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-07: Overhaul bilingual changelogs with navigation and annotated file lists
+## 2026-12-08: Wave cursor and map panning cursor
+
+Gave the dashboard its own cursors: an arrow with water waves (blue at rest, orange over clickable items), and a four-arrow move cursor for panning the map (blue dot, orange and tighter while dragging).
+
+### What changed
+
+- **Custom cursor (`dashboard/index.html`):** SVG data-URI cursor with a hover variant for links and buttons; text fields keep the text cursor and touch screens never show it.
+- **Map panning cursor (`dashboard/index.html`):** `#map.grab` and `#map.dragging` use custom `--cur-grab` and `--cur-grabbing` SVG cursors, falling back to the system grab and grabbing cursors.
+
+### Changed files (3)
+
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Backfilled the previous commit hash and added this entry (Indonesian)
+- `M` `dashboard/index.html` — Wave cursor and map panning cursors
+
+---
+
+## `b027206` (2026-12-07): Overhaul bilingual changelogs with navigation and annotated file lists
 
 Restructured both changelogs into clickable, commit-by-commit technical documentation with detailed change summaries, per-file annotations, and backfilled contributor metadata.
 

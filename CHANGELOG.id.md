@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-07 — Pembaruan catatan perubahan dwibahasa dengan daftar isi dan penjelasan berkas](#2026-12-07-pembaruan-catatan-perubahan-dwibahasa-dengan-daftar-isi-dan-penjelasan-berkas)
+- [2026-12-08 — Kursor gelombang dan kursor geser peta](#2026-12-08-kursor-gelombang-dan-kursor-geser-peta)
+- [`b027206` · 2026-12-07 — Pembaruan catatan perubahan dwibahasa dengan daftar isi dan penjelasan berkas](#b027206-2026-12-07-pembaruan-catatan-perubahan-dwibahasa-dengan-daftar-isi-dan-penjelasan-berkas)
 - [`2c02630` · 2026-12-06 — Menambahkan kredit kontributor proyek dan melengkapi kode commit catatan perubahan](#2c02630-2026-12-06-menambahkan-kredit-kontributor-proyek-dan-melengkapi-kode-commit-catatan-perubahan)
 - [`c6c08b7` · 2026-12-06 — Pembaruan latar hero dasbor, tombol tema beranimasi, dan overlay landmark interaktif di atas peta](#c6c08b7-2026-12-06-pembaruan-latar-hero-dasbor-tombol-tema-beranimasi-dan-overlay-landmark-interaktif-di-atas-peta)
 - [`809983e` · 2026-12-06 — Mengganti catatan perubahan menjadi riwayat per commit beserta daftar berkas](#809983e-2026-12-06-mengganti-catatan-perubahan-menjadi-riwayat-per-commit-beserta-daftar-berkas)
@@ -17,7 +18,24 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-07: Pembaruan catatan perubahan dwibahasa dengan daftar isi dan penjelasan berkas
+## 2026-12-08: Kursor gelombang dan kursor geser peta
+
+Memberi dasbor kursor sendiri: panah dengan gelombang air (biru saat diam, oranye di atas elemen yang bisa diklik), dan kursor panah empat arah untuk menggeser peta (titik biru, oranye dan lebih rapat saat diseret).
+
+### Ringkasan perubahan
+
+- **Kursor kustom (`dashboard/index.html`):** kursor SVG data-URI dengan varian hover untuk tautan dan tombol; kolom teks tetap memakai kursor teks dan layar sentuh tidak menampilkannya.
+- **Kursor geser peta (`dashboard/index.html`):** `#map.grab` dan `#map.dragging` memakai kursor SVG kustom `--cur-grab` dan `--cur-grabbing`, dengan cadangan kursor grab dan grabbing bawaan sistem.
+
+### Berkas berubah (3)
+
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini (bahasa Indonesia)
+- `M` `dashboard/index.html` — Kursor gelombang dan kursor geser peta
+
+---
+
+## `b027206` (2026-12-07): Pembaruan catatan perubahan dwibahasa dengan daftar isi dan penjelasan berkas
 
 Menata ulang kedua catatan perubahan menjadi dokumentasi teknis per commit yang dapat dinavigasi, lengkap dengan ringkasan naratif, rincian perubahan, penjelasan tiap berkas, serta pelengkapan kode commit yang belum tercantum.
 
