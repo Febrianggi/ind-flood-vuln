@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-08 — Kursor gelombang dan kursor geser peta](#2026-12-08-kursor-gelombang-dan-kursor-geser-peta)
+- [2026-12-12: Menyelaraskan anggota bootstrap dan suara pemilihan klaster](#2026-12-12-menyelaraskan-anggota-bootstrap-dan-suara-pemilihan-klaster)
+- [`8d5e805` · 2026-12-08 — Kursor gelombang dan kursor geser peta](#8d5e805-2026-12-08-kursor-gelombang-dan-kursor-geser-peta)
 - [`b027206` · 2026-12-07 — Pembaruan catatan perubahan dwibahasa dengan daftar isi dan penjelasan berkas](#b027206-2026-12-07-pembaruan-catatan-perubahan-dwibahasa-dengan-daftar-isi-dan-penjelasan-berkas)
 - [`2c02630` · 2026-12-06 — Menambahkan kredit kontributor proyek dan melengkapi kode commit catatan perubahan](#2c02630-2026-12-06-menambahkan-kredit-kontributor-proyek-dan-melengkapi-kode-commit-catatan-perubahan)
 - [`c6c08b7` · 2026-12-06 — Pembaruan latar hero dasbor, tombol tema beranimasi, dan overlay landmark interaktif di atas peta](#c6c08b7-2026-12-06-pembaruan-latar-hero-dasbor-tombol-tema-beranimasi-dan-overlay-landmark-interaktif-di-atas-peta)
@@ -18,7 +19,31 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-08: Kursor gelombang dan kursor geser peta
+## 2026-12-12: Menyelaraskan anggota bootstrap dan suara pemilihan klaster
+
+Ward memakai skala PCA yang sama pada peta dan bootstrap. Nilai kelompok kecilnya 0,612. K-Means tetap terpilih.
+
+### Ringkasan perubahan
+
+- **Metode (`analysis/kerawanan_banjir_2025.R`)** Memasangkan Jaccard menurut anggota dan menolak partisi acuan yang berbeda.
+- **Interpretasi (`dashboard/index.html`)** Menampilkan enam suara, aturan k terkecil saat seri dan statistik gap.
+
+<details><summary>Berkas berubah (10)</summary>
+
+- `M` `CHANGELOG.id.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `CHANGELOG.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `README.id.md` — Memasangkan Jaccard menurut anggota dan menolak partisi acuan yang berbeda. Menampilkan enam suara, aturan k terkecil saat seri dan statistik gap.
+- `M` `README.md` — Memasangkan Jaccard menurut anggota dan menolak partisi acuan yang berbeda. Menampilkan enam suara, aturan k terkecil saat seri dan statistik gap.
+- `M` `analysis/flood_vulnerability_2025.R` — Memasangkan Jaccard menurut anggota dan menolak partisi acuan yang berbeda.
+- `M` `analysis/flood_vulnerability_2025.Rmd` — Memasangkan Jaccard menurut anggota dan menolak partisi acuan yang berbeda.
+- `M` `analysis/kerawanan_banjir_2025.R` — Memasangkan Jaccard menurut anggota dan menolak partisi acuan yang berbeda.
+- `M` `analysis/kerawanan_banjir_2025.Rmd` — Memasangkan Jaccard menurut anggota dan menolak partisi acuan yang berbeda.
+- `M` `dashboard/index.html` — Menampilkan enam suara, aturan k terkecil saat seri dan statistik gap.
+- `M` `data/dashboard_2025.json` — Memperbarui dua nilai Jaccard Ward setelah menghapus standardisasi ulang.
+
+</details>
+
+## `8d5e805` (2026-12-08): Kursor gelombang dan kursor geser peta
 
 Memberi dasbor kursor sendiri: panah dengan gelombang air (biru saat diam, oranye di atas elemen yang bisa diklik), dan kursor panah empat arah untuk menggeser peta (titik biru, oranye dan lebih rapat saat diseret).
 

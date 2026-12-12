@@ -578,12 +578,12 @@ const T = {
     pcaTitle: "Provinsi pada bidang PC1 dan PC2", pcaSub: "PC1 (54,48% ragam) = intensitas kejadian dan dampak banjir. PC2 (20,74%) = wilayah padat (atas) lawan wilayah basah (bawah).",
     showLoadings: "Tampilkan arah variabel", loadTitle: "Loading variabel", loadSub: "Korelasi setiap variabel dengan komponen utama. Luas wilayah dikeluarkan karena MSA = 0,406 < 0,50.",
     curveTitle: "Kriteria internal untuk k = 2 sampai 8", metric: "Kriteria",
-    curveNote: "Klik titik untuk mengganti k. Voting tiga kriteria pada dua metode memberi 3 dari 6 suara untuk k = 2.",
+    curveNote: "Klik titik untuk mengganti k. Voting tiga kriteria pada dua metode memberi k = 2 suara terbanyak (3 dari 6). Jika seri, pilih k terkecil. Pilihan K-Means / Ward adalah 2/2 (silhouette), 6/2 (DBI) dan 7/8 (CH).",
     better: { hi: "makin tinggi makin baik", lo: "makin rendah makin baik" },
     xTitle: (k) => `K-Means lawan Ward.D2 pada k = ${k}`, xSub: "Baris: label K-Means. Kolom: label Ward.D2. Diagonal = provinsi dengan label sama.",
     ari: "Adjusted Rand Index", same: "Provinsi berlabel sama",
     stabTitle: "Stabilitas klaster pada k = 2", stabSub: "Rata-rata indeks Jaccard dari 200 sampel bootstrap. Di atas 0,75 stabil, di bawah 0,60 tidak stabil.",
-    stable: "stabil", unstable: "tidak stabil", members: "anggota",
+    intermediate: "menengah", stable: "stabil", unstable: "tidak stabil", members: "anggota",
     filter: "Saring nama provinsi", download: "Unduh CSV tampilan ini",
     tableNote: "Klik judul kolom untuk mengurutkan, klik baris untuk membuka profil di tab Peta.",
     noRows: "Tidak ada provinsi yang cocok dengan saringan.",
@@ -624,12 +624,12 @@ const T = {
     pcaTitle: "Provinces on the PC1 and PC2 plane", pcaSub: "PC1 (54.48% of variance) = intensity of flood events and impacts. PC2 (20.74%) = dense regions (top) against wet regions (bottom).",
     showLoadings: "Show variable directions", loadTitle: "Variable loadings", loadSub: "Correlation of each variable with the principal components. Area was dropped because its MSA = 0.406 < 0.50.",
     curveTitle: "Internal criteria for k = 2 to 8", metric: "Criterion",
-    curveNote: "Click a point to change k. Voting on three criteria across two methods gives 3 of 6 votes to k = 2.",
+    curveNote: "Click a point to change k. Voting on three criteria across two methods gives k = 2 the most votes (3 of 6). Ties favor smaller k. K-Means / Ward choices are 2/2 (silhouette), 6/2 (DBI) and 7/8 (CH).",
     better: { hi: "higher is better", lo: "lower is better" },
     xTitle: (k) => `K-Means against Ward.D2 at k = ${k}`, xSub: "Rows: K-Means label. Columns: Ward.D2 label. The diagonal counts provinces with the same label.",
     ari: "Adjusted Rand Index", same: "Provinces with the same label",
     stabTitle: "Cluster stability at k = 2", stabSub: "Mean Jaccard index over 200 bootstrap samples. Above 0.75 is stable, below 0.60 is unstable.",
-    stable: "stable", unstable: "unstable", members: "members",
+    intermediate: "intermediate", stable: "stable", unstable: "unstable", members: "members",
     filter: "Filter province names", download: "Download this view as CSV",
     tableNote: "Click a column heading to sort, click a row to open the profile on the Map tab.",
     noRows: "No province matches the filter.",
@@ -1098,7 +1098,7 @@ function drawXtab() {
   $("#kstats").innerHTML = `<div><b>${fmt(ari(c.kmeans, c.ward), 3)}</b><span>${t().ari}</span></div><div><b>${same} / 38</b><span>${t().same}</span></div>`;
   $("#stab").innerHTML = "<tbody>" + D.stability.map((r) => {
     const m = r.Metode === "K-Means" ? "kmeans" : "ward", n = clus(2)[m].filter((x) => x === r.Level).length;
-    return `<tr><td><span class="cell-dot" style="background:${levelColor(r.Level, 2)}"></span>${r.Metode === "K-Means" ? "K-Means" : "Ward.D2"} ${levelName(r.Level, 2)} (${n} ${t().members})</td><td>${fmt(r.Jaccard, 3)}</td><td>${r.Jaccard >= .75 ? t().stable : r.Jaccard < .6 ? t().unstable : ""}</td></tr>`;
+    return `<tr><td><span class="cell-dot" style="background:${levelColor(r.Level, 2)}"></span>${r.Metode === "K-Means" ? "K-Means" : "Ward.D2"} ${levelName(r.Level, 2)} (${n} ${t().members})</td><td>${fmt(r.Jaccard, 3)}</td><td>${r.Jaccard >= .75 ? t().stable : r.Jaccard < .6 ? t().unstable : t().intermediate}</td></tr>`;
   }).join("") + "</tbody>";
 }
 

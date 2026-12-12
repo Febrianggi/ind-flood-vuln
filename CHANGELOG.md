@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-08 — Wave cursor and map panning cursor](#2026-12-08-wave-cursor-and-map-panning-cursor)
+- [2026-12-12: Align bootstrap memberships and clarify cluster votes](#2026-12-12-align-bootstrap-memberships-and-clarify-cluster-votes)
+- [`8d5e805` · 2026-12-08 — Wave cursor and map panning cursor](#8d5e805-2026-12-08-wave-cursor-and-map-panning-cursor)
 - [`b027206` · 2026-12-07 — Overhaul bilingual changelogs with navigation and annotated file lists](#b027206-2026-12-07-overhaul-bilingual-changelogs-with-navigation-and-annotated-file-lists)
 - [`2c02630` · 2026-12-06 — Credit project contributors and backfill changelog commit hash](#2c02630-2026-12-06-credit-project-contributors-and-backfill-changelog-commit-hash)
 - [`c6c08b7` · 2026-12-06 — Upgrade dashboard hero, animated theme toggle, and interactive landmark map overlay](#c6c08b7-2026-12-06-upgrade-dashboard-hero-animated-theme-toggle-and-interactive-landmark-map-overlay)
@@ -18,7 +19,31 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-08: Wave cursor and map panning cursor
+## 2026-12-12: Align bootstrap memberships and clarify cluster votes
+
+Ward now uses the same PCA scale for the map and bootstrap. Its smaller group scores 0.612. K-Means remains the selected solution.
+
+### What changed
+
+- **Method (`analysis/flood_vulnerability_2025.R`)** Match Jaccard scores by membership and reject a different reference partition.
+- **Interpretation (`dashboard/index.html`)** Report all six votes, the smaller-k tie rule and the gap statistic.
+
+<details><summary>Changed files (10)</summary>
+
+- `M` `CHANGELOG.id.md` — Record this revision and link the preceding commit.
+- `M` `CHANGELOG.md` — Record this revision and link the preceding commit.
+- `M` `README.id.md` — Match Jaccard scores by membership and reject a different reference partition. Report all six votes, the smaller-k tie rule and the gap statistic.
+- `M` `README.md` — Match Jaccard scores by membership and reject a different reference partition. Report all six votes, the smaller-k tie rule and the gap statistic.
+- `M` `analysis/flood_vulnerability_2025.R` — Match Jaccard scores by membership and reject a different reference partition.
+- `M` `analysis/flood_vulnerability_2025.Rmd` — Match Jaccard scores by membership and reject a different reference partition.
+- `M` `analysis/kerawanan_banjir_2025.R` — Match Jaccard scores by membership and reject a different reference partition.
+- `M` `analysis/kerawanan_banjir_2025.Rmd` — Match Jaccard scores by membership and reject a different reference partition.
+- `M` `dashboard/index.html` — Report all six votes, the smaller-k tie rule and the gap statistic.
+- `M` `data/dashboard_2025.json` — Replace both Ward Jaccard scores after removing the extra scaling.
+
+</details>
+
+## `8d5e805` (2026-12-08): Wave cursor and map panning cursor
 
 Gave the dashboard its own cursors: an arrow with water waves (blue at rest, orange over clickable items), and a four-arrow move cursor for panning the map (blue dot, orange and tighter while dragging).
 
