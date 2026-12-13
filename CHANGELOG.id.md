@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-13: Jendela kaca di atas foto lembah yang diam, tab di bilah atas](#2026-12-13-jendela-kaca-di-atas-foto-lembah-yang-diam-tab-di-bilah-atas)
+- [2026-12-13: Menghapus aturan dan variabel CSS yang tidak terpakai dari dasbor](#2026-12-13-menghapus-aturan-dan-variabel-css-yang-tidak-terpakai-dari-dasbor)
+- [`8ff0f40` (2026-12-13): Jendela kaca di atas foto lembah yang diam, tab di bilah atas](#8ff0f40-2026-12-13-jendela-kaca-di-atas-foto-lembah-yang-diam-tab-di-bilah-atas)
 - [`cd7b0ea` (2026-12-12): Menyelaraskan anggota bootstrap dan suara pemilihan klaster](#cd7b0ea-2026-12-12-menyelaraskan-anggota-bootstrap-dan-suara-pemilihan-klaster)
 - [`8d5e805` · 2026-12-08 — Kursor gelombang dan kursor geser peta](#8d5e805-2026-12-08-kursor-gelombang-dan-kursor-geser-peta)
 - [`b027206` · 2026-12-07 — Pembaruan catatan perubahan dwibahasa dengan daftar isi dan penjelasan berkas](#b027206-2026-12-07-pembaruan-catatan-perubahan-dwibahasa-dengan-daftar-isi-dan-penjelasan-berkas)
@@ -20,7 +21,21 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-13: Jendela kaca di atas foto lembah yang diam, tab di bilah atas
+## 2026-12-13: Menghapus aturan dan variabel CSS yang tidak terpakai dari dasbor
+
+Audit kode tidak terpakai menemukan sisa gaya dari desain kaca yang tidak dipakai elemen atau aturan mana pun. Tampilan dasbor tidak berubah.
+
+### Ringkasan perubahan
+
+- **Gaya dasbor (`dashboard/index.html`):** tidak ada elemen berkelas `glass` (jendelanya `.glass-window`), jadi `.glass` keluar dari selektor panel bersama; aturan `.sr` serta variabel `--page-bg` dan `--hero-bg` yang tidak dibaca apa pun dihapus.
+
+### Berkas berubah (3)
+
+- `M` `CHANGELOG.id.md` — Mencatat pembersihan ini dan hash commit sebelumnya.
+- `M` `CHANGELOG.md` — Mencatat pembersihan ini dan hash commit sebelumnya (bahasa Inggris).
+- `M` `dashboard/index.html` — Menghapus selektor .glass, aturan .sr, --page-bg, dan --hero-bg yang tidak dipakai.
+
+## `8ff0f40` (2026-12-13): Jendela kaca di atas foto lembah yang diam, tab di bilah atas
 
 Dasbor kini memakai gaya glassmorphism sesuai permintaan: foto lembah tetap diam di belakang setiap tampilan tanpa lapisan penutup, judul dan aplikasi berada di atas kaca buram, dan keempat tab pindah ke bilah atas yang menempel.
 

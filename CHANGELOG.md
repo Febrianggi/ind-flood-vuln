@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-13: Glass window over the fixed valley photo, tabs in the top bar](#2026-12-13-glass-window-over-the-fixed-valley-photo-tabs-in-the-top-bar)
+- [2026-12-13: Remove unused CSS rules and variables from the dashboard](#2026-12-13-remove-unused-css-rules-and-variables-from-the-dashboard)
+- [`8ff0f40` (2026-12-13): Glass window over the fixed valley photo, tabs in the top bar](#8ff0f40-2026-12-13-glass-window-over-the-fixed-valley-photo-tabs-in-the-top-bar)
 - [`cd7b0ea` (2026-12-12): Align bootstrap memberships and clarify cluster votes](#cd7b0ea-2026-12-12-align-bootstrap-memberships-and-clarify-cluster-votes)
 - [`8d5e805` · 2026-12-08 — Wave cursor and map panning cursor](#8d5e805-2026-12-08-wave-cursor-and-map-panning-cursor)
 - [`b027206` · 2026-12-07 — Overhaul bilingual changelogs with navigation and annotated file lists](#b027206-2026-12-07-overhaul-bilingual-changelogs-with-navigation-and-annotated-file-lists)
@@ -20,7 +21,21 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-13: Glass window over the fixed valley photo, tabs in the top bar
+## 2026-12-13: Remove unused CSS rules and variables from the dashboard
+
+An audit for unused code found styles left over from the glass redesign that no element or rule uses. The dashboard looks the same.
+
+### What changed
+
+- **Dashboard styles (`dashboard/index.html`):** no element has the class `glass` (the window is `.glass-window`), so `.glass` left the shared panel selector; the `.sr` rule and the `--page-bg` and `--hero-bg` variables, which nothing reads, are gone.
+
+### Changed files (3)
+
+- `M` `CHANGELOG.id.md` — Recorded this cleanup and the previous commit hash in Indonesian.
+- `M` `CHANGELOG.md` — Recorded this cleanup and the previous commit hash.
+- `M` `dashboard/index.html` — Removed the unused .glass selector, .sr rule, --page-bg and --hero-bg.
+
+## `8ff0f40` (2026-12-13): Glass window over the fixed valley photo, tabs in the top bar
 
 The dashboard now uses glassmorphism, as requested: the valley photo stays fixed behind every view at full strength, the title and the app sit on frosted glass, and the four tabs moved into the sticky top bar.
 

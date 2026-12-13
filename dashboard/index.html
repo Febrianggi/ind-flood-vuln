@@ -20,7 +20,7 @@
   The map, charts and cluster colours stay solid, so the data never changes with what is behind it.
 */
 :root {
-  --bg: #E6EDF2; --page-bg: #E6EDF2; --surface: #FFFFFF; --surface-2: #E8EEF3;
+  --bg: #E6EDF2; --surface: #FFFFFF; --surface-2: #E8EEF3;
   --text: #14233A; --muted: #2E3A48; --line: rgba(20, 35, 58, 0.14); --line-strong: #7A8A9D;
   --accent: #0A5B70; --accent-soft: rgba(14, 110, 135, 0.14); --low: #6C8FB3; --mid: #E2CF9F; --high: #B4530F; --stroke: #FFFFFF; --na: #C9D2DA;
   --dim: transparent; --hero-glass: rgba(255, 255, 255, 0.55); --foot-glass: rgba(255, 255, 255, 0.8);
@@ -35,7 +35,7 @@
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #0C1622; --page-bg: #0C1622; --surface: #132233; --surface-2: #1A2D42;
+  --bg: #0C1622; --surface: #132233; --surface-2: #1A2D42;
   --text: #EDF3F8; --muted: #DCE5EE; --line: rgba(237, 243, 248, 0.14); --line-strong: #6F839B;
   --accent: #5CC4DC; --accent-soft: rgba(92, 196, 220, 0.18); --stroke: #0C1622; --na: #34465B;
   --dim: rgba(4, 10, 18, 0.35); --hero-glass: rgba(10, 18, 28, 0.5); --foot-glass: rgba(14, 24, 36, 0.72);
@@ -55,7 +55,7 @@
 }
 .glass-window { margin-top: 24px; padding: 20px; border-radius: 28px; }
 @media (max-width: 520px) { .glass-window { margin-inline: -6px; padding: 12px; border-radius: 22px; } }
-.glass, .card, .tablewrap, .controls-bar {
+.card, .tablewrap, .controls-bar {
   background: var(--glass); border: 1px solid var(--glass-rim); box-shadow: var(--shadow);
 }
 * { box-sizing: border-box; }
@@ -84,7 +84,6 @@ button, select, input { font: inherit; color: inherit; }
 /* The top bar is dark glass in both themes */
 .utility-dock {
   color-scheme: dark;
-  --hero-bg: #0B1622;
   --hero-text: #F4F7FA;
   --hero-muted: #C2D0DD;
   color: var(--hero-text);
@@ -359,7 +358,6 @@ footer { padding: 12px 0 40px; color: var(--muted); font-size: .88rem; }
 /* the footer sits straight on the photo, with no window under it, so its glass is denser */
 footer .wrap { padding-top: 6px; padding-bottom: 6px; border-radius: 24px; background: var(--foot-glass); }
 footer p { max-width: 80ch; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 960px) {
   .grid-map, .grid-2 { grid-template-columns: 1fr; }
