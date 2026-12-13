@@ -29,7 +29,7 @@ Kedua metode sepakat pada 31 dari 38 provinsi (Adjusted Rand Index 0,318). Ward.
 
 ## Cara membaca dasbor
 
-Pakai kapsul kontrol di kanan atas (**ID / EN** dan tombol bulan/matahari beranimasi) untuk mengganti bahasa dan tema. Tiga kontrol berlaku di semua tab:
+Pakai kapsul kaca di kanan atas (**ID / EN** dan tombol bulan/matahari beranimasi) untuk mengganti bahasa dan tema. Keempat tab (**Peta**, **Ruang PCA**, **Memilih k**, **Tabel data**) ada di bilah atas yang menempel, di antara judul dan kapsul; di bawah lebar 1024 piksel tab menempati baris kedua bilah yang sama. Dasbor bergaya kaca buram: foto lembah tetap diam di belakang setiap tampilan tanpa lapisan penutup (hanya diredupkan rata di mode gelap), judul berada di kartu kacanya sendiri, satu jendela kaca besar menampung kontrol, kartu, dan tabel sebagai panel yang lebih terang, sementara peta, grafik, dan warna klaster tetap padat. Tiga kontrol di bagian atas jendela itu berlaku di semua tab:
 
 - **Metode klaster:** `K-Means` atau `Ward.D2`.
 - **Jumlah klaster (k):** `2` sampai `8`. `k = 2` adalah hasil utama; `k` yang lebih besar menunjukkan bagaimana kelompok terpecah lebih jauh. Label selalu diurutkan dari skor dampak banjir rata-rata terendah ke tertinggi.

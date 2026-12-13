@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-12: Align bootstrap memberships and clarify cluster votes](#2026-12-12-align-bootstrap-memberships-and-clarify-cluster-votes)
+- [2026-12-13: Glass window over the fixed valley photo, tabs in the top bar](#2026-12-13-glass-window-over-the-fixed-valley-photo-tabs-in-the-top-bar)
+- [`cd7b0ea` (2026-12-12): Align bootstrap memberships and clarify cluster votes](#cd7b0ea-2026-12-12-align-bootstrap-memberships-and-clarify-cluster-votes)
 - [`8d5e805` · 2026-12-08 — Wave cursor and map panning cursor](#8d5e805-2026-12-08-wave-cursor-and-map-panning-cursor)
 - [`b027206` · 2026-12-07 — Overhaul bilingual changelogs with navigation and annotated file lists](#b027206-2026-12-07-overhaul-bilingual-changelogs-with-navigation-and-annotated-file-lists)
 - [`2c02630` · 2026-12-06 — Credit project contributors and backfill changelog commit hash](#2c02630-2026-12-06-credit-project-contributors-and-backfill-changelog-commit-hash)
@@ -19,7 +20,28 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-12: Align bootstrap memberships and clarify cluster votes
+## 2026-12-13: Glass window over the fixed valley photo, tabs in the top bar
+
+The dashboard now uses glassmorphism, as requested: the valley photo stays fixed behind every view at full strength, the title and the app sit on frosted glass, and the four tabs moved into the sticky top bar.
+
+### What changed
+
+- **Fixed photo (`dashboard/index.html`):** the hero no longer carries its own image (`.mast-photo` removed). `body::before` holds the valley photo fixed to the screen (1280 px, 1920 px above 1280) with no veils or gradient bands over it, so nothing cuts across the page while it scrolls. Dark mode dims the whole photo evenly (`rgba(4, 10, 18, 0.35)`).
+- **Title card (`dashboard/index.html`):** the masthead scrim is gone; the title and lede sit in their own glass card with a slightly denser fill, and their colour follows the theme.
+- **Glass layers (`dashboard/index.html`):** following Febri's references, `#app` is one large frosted window (`.glass-window`: 34% white or 50% navy fill, 26 px backdrop blur, 28 px radius, thin bright rim, a faint sheen in the top-left corner, deep soft shadow). Cards, the control rows and the table frame are lighter panes inside it with their own rim and no second blur. The footer, zoom buttons, map hint, province spotlight, loading state and data note use the same glass tokens; the footer and the overlays use a denser fill because they sit straight on the photo or the map, so no text ever sits on the bare photo.
+- **Tabs in the top bar (`dashboard/index.html`):** the tablist moved from the app into the top bar between the title and the language pill, and the bar is now sticky dark glass in both themes. Below 1024 px the tabs take a second row of the same bar; on phones the title and the pill share the first row. The tabs stay hidden until the data has loaded.
+- **Contrast (`dashboard/index.html`):** muted text darkened to `#2E3A48` and links to `#0A5B70` (light); dark-mode muted text and tab labels lightened to `#DCE5EE`. A screenshot check of text against the real pixels behind it, at 390 and 1440 px in both themes, finds every text at WCAG AA.
+- **READMEs (`README.md`, `README.id.md`):** describe the glass window, the fixed photo, and the tabs in the top bar.
+
+### Changed files (5)
+
+- `M` `CHANGELOG.id.md` — Added this entry and the hash of the previous commit.
+- `M` `CHANGELOG.md` — Added this entry and the hash of the previous commit.
+- `M` `README.id.md` — Described the glass layout and the tab position in the Indonesian reading guide.
+- `M` `README.md` — Described the glass layout and the tab position in the reading guide.
+- `M` `dashboard/index.html` — Fixed photo, glass title card, window and panes, tabs in the sticky top bar.
+
+## `cd7b0ea` (2026-12-12): Align bootstrap memberships and clarify cluster votes
 
 Ward now uses the same PCA scale for the map and bootstrap. Its smaller group scores 0.612. K-Means remains the selected solution.
 

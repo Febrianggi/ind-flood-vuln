@@ -10,11 +10,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Public+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
 <style>
+/*
+  Direction: glassmorphism, as Febri asked (2026-12-13), after his glass references. The flood valley photo stays
+  fixed behind every view at full strength: no veils and no gradient bands over it in light mode, one flat dim in dark
+  mode. Everything on top of it is glass: the top bar, a glass card for the title, one large frosted window that holds
+  the app (strong blur, large radius, thin bright rim, a soft sheen in the top-left corner, deep shadow), lighter panes
+  inside the window (their own rim, no second blur), and glass map overlays. All text sits on glass, never on the
+  bare photo, so its contrast is checked against the glass fill over the darkest and brightest parts of the photo.
+  The map, charts and cluster colours stay solid, so the data never changes with what is behind it.
+*/
 :root {
-  --bg: #F2F5F7; --page-bg: #F2F5F7; --surface: #FFFFFF; --surface-2: #E8EEF3;
-  --text: #14233A; --muted: #465568; --line: #D5DDE4; --line-strong: #8796A8;
-  --accent: #0E6E87; --accent-soft: #DCEEF3; --low: #6C8FB3; --mid: #E2CF9F; --high: #B4530F; --stroke: #FFFFFF; --na: #C9D2DA;
-  --shadow: 0 2px 6px rgba(20, 35, 58, .08);
+  --bg: #E6EDF2; --page-bg: #E6EDF2; --surface: #FFFFFF; --surface-2: #E8EEF3;
+  --text: #14233A; --muted: #2E3A48; --line: rgba(20, 35, 58, 0.14); --line-strong: #7A8A9D;
+  --accent: #0A5B70; --accent-soft: rgba(14, 110, 135, 0.14); --low: #6C8FB3; --mid: #E2CF9F; --high: #B4530F; --stroke: #FFFFFF; --na: #C9D2DA;
+  --dim: transparent; --hero-glass: rgba(255, 255, 255, 0.55); --foot-glass: rgba(255, 255, 255, 0.8);
+  --window: rgba(255, 255, 255, 0.34); --window-rim: rgba(255, 255, 255, 0.55);
+  --glass: rgba(255, 255, 255, 0.42); --glass-strong: rgba(255, 255, 255, 0.7); --glass-soft: rgba(255, 255, 255, 0.28);
+  --glass-rim: rgba(255, 255, 255, 0.6); --blur: blur(26px) saturate(160%);
+  --shadow: 0 6px 18px rgba(20, 35, 58, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --window-shadow: 0 30px 70px rgba(10, 22, 36, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6);
   --display: "Archivo", "Public Sans", system-ui, sans-serif;
   --sans: "Public Sans", system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -22,10 +36,27 @@
 }
 [data-theme="dark"] {
   --bg: #0C1622; --page-bg: #0C1622; --surface: #132233; --surface-2: #1A2D42;
-  --text: #EDF3F8; --muted: #ADC0D3; --line: #26384D; --line-strong: #5E7189;
-  --accent: #5CC4DC; --accent-soft: #163A49; --stroke: #0C1622; --na: #34465B;
-  --shadow: none;
+  --text: #EDF3F8; --muted: #DCE5EE; --line: rgba(237, 243, 248, 0.14); --line-strong: #6F839B;
+  --accent: #5CC4DC; --accent-soft: rgba(92, 196, 220, 0.18); --stroke: #0C1622; --na: #34465B;
+  --dim: rgba(4, 10, 18, 0.35); --hero-glass: rgba(10, 18, 28, 0.5); --foot-glass: rgba(14, 24, 36, 0.72);
+  --window: rgba(10, 18, 28, 0.5); --window-rim: rgba(255, 255, 255, 0.16);
+  --glass: rgba(255, 255, 255, 0.07); --glass-strong: rgba(20, 36, 54, 0.72); --glass-soft: rgba(255, 255, 255, 0.06);
+  --glass-rim: rgba(255, 255, 255, 0.13);
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --window-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   color-scheme: dark;
+}
+/* Two glass layers. The window blurs the photo; panes inside it sit on that blur, so they skip a second blur.
+   The sheen is a faint light corner, the way light catches a pane of glass. */
+.glass-window, footer .wrap, .hero {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 42%), var(--window);
+  border: 1px solid var(--window-rim); box-shadow: var(--window-shadow);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.glass-window { margin-top: 24px; padding: 20px; border-radius: 28px; }
+@media (max-width: 520px) { .glass-window { margin-inline: -6px; padding: 12px; border-radius: 22px; } }
+.glass, .card, .tablewrap, .controls-bar {
+  background: var(--glass); border: 1px solid var(--glass-rim); box-shadow: var(--shadow);
 }
 * { box-sizing: border-box; }
 /* Custom cursor (SVG data URI, falls back to the system cursor). Touch screens never show it. */
@@ -35,86 +66,79 @@ a[href], button:not(:disabled), select, summary, label[for], [role="button"], [r
 input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="button"],[type="submit"],[type="color"]), textarea, [contenteditable="true"] { cursor: text; }
 html { -webkit-text-size-adjust: 100%; background: var(--bg); }
 body {
-  margin: 0; background: var(--bg); color: var(--text);
+  margin: 0; color: var(--text);
   font: 500 16px/1.55 var(--sans); font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 260ms ease, color 220ms ease;
+  transition: color 220ms ease;
 }
+/* The water under the glass: one copy of the valley photo, fixed behind every view at full strength.
+   Dark mode dims the whole photo evenly (body::after), so white text on dark glass holds over the bright mist too. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: url("img/flood-hero-1280.webp") 50% 54% / cover no-repeat; }
+@media (min-width: 1281px) { body::before { background-image: url("img/flood-hero-1920.webp"); } }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--dim); }
 a { color: var(--accent); font-weight: 600; }
 button, select, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
-/* Dark atmospheric hero masthead (matches biomass-paradox identity pattern) */
-.utility-dock, header.masthead {
+/* The top bar is dark glass in both themes */
+.utility-dock {
   color-scheme: dark;
   --hero-bg: #0B1622;
   --hero-text: #F4F7FA;
   --hero-muted: #C2D0DD;
-  background: var(--hero-bg);
   color: var(--hero-text);
 }
 .utility-dock {
-  position: relative; z-index: 20;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(11, 22, 34, 0.82); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 8px 24px rgba(6, 14, 24, 0.18);
 }
 .topbar {
-  display: flex; gap: 16px; align-items: center; justify-content: space-between;
-  padding: 12px 0; flex-wrap: wrap;
+  display: flex; gap: 8px 16px; align-items: center; justify-content: space-between;
+  padding: 8px 0; flex-wrap: wrap;
 }
+/* The tabs live in the top bar between the brand and the pill; below 1024 px they take a second row of the same bar. */
+.toggles { order: 2; }
 .brand-group { display: flex; align-items: center; gap: 12px; }
 .brand-mark { width: 32px; height: 32px; flex: none; display: block; border-radius: 7px; overflow: hidden; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
 .brand { display: block; margin: 0; font: 800 1.06rem/1.15 var(--display); letter-spacing: -.015em; color: var(--hero-text); }
 .brand-sub { display: block; font-weight: 600; color: var(--hero-muted); font-size: .84rem; margin-top: 2px; }
 .toggles { display: flex; gap: 10px; align-items: center; }
 
-/* Frosted rounded control pill + animated circular moon/sun toggle matching screenshot */
+/* Glass control pill on the dark top bar (same in both themes) + animated circular moon/sun toggle */
 .control-pill {
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 5px;
   border-radius: 999px;
-  background: rgba(235, 236, 233, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 4px 16px rgba(6, 14, 24, 0.32);
-  backdrop-filter: blur(10px);
-  transition: background-color 280ms ease, border-color 280ms ease;
-}
-[data-theme="dark"] .control-pill {
-  background: rgba(19, 34, 51, 0.92);
-  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 16px rgba(6, 14, 24, 0.24);
 }
 .control-pill .seg {
   display: inline-flex; border: 0; border-radius: 999px; gap: 2px; background: transparent; padding: 0;
 }
 .control-pill .seg button {
-  min-height: 44px; min-width: 44px; padding: 0 13px; border: 0; border-radius: 999px;
-  background: transparent; color: #36414C; font-weight: 700; font-size: .88rem; cursor: var(--cur-pointer);
+  min-height: 44px; min-width: 44px; padding: 0 13px; border: 1px solid transparent; border-radius: 999px;
+  background: transparent; color: #C9D5E1; font-weight: 700; font-size: .88rem; cursor: var(--cur-pointer);
   transition: background-color 220ms ease, color 220ms ease;
 }
-.control-pill .seg button:hover { background: rgba(20, 35, 58, 0.08); color: #14233A; }
+.control-pill .seg button + button { border-left: 1px solid transparent; }
+.control-pill .seg button:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
 .control-pill .seg button[aria-pressed="true"] {
-  background: #14233A; color: #FFFFFF; font-weight: 800;
+  background: rgba(255, 255, 255, 0.86); border-color: rgba(255, 255, 255, 0.9); color: #0C1622; font-weight: 800;
 }
-[data-theme="dark"] .control-pill .seg button { color: #BAC7D6; }
-[data-theme="dark"] .control-pill .seg button:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
-[data-theme="dark"] .control-pill .seg button[aria-pressed="true"] { background: #EDF3F8; color: #0C1622; }
 
 .theme-btn {
   position: relative; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(20, 35, 58, 0.16);
-  background: rgba(20, 35, 58, 0.055);
-  color: #1D252C;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F4F7FA;
   display: inline-flex; align-items: center; justify-content: center; cursor: var(--cur-pointer);
   transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.theme-btn:hover { background: rgba(20, 35, 58, 0.11); transform: scale(1.06); }
+.theme-btn:hover { background: rgba(255, 255, 255, 0.16); transform: scale(1.06); }
 .theme-btn:active { transform: scale(0.94); }
-[data-theme="dark"] .theme-btn {
-  border-color: rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.08);
-  color: #F4F7FA;
-}
-[data-theme="dark"] .theme-btn:hover { background: rgba(255, 255, 255, 0.15); }
 .theme-btn::after {
   content: ""; position: absolute; inset: -3px; border-radius: 50%;
   border: 2px solid currentColor; opacity: 0; pointer-events: none;
@@ -134,76 +158,71 @@ button, select, input { font: inherit; color: inherit; }
 [data-theme="dark"] .theme-icons .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.42); }
 [data-theme="dark"] .theme-icons .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
 
-/* Masthead with atmospheric photo + bottom opacity fade + transition gradient */
-header.masthead {
-  position: relative; isolation: isolate; overflow: hidden;
-  background: var(--page-bg); transition: background-color 260ms ease;
-}
-header.masthead::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    linear-gradient(95deg, rgba(9, 19, 30, 0.64) 0%, rgba(9, 19, 30, 0.36) 46%, rgba(9, 19, 30, 0.10) 78%, rgba(9, 19, 30, 0.04) 100%),
-    linear-gradient(180deg, rgba(9, 19, 30, 0.24) 0%, rgba(9, 19, 30, 0.04) 44%, rgba(9, 19, 30, 0) 78%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
-}
-header.masthead::after {
-  content: ""; position: absolute; inset: auto 0 0 0; height: 124px; z-index: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(242, 245, 247, 0) 0%, var(--page-bg) 100%);
-  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--page-bg) 28%, transparent) 38%, color-mix(in srgb, var(--page-bg) 74%, transparent) 72%, var(--page-bg) 100%);
-  transition: background 260ms ease;
-}
-[data-theme="dark"] header.masthead::after {
-  background: linear-gradient(180deg, rgba(12, 22, 34, 0) 0%, var(--page-bg) 100%);
-  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--page-bg) 32%, transparent) 38%, color-mix(in srgb, var(--page-bg) 78%, transparent) 72%, var(--page-bg) 100%);
-}
-.mast-photo {
-  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 54%; opacity: 1;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0, 0, 0, 0.78) 74%, rgba(0, 0, 0, 0.28) 89%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0, 0, 0, 0.78) 74%, rgba(0, 0, 0, 0.28) 89%, transparent 100%);
-}
+/* The title sits in its own glass card on the photo; the masthead itself paints nothing. */
+header.masthead { position: relative; }
 header.masthead .wrap { position: relative; z-index: 1; }
-.hero { padding: 44px 0 118px; }
+/* the title card sits on the bare photo, so its glass is a little denser than the window's */
+.hero { --window: var(--hero-glass); margin: 40px 0 0; padding: 28px 32px; max-width: 820px; border-radius: 28px; }
 .hero h1 {
   font: 900 clamp(1.85rem, 3.6vw, 2.85rem)/1.06 var(--display);
-  letter-spacing: -.025em; margin: 0 0 12px; max-width: 24ch;
-  color: #FFFFFF; text-shadow: 0 2px 16px rgba(6, 14, 24, 0.64), 0 1px 3px rgba(6, 14, 24, 0.74);
+  letter-spacing: -.025em; margin: 0 0 12px; max-width: 24ch; color: var(--text);
 }
-.hero .lede {
-  margin: 0; max-width: 72ch; color: #F2F6FA; font-size: 1.02rem; font-weight: 500;
-  text-shadow: 0 1px 10px rgba(6, 14, 24, 0.72);
-}
+.hero .lede { margin: 0; max-width: 72ch; color: var(--text); font-size: 1.02rem; font-weight: 500; }
 
 /* Standard UI controls */
-.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
-.seg button { min-height: 44px; min-width: 44px; padding: 0 14px; background: transparent; border: 0; cursor: var(--cur-pointer); font-weight: 700; }
-.seg button + button { border-left: 1px solid var(--line-strong); }
-.seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); font-weight: 800; }
-.icon-btn { min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 6px; background: transparent; cursor: var(--cur-pointer); font-weight: 700; }
-
-nav.tabs { display: flex; gap: 4px; margin: 2px 0 0; border-bottom: 2px solid var(--line); overflow-x: auto; }
-nav.tabs button {
-  min-height: 48px; padding: 0 18px; background: none; border: 0; border-bottom: 3px solid transparent;
-  margin-bottom: -2px; cursor: var(--cur-pointer); color: var(--muted); font: 700 .96rem/1 var(--display); white-space: nowrap;
+/* Controls: clear glass with a visible rim; the chosen option becomes a solid ink chip, so it never depends on the blur. */
+.seg {
+  display: inline-flex; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden;
+  background: var(--glass-soft); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
 }
-nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 800; }
+.seg button { min-height: 44px; min-width: 44px; padding: 0 14px; background: transparent; border: 0; cursor: var(--cur-pointer); font-weight: 700; transition: background-color 180ms ease; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button:hover { background: var(--glass); }
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); font-weight: 800; }
+.icon-btn {
+  min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--glass-strong);
+  cursor: var(--cur-pointer); font-weight: 700; transition: background-color 180ms ease;
+}
+.icon-btn:hover { background: var(--surface); }
 
-.panel { padding: 20px 0 40px; }
+/* Tabs on the dark glass top bar: the active tab is a brighter glass pane with the light accent line under it. */
+nav.tabs { order: 1; display: flex; gap: 4px; padding: 4px; margin-inline: auto; border-radius: 14px; overflow-x: auto; scrollbar-width: none;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); }
+nav.tabs::-webkit-scrollbar { display: none; }
+nav.tabs[hidden] { display: none; }
+nav.tabs button {
+  min-height: 44px; padding: 0 16px; background: none; border: 1px solid transparent; border-radius: 10px;
+  cursor: var(--cur-pointer); color: #DCE5EE; font: 700 .94rem/1 var(--display); white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+nav.tabs button:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.1); }
+nav.tabs button[aria-selected="true"] {
+  color: #FFFFFF; font-weight: 800; background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 -3px 0 #5CC4DC, 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+nav.tabs button:focus-visible { outline-color: #5CC4DC; outline-offset: -3px; }
+@media (max-width: 1023px) {
+  nav.tabs { order: 3; flex-basis: 100%; margin: 0; }
+}
+
+.panel { padding: 20px 0 0; }
+main { padding-bottom: 32px; }
 .panel[hidden] { display: none; }
 .controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; margin-bottom: 14px; }
+.controls-bar { padding: 14px 16px; border-radius: 20px; }
 .control label, .control .lbl { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
 .control select, .control input[type="search"] {
-  min-height: 44px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 6px;
-  background: var(--surface); min-width: 12rem; font-weight: 600;
+  min-height: 44px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 12px;
+  background: var(--glass-strong); min-width: 12rem; font-weight: 600;
 }
+.control select option { background: var(--surface); color: var(--text); }
 .picker-wrap { position: relative; display: inline-flex; align-items: center; }
 .picker-wrap input[type="search"] { padding-right: 44px; min-width: 16.5rem; }
 #picker::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .clear-btn {
   position: absolute; right: 0; top: 0; width: 44px; height: 44px; min-width: 44px; min-height: 44px;
   border: 0; background: transparent; color: var(--muted); font-size: 1.25rem; line-height: 1; font-weight: 700;
-  cursor: var(--cur-pointer); display: inline-flex; align-items: center; justify-content: center; border-radius: 0 6px 6px 0;
+  cursor: var(--cur-pointer); display: inline-flex; align-items: center; justify-content: center; border-radius: 0 12px 12px 0;
 }
 .clear-btn:hover { color: var(--text); }
 .clear-btn[hidden] { display: none; }
@@ -211,12 +230,13 @@ nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color:
 
 .grid-map { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
 .map-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; box-shadow: var(--shadow); }
+.card { border-radius: 20px; padding: 18px; }
 .card h3 { margin: 0 0 4px; font: 800 1.06rem/1.25 var(--display); letter-spacing: -.01em; }
 .card .sub { margin: 0 0 12px; color: var(--muted); font-size: .88rem; font-weight: 500; }
+/* The map sits in a slightly denser pane, so the provinces always read against one even tone. */
 .mapbox {
-  position: relative; border-radius: 8px; overflow: hidden;
-  background: var(--surface-2); border: 1px solid var(--line);
+  position: relative; border-radius: 12px; overflow: hidden;
+  background: color-mix(in srgb, var(--surface-2) 78%, transparent); border: 1px solid var(--glass-rim);
 }
 .mapbox.has-spot { height: 500px; }
 .map-stage { position: relative; width: 100%; height: 100%; }
@@ -235,24 +255,19 @@ nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color:
 .map-hint {
   position: absolute; right: 10px; bottom: 10px; z-index: 7; pointer-events: none;
   padding: 5px 11px; border-radius: 999px; font-size: .78rem; font-weight: 700;
-  background: rgba(255, 255, 255, 0.92); color: #1B2836;
-  border: 1px solid var(--line-strong); backdrop-filter: blur(8px);
+  background: var(--glass-strong); color: var(--text);
+  border: 1px solid var(--glass-rim); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
 }
-[data-theme="dark"] .map-hint { background: rgba(16, 24, 33, 0.90); color: #E2E9F0; }
 .map-hint[hidden] { display: none; }
 
 /* On-map Province Landmark Overlay docked beside the live zoomed polygon */
 .spot-overlay {
   position: absolute; top: 12px; left: 12px; bottom: 12px; z-index: 6;
   width: min(352px, 46%); display: flex; flex-direction: column;
-  background: rgba(255, 255, 255, 0.94); color: var(--text);
-  border: 1px solid var(--line-strong); border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(9, 19, 30, 0.22);
-  backdrop-filter: blur(12px); overflow: hidden;
-}
-[data-theme="dark"] .spot-overlay {
-  background: rgba(20, 27, 35, 0.93);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+  background: var(--glass-strong); color: var(--text);
+  border: 1px solid var(--glass-rim); border-radius: 14px;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); overflow: hidden;
 }
 .spot-overlay[hidden] { display: none; }
 .spot-overlay.is-open { animation: spot-in 280ms var(--ease); }
@@ -297,7 +312,7 @@ nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color:
 
 .insp h3 { font: 800 1.42rem/1.15 var(--display); margin: 0; letter-spacing: -.02em; }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
-.badge { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; font-weight: 700; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; background: var(--surface); }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; font-weight: 700; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; background: var(--glass-soft); }
 .badge i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 .gauge { margin: 6px 0 16px; }
 .gauge svg { width: 100%; height: 56px; display: block; }
@@ -322,11 +337,11 @@ table.kv td:nth-child(3) { text-align: right; color: var(--muted); width: 4.5rem
 table.data { width: 100%; border-collapse: collapse; font-size: .9rem; }
 table.data th, table.data td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-weight: 500; }
 table.data th:first-child, table.data td:first-child { text-align: left; font-weight: 700; }
-table.data th { position: sticky; top: 0; background: var(--surface); }
+table.data th { position: sticky; top: 0; background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
 table.data th button { background: none; border: 0; padding: 4px 0; cursor: var(--cur-pointer); font-weight: 800; text-align: inherit; min-height: 36px; }
 table.data tbody tr { cursor: var(--cur-pointer); }
 table.data tbody tr:hover, table.data tbody tr.sel { background: var(--accent-soft); }
-.tablewrap { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.tablewrap { overflow: auto; max-height: 70vh; border-radius: 20px; }
 .cell-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
 .xtab { border-collapse: collapse; font-size: .9rem; }
 .xtab th, .xtab td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; font-weight: 600; }
@@ -335,9 +350,14 @@ table.data tbody tr:hover, table.data tbody tr.sel { background: var(--accent-so
 .stats b { display: block; font: 800 1.35rem/1.2 var(--display); }
 .stats span { font-size: .82rem; color: var(--muted); font-weight: 600; }
 
-.state { padding: 60px 0; text-align: center; color: var(--muted); font-weight: 600; }
+.state { margin: 24px 0; padding: 48px 20px; text-align: center; color: var(--text); font-weight: 600; border-radius: 24px;
+  background: var(--glass-strong); border: 1px solid var(--glass-rim); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.state[hidden] { display: none; }
+#p-data > .note { display: inline-block; padding: 8px 14px; border-radius: 14px; background: var(--glass); border: 1px solid var(--glass-rim); }
 .state.err { color: var(--text); font-weight: 700; }
-footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--muted); font-size: .88rem; }
+footer { padding: 12px 0 40px; color: var(--muted); font-size: .88rem; }
+/* the footer sits straight on the photo, with no window under it, so its glass is denser */
+footer .wrap { padding-top: 6px; padding-bottom: 6px; border-radius: 24px; background: var(--foot-glass); }
 footer p { max-width: 80ch; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -358,16 +378,22 @@ footer p { max-width: 80ch; }
   }
 }
 .zoom { position: absolute; right: 10px; top: 10px; z-index: 8; display: flex; flex-direction: column; gap: 6px; }
-.zoom button { width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); cursor: var(--cur-pointer); font-size: 1.2rem; line-height: 1; font-weight: 800; }
+.zoom button { width: 44px; height: 44px; border: 1px solid var(--glass-rim); border-radius: 12px; background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: 0 4px 12px rgba(20, 35, 58, 0.14); cursor: var(--cur-pointer); font-size: 1.2rem; line-height: 1; font-weight: 800; }
 /* Map panning gets its own cursor: four arrows (move) with a blue water dot; while dragging the arrows pull in and the dot turns orange. */
 #map { --cur-grab: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 3l-4 4h8z M16 29l-4 -4h8z M3 16l4 -4v8z M29 16l-4 -4v8z M16 6V26 M6 16H26%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M16 3l-4 4h8z M16 29l-4 -4h8z M3 16l4 -4v8z M29 16l-4 -4v8z M16 6V26 M6 16H26%22 fill=%22%2314233A%22 stroke=%22%2314233A%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%223.2%22 fill=%22%232F6DB5%22 stroke=%22%23fff%22 stroke-width=%221.5%22/%3E%3C/svg%3E") 16 16, grab; --cur-grabbing: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 6l-4 4h8z M16 26l-4 -4h8z M6 16l4 -4v8z M26 16l-4 -4v8z M16 9V23 M9 16H23%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M16 6l-4 4h8z M16 26l-4 -4h8z M6 16l4 -4v8z M26 16l-4 -4v8z M16 9V23 M9 16H23%22 fill=%22%2314233A%22 stroke=%22%2314233A%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%23C25A0D%22 stroke=%22%23fff%22 stroke-width=%221.5%22/%3E%3C/svg%3E") 16 16, grabbing; }
 #map.grab { cursor: var(--cur-grab); touch-action: none; }
 #map.dragging, #map.dragging path { cursor: var(--cur-grabbing); }
+/* phones: brand and pill share one row (the title may wrap), the tabs take the second; both stay pinned */
+@media (max-width: 640px) {
+  .topbar { flex-wrap: wrap; gap: 6px 10px; }
+  .brand-group { flex: 1 1 0; min-width: 0; gap: 10px; }
+  .brand { font-size: .95rem; }
+  .brand-sub { display: none; }
+  .control-pill .seg button { padding: 0 10px; }
+}
 @media (max-width: 520px) {
-  .hero { padding: 28px 0 84px; }
-  header.masthead::after { height: 84px; }
-  nav.tabs { flex-wrap: wrap; overflow: visible; }
-  .zoom { position: static; flex-direction: row; justify-content: flex-end; padding: 8px 10px; background: var(--surface); border-top: 1px solid var(--line); }
+  .hero { margin-top: 20px; padding: 20px; border-radius: 22px; }
+  .zoom { position: static; flex-direction: row; justify-content: flex-end; padding: 8px 10px; background: var(--glass-soft); border-top: 1px solid var(--line); }
   .wrap { padding: 0 14px; }
   .control, .control select, .picker-wrap, .picker-wrap input[type="search"] { width: 100%; min-width: 0; }
   .controls { gap: 12px; }
@@ -389,6 +415,12 @@ footer p { max-width: 80ch; }
           <small class="brand-sub" data-t="brandSub"></small>
         </div>
       </div>
+      <nav class="tabs" role="tablist" aria-label="Bagian dasbor" hidden>
+        <button role="tab" id="t-map" aria-controls="p-map" aria-selected="true" data-t="tabMap"></button>
+        <button role="tab" id="t-pca" aria-controls="p-pca" aria-selected="false" tabindex="-1" data-t="tabPca"></button>
+        <button role="tab" id="t-k" aria-controls="p-k" aria-selected="false" tabindex="-1" data-t="tabK"></button>
+        <button role="tab" id="t-data" aria-controls="p-data" aria-selected="false" tabindex="-1" data-t="tabData"></button>
+      </nav>
       <div class="toggles">
         <div class="control-pill">
           <div class="seg" role="group" aria-label="Bahasa / Language">
@@ -413,9 +445,6 @@ footer p { max-width: 80ch; }
 </div>
 
 <header class="masthead">
-  <img class="mast-photo" src="img/flood-hero-1280.webp"
-    srcset="img/flood-hero-768.webp 768w, img/flood-hero-1280.webp 1280w, img/flood-hero-1920.webp 1920w"
-    sizes="100vw" width="1920" height="860" alt="" decoding="async">
   <div class="wrap">
     <div class="hero">
       <h1 data-t="headline"></h1>
@@ -427,15 +456,9 @@ footer p { max-width: 80ch; }
 <main class="wrap">
   <div id="state" class="state" role="status" data-t="loading"></div>
 
-  <div id="app" hidden>
-    <nav class="tabs" role="tablist" aria-label="Bagian dasbor">
-      <button role="tab" id="t-map" aria-controls="p-map" aria-selected="true" data-t="tabMap"></button>
-      <button role="tab" id="t-pca" aria-controls="p-pca" aria-selected="false" tabindex="-1" data-t="tabPca"></button>
-      <button role="tab" id="t-k" aria-controls="p-k" aria-selected="false" tabindex="-1" data-t="tabK"></button>
-      <button role="tab" id="t-data" aria-controls="p-data" aria-selected="false" tabindex="-1" data-t="tabData"></button>
-    </nav>
+  <div id="app" class="glass-window" hidden>
 
-    <div class="controls" style="margin-top:18px">
+    <div class="controls controls-bar">
       <div class="control">
         <span class="lbl" id="lbl-method" data-t="method"></span>
         <div class="seg" role="group" aria-labelledby="lbl-method">
@@ -533,7 +556,7 @@ footer p { max-width: 80ch; }
     </section>
 
     <section class="panel" id="p-data" role="tabpanel" aria-labelledby="t-data" hidden>
-      <div class="controls">
+      <div class="controls controls-bar">
         <div class="control">
           <label for="filter" data-t="filter"></label>
           <input type="search" id="filter">
@@ -1286,7 +1309,7 @@ async function start() {
     if (S.selName) S.sel = P.findIndex((p) => p.name === S.selName);
     if (S.sel < 0 || S.sel === undefined) S.sel = null;
     if (S.sel !== null) $("#picker").value = P[S.sel].name;
-    $("#state").hidden = true; $("#app").hidden = false;
+    $("#state").hidden = true; $("#app").hidden = false; document.querySelector("nav.tabs").hidden = false;
     cacheMapBBoxes();
     wire(); wireZoom(); render(); setTab(S.tab);
     if (S.sel !== null && S.tab === "map") focusProvince(S.sel, true);

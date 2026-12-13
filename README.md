@@ -29,7 +29,7 @@ The two methods agree on 31 of 38 provinces (Adjusted Rand Index 0.318). Ward.D2
 
 ## How to read the dashboard
 
-Use the frosted pill in the top right (**ID / EN** and the animated circular moon/sun toggle) to switch language and theme. Three controls apply to every tab:
+Use the glass pill in the top right (**ID / EN** and the animated circular moon/sun toggle) to switch language and theme. The four tabs (**Map**, **PCA space**, **Choosing k**, **Data table**) sit in the sticky top bar between the title and the pill; below 1024 pixels they take a second row of the same bar. The dashboard is frosted glass: the valley photo stays fixed behind every view at full strength (only dimmed evenly in dark mode), the title sits in its own glass card, one large glass window holds the controls, cards and table as lighter panes, and the map, charts and cluster colours stay solid. The three controls at the top of that window apply to every tab:
 
 - **Clustering method:** `K-Means` or `Ward.D2`.
 - **Number of clusters (k):** `2` to `8`. `k = 2` is the main result; higher `k` values show how the groups split further. Labels always run from the lowest to the highest mean flood impact score.

@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-12: Menyelaraskan anggota bootstrap dan suara pemilihan klaster](#2026-12-12-menyelaraskan-anggota-bootstrap-dan-suara-pemilihan-klaster)
+- [2026-12-13: Jendela kaca di atas foto lembah yang diam, tab di bilah atas](#2026-12-13-jendela-kaca-di-atas-foto-lembah-yang-diam-tab-di-bilah-atas)
+- [`cd7b0ea` (2026-12-12): Menyelaraskan anggota bootstrap dan suara pemilihan klaster](#cd7b0ea-2026-12-12-menyelaraskan-anggota-bootstrap-dan-suara-pemilihan-klaster)
 - [`8d5e805` · 2026-12-08 — Kursor gelombang dan kursor geser peta](#8d5e805-2026-12-08-kursor-gelombang-dan-kursor-geser-peta)
 - [`b027206` · 2026-12-07 — Pembaruan catatan perubahan dwibahasa dengan daftar isi dan penjelasan berkas](#b027206-2026-12-07-pembaruan-catatan-perubahan-dwibahasa-dengan-daftar-isi-dan-penjelasan-berkas)
 - [`2c02630` · 2026-12-06 — Menambahkan kredit kontributor proyek dan melengkapi kode commit catatan perubahan](#2c02630-2026-12-06-menambahkan-kredit-kontributor-proyek-dan-melengkapi-kode-commit-catatan-perubahan)
@@ -19,7 +20,28 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-12: Menyelaraskan anggota bootstrap dan suara pemilihan klaster
+## 2026-12-13: Jendela kaca di atas foto lembah yang diam, tab di bilah atas
+
+Dasbor kini memakai gaya glassmorphism sesuai permintaan: foto lembah tetap diam di belakang setiap tampilan tanpa lapisan penutup, judul dan aplikasi berada di atas kaca buram, dan keempat tab pindah ke bilah atas yang menempel.
+
+### Ringkasan perubahan
+
+- **Foto yang diam (`dashboard/index.html`):** hero tidak lagi memuat gambarnya sendiri (`.mast-photo` dihapus). `body::before` memuat foto lembah yang diam di layar (1280 px, 1920 px di atas 1280) tanpa lapisan atau pita gradasi di atasnya, sehingga tidak ada bagian yang tampak terpotong saat halaman digulir. Mode gelap meredupkan seluruh foto secara rata (`rgba(4, 10, 18, 0.35)`).
+- **Kartu judul (`dashboard/index.html`):** scrim masthead dihapus; judul dan pengantar berada di kartu kaca sendiri dengan isian sedikit lebih pekat, dan warnanya mengikuti tema.
+- **Lapisan kaca (`dashboard/index.html`):** mengikuti referensi Febri, `#app` menjadi satu jendela kaca buram besar (`.glass-window`: isian putih 34% atau biru tua 50%, blur latar 26 px, sudut 28 px, tepi tipis yang terang, kilau samar di sudut kiri atas, bayangan dalam yang lembut). Kartu, baris kontrol, dan bingkai tabel menjadi panel yang lebih terang di dalamnya dengan tepi sendiri tanpa blur kedua. Footer, tombol zoom, petunjuk peta, sorotan provinsi, status memuat, dan catatan data memakai token kaca yang sama; footer dan lapisan di atas peta memakai isian lebih pekat karena langsung berada di atas foto atau peta, sehingga tidak ada teks yang langsung berada di atas foto.
+- **Tab di bilah atas (`dashboard/index.html`):** daftar tab pindah dari aplikasi ke bilah atas, di antara judul dan kapsul bahasa, dan bilah itu kini berupa kaca gelap yang menempel di kedua tema. Di bawah 1024 px tab menempati baris kedua bilah yang sama; di ponsel judul dan kapsul berbagi baris pertama. Tab tetap tersembunyi sampai data selesai dimuat.
+- **Kontras (`dashboard/index.html`):** teks redup digelapkan menjadi `#2E3A48` dan tautan `#0A5B70` (terang); teks redup dan label tab di mode gelap dicerahkan menjadi `#DCE5EE`. Pemeriksaan tangkapan layar terhadap piksel nyata di balik teks, pada 390 dan 1440 px di kedua tema, menunjukkan semua teks lolos WCAG AA.
+- **README (`README.md`, `README.id.md`):** menjelaskan jendela kaca, foto yang diam, dan letak tab di bilah atas.
+
+### Berkas berubah (5)
+
+- `M` `CHANGELOG.id.md` — Menambahkan entri ini dan hash commit sebelumnya.
+- `M` `CHANGELOG.md` — Menambahkan entri ini dan hash commit sebelumnya.
+- `M` `README.id.md` — Menjelaskan tata letak kaca dan letak tab di panduan membaca.
+- `M` `README.md` — Menjelaskan tata letak kaca dan letak tab di panduan membaca bahasa Inggris.
+- `M` `dashboard/index.html` — Foto yang diam, kartu judul kaca, jendela dan panel kaca, tab di bilah atas yang menempel.
+
+## `cd7b0ea` (2026-12-12): Menyelaraskan anggota bootstrap dan suara pemilihan klaster
 
 Ward memakai skala PCA yang sama pada peta dan bootstrap. Nilai kelompok kecilnya 0,612. K-Means tetap terpilih.
 
