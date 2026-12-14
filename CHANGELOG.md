@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-13: Remove unused CSS rules and variables from the dashboard](#2026-12-13-remove-unused-css-rules-and-variables-from-the-dashboard)
+- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [`170ee2c` (2026-12-13): Remove unused CSS rules and variables from the dashboard](#170ee2c-2026-12-13-remove-unused-css-rules-and-variables-from-the-dashboard)
 - [`8ff0f40` (2026-12-13): Glass window over the fixed valley photo, tabs in the top bar](#8ff0f40-2026-12-13-glass-window-over-the-fixed-valley-photo-tabs-in-the-top-bar)
 - [`cd7b0ea` (2026-12-12): Align bootstrap memberships and clarify cluster votes](#cd7b0ea-2026-12-12-align-bootstrap-memberships-and-clarify-cluster-votes)
 - [`8d5e805` · 2026-12-08 — Wave cursor and map panning cursor](#8d5e805-2026-12-08-wave-cursor-and-map-panning-cursor)
@@ -21,7 +22,21 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-13: Remove unused CSS rules and variables from the dashboard
+## 2026-12-14: Add MIT License
+
+Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
+
+### Changed files (5)
+
+- `A` `LICENSE` — MIT License text with the copyright holders
+- `M` `README.md` — Added the License section and listed `LICENSE` in the repository structure
+- `M` `README.id.md` — Same changes in Indonesian
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Same changes in Indonesian
+
+---
+
+## `170ee2c` (2026-12-13): Remove unused CSS rules and variables from the dashboard
 
 An audit for unused code found styles left over from the glass redesign that no element or rule uses. The dashboard looks the same.
 

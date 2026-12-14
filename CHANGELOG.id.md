@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-13: Menghapus aturan dan variabel CSS yang tidak terpakai dari dasbor](#2026-12-13-menghapus-aturan-dan-variabel-css-yang-tidak-terpakai-dari-dasbor)
+- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [`170ee2c` (2026-12-13): Menghapus aturan dan variabel CSS yang tidak terpakai dari dasbor](#170ee2c-2026-12-13-menghapus-aturan-dan-variabel-css-yang-tidak-terpakai-dari-dasbor)
 - [`8ff0f40` (2026-12-13): Jendela kaca di atas foto lembah yang diam, tab di bilah atas](#8ff0f40-2026-12-13-jendela-kaca-di-atas-foto-lembah-yang-diam-tab-di-bilah-atas)
 - [`cd7b0ea` (2026-12-12): Menyelaraskan anggota bootstrap dan suara pemilihan klaster](#cd7b0ea-2026-12-12-menyelaraskan-anggota-bootstrap-dan-suara-pemilihan-klaster)
 - [`8d5e805` · 2026-12-08 — Kursor gelombang dan kursor geser peta](#8d5e805-2026-12-08-kursor-gelombang-dan-kursor-geser-peta)
@@ -21,7 +22,21 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-13: Menghapus aturan dan variabel CSS yang tidak terpakai dari dasbor
+## 2026-12-14: Menambahkan Lisensi MIT
+
+Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
+
+### Berkas berubah (5)
+
+- `A` `LICENSE` — Teks Lisensi MIT beserta pemegang hak cipta
+- `M` `README.md` — Menambahkan bagian License dan mencantumkan `LICENSE` di struktur repositori
+- `M` `README.id.md` — Perubahan yang sama dalam bahasa Indonesia
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Perubahan yang sama dalam bahasa Indonesia
+
+---
+
+## `170ee2c` (2026-12-13): Menghapus aturan dan variabel CSS yang tidak terpakai dari dasbor
 
 Audit kode tidak terpakai menemukan sisa gaya dari desain kaca yang tidak dipakai elemen atau aturan mana pun. Tampilan dasbor tidak berubah.
 

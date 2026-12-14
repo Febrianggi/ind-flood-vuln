@@ -126,6 +126,7 @@ Setiap kali dijalankan, tabel dan gambar ditulis ke `output/` (tidak dilacak git
 | [`maps/`](maps/) | Peta K-Means dan Ward.D2 untuk `k = 2` (Indonesia `peta_*`, Inggris `map_*`) |
 | [`tests/check_data.py`](tests/check_data.py) | Pemeriksaan konsistensi data dan dasbor |
 | [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
+| [`LICENSE`](LICENSE) | Lisensi MIT untuk kode |
 
 ## Keterbatasan
 
@@ -141,3 +142,7 @@ Setiap kali dijalankan, tabel dan gambar ditulis ke `output/` (tidak dilacak git
 - Badan Pusat Statistik. (2025). Kepadatan penduduk dan luas daerah menurut provinsi [Tabel statistik]. https://www.bps.go.id
 - Climate Hazards Center. (2025). *Climate Hazards Center Infrared Precipitation with Stations version 3 (CHIRPS v3.0)* [Kumpulan data]. University of California, Santa Barbara. https://doi.org/10.15780/G2JQ0P
 - Herianto, D. (2025). *Indonesia GeoJSON & TopoJSON maps (38 provinces)* (Versi 1.0.0) [Kumpulan data, CC BY 4.0]. https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces
+
+## Lisensi
+
+Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.

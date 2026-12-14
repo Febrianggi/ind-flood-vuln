@@ -126,6 +126,7 @@ Each run writes tables and figures to `output/` (not tracked), the two maps to `
 | [`maps/`](maps/) | K-Means and Ward.D2 maps for `k = 2` (English `map_*`, Indonesian `peta_*`) |
 | [`tests/check_data.py`](tests/check_data.py) | Consistency check for the data and the dashboard |
 | [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) | Commit-by-commit change history |
+| [`LICENSE`](LICENSE) | MIT License for the code |
 
 ## Limitations
 
@@ -141,3 +142,7 @@ Each run writes tables and figures to `output/` (not tracked), the two maps to `
 - Badan Pusat Statistik. (2025). Population density and area by province [Statistical tables]. https://www.bps.go.id
 - Climate Hazards Center. (2025). *Climate Hazards Center Infrared Precipitation with Stations version 3 (CHIRPS v3.0)* [Dataset]. University of California, Santa Barbara. https://doi.org/10.15780/G2JQ0P
 - Herianto, D. (2025). *Indonesia GeoJSON & TopoJSON maps (38 provinces)* (Version 1.0.0) [Dataset, CC BY 4.0]. https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). Data, images, and libraries from other sources keep their own licenses and terms.
