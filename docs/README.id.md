@@ -1,11 +1,11 @@
 # Pengelompokan Kerawanan Banjir 38 Provinsi Indonesia Tahun 2025
 
-[English](README.md) · **Bahasa Indonesia**
+[English](../README.md) · **Bahasa Indonesia**
 
 Analisis multivariat dengan R yang mengelompokkan 38 provinsi di Indonesia menurut pola kerawanan banjir tahun 2025. Lima variabel diringkas dengan Principal Component Analysis (PCA), lalu dikelompokkan dengan K-Means dan hierarchical clustering Ward.D2. Repositori ini berisi kode R dan R Markdown (versi bahasa Inggris dan Indonesia), data, dua peta klaster, dan dasbor interaktif.
 
-- **Dasbor interaktif:** https://febrianggi.github.io/ind-flood-vuln/dashboard/ (dari [`dashboard/index.html`](dashboard/index.html))
-- **Peta:** [`maps/`](maps/)
+- **Dasbor interaktif:** https://febrianggi.github.io/ind-flood-vuln/dashboard/ (dari [`dashboard/index.html`](../dashboard/index.html))
+- **Peta:** [`maps/`](../maps)
 
 ## Temuan utama
 
@@ -23,9 +23,9 @@ Label bersifat relatif terhadap 38 provinsi pada 2025. "Rendah" tidak berarti be
 
 | K-Means | Ward.D2 |
 |---|---|
-| ![Klaster K-Means, k = 2](maps/peta_kmeans_k2.png) | ![Klaster Ward.D2, k = 2](maps/peta_ward_k2.png) |
+| ![Klaster K-Means, k = 2](../maps/peta_kmeans_k2.png) | ![Klaster Ward.D2, k = 2](../maps/peta_ward_k2.png) |
 
-Kedua metode sepakat pada 31 dari 38 provinsi (Adjusted Rand Index 0,318). Ward.D2 hanya memisahkan empat provinsi Papua paling ekstrem (Papua Barat, Papua Barat Daya, Papua Selatan, Papua Tengah); K-Means juga memasukkan Papua, Papua Pegunungan, Maluku, Kepulauan Riau, Bengkulu, Kalimantan Utara, dan Sulawesi Barat ke klaster Rendah. Versi bahasa Inggris peta: [`maps/map_kmeans_k2.png`](maps/map_kmeans_k2.png) dan [`maps/map_ward_k2.png`](maps/map_ward_k2.png).
+Kedua metode sepakat pada 31 dari 38 provinsi (Adjusted Rand Index 0,318). Ward.D2 hanya memisahkan empat provinsi Papua paling ekstrem (Papua Barat, Papua Barat Daya, Papua Selatan, Papua Tengah); K-Means juga memasukkan Papua, Papua Pegunungan, Maluku, Kepulauan Riau, Bengkulu, Kalimantan Utara, dan Sulawesi Barat ke klaster Rendah. Versi bahasa Inggris peta: [`maps/map_kmeans_k2.png`](../maps/map_kmeans_k2.png) dan [`maps/map_ward_k2.png`](../maps/map_ward_k2.png).
 
 ## Cara membaca dasbor
 
@@ -46,7 +46,7 @@ URL menyimpan bahasa, metode, `k`, tab, dan provinsi terpilih, jadi tautan yang 
 
 ## Data
 
-Unit: provinsi, 38 baris, tahun 2025. Berkas: [`data/dataset_kerawanan_banjir_indonesia_2025.csv`](data/dataset_kerawanan_banjir_indonesia_2025.csv).
+Unit: provinsi, 38 baris, tahun 2025. Berkas: [`data/dataset_kerawanan_banjir_indonesia_2025.csv`](../data/dataset_kerawanan_banjir_indonesia_2025.csv).
 
 | Variabel (kolom) | Satuan | Sumber | Masuk PCA |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Unit: provinsi, 38 baris, tahun 2025. Berkas: [`data/dataset_kerawanan_banjir_in
 | Rumah rusak (`Rumah_Rusak_Akibat_Banjir`) | unit | Kompilasi data bencana BNPB 2025 | Ya |
 | Korban terdampak (`Korban_Terdampak_Banjir`) | jiwa | Kompilasi data bencana BNPB 2025 | Ya |
 
-Batas provinsi: [`data/indonesia-38-provinces.geojson`](data/indonesia-38-provinces.geojson), dari *Indonesia GeoJSON & TopoJSON Maps (38 Provinces)* oleh Deny Herianto, CC BY 4.0 ([`data/DATA_LICENSE.id.md`](data/DATA_LICENSE.id.md)). Batas ini adalah data terbuka untuk visualisasi, bukan batas resmi Badan Informasi Geospasial (BIG).
+Batas provinsi: [`data/indonesia-38-provinces.geojson`](../data/indonesia-38-provinces.geojson), dari *Indonesia GeoJSON & TopoJSON Maps (38 Provinces)* oleh Deny Herianto, CC BY 4.0 ([`docs/DATA_LICENSE.id.md`](DATA_LICENSE.id.md)). Batas ini adalah data terbuka untuk visualisasi, bukan batas resmi Badan Informasi Geospasial (BIG).
 
 ## Metode
 
@@ -117,16 +117,16 @@ Setiap kali dijalankan, tabel dan gambar ditulis ke `output/` (tidak dilacak git
 
 | Jalur | Isi |
 |---|---|
-| [`dashboard/index.html`](dashboard/index.html) | Dasbor interaktif (tanpa build) |
+| [`dashboard/index.html`](../dashboard/index.html) | Dasbor interaktif (tanpa build) |
 | `dashboard/img/` | Latar hero WebP responsif dan 38 gambar landmark provinsi WebP |
-| [`index.html`](index.html) | Mengarahkan ke dasbor |
-| [`analysis/kerawanan_banjir_2025.R`](analysis/kerawanan_banjir_2025.R), [`.Rmd`](analysis/kerawanan_banjir_2025.Rmd) | Analisis, label bahasa Indonesia |
-| [`analysis/flood_vulnerability_2025.R`](analysis/flood_vulnerability_2025.R), [`.Rmd`](analysis/flood_vulnerability_2025.Rmd) | Analisis, label bahasa Inggris |
-| [`data/`](data/) | Data masukan, batas provinsi, dan data dasbor hasil analisis |
-| [`maps/`](maps/) | Peta K-Means dan Ward.D2 untuk `k = 2` (Indonesia `peta_*`, Inggris `map_*`) |
-| [`tests/check_data.py`](tests/check_data.py) | Pemeriksaan konsistensi data dan dasbor |
-| [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
-| [`LICENSE`](LICENSE) | Lisensi MIT untuk kode |
+| [`index.html`](../index.html) | Mengarahkan ke dasbor |
+| [`analysis/kerawanan_banjir_2025.R`](../analysis/kerawanan_banjir_2025.R), [`.Rmd`](../analysis/kerawanan_banjir_2025.Rmd) | Analisis, label bahasa Indonesia |
+| [`analysis/flood_vulnerability_2025.R`](../analysis/flood_vulnerability_2025.R), [`.Rmd`](../analysis/flood_vulnerability_2025.Rmd) | Analisis, label bahasa Inggris |
+| [`data/`](../data) | Data masukan, batas provinsi, dan data dasbor hasil analisis |
+| [`maps/`](../maps) | Peta K-Means dan Ward.D2 untuk `k = 2` (Indonesia `peta_*`, Inggris `map_*`) |
+| [`tests/check_data.py`](../tests/check_data.py) | Pemeriksaan konsistensi data dan dasbor |
+| [`docs/CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
+| [`LICENSE`](../LICENSE) | Lisensi MIT untuk kode |
 
 ## Keterbatasan
 
@@ -145,4 +145,4 @@ Setiap kali dijalankan, tabel dan gambar ditulis ke `output/` (tidak dilacak git
 
 ## Lisensi
 
-Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.
+Kode di repositori ini dirilis dengan [Lisensi MIT](../LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.

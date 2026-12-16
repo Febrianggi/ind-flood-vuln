@@ -1,11 +1,11 @@
 # Flood Vulnerability Clustering of Indonesia's 38 Provinces, 2025
 
-**English** · [Bahasa Indonesia](README.id.md)
+**English** · [Bahasa Indonesia](docs/README.id.md)
 
 A multivariate analysis in R that groups Indonesia's 38 provinces by their 2025 flood vulnerability pattern. Five variables are reduced with Principal Component Analysis (PCA), then clustered with K-Means and hierarchical Ward.D2 clustering. The repository holds the R and R Markdown code (English and Indonesian versions), the data, two cluster maps, and an interactive dashboard.
 
 - **Interactive dashboard:** https://febrianggi.github.io/ind-flood-vuln/dashboard/ (served from [`dashboard/index.html`](dashboard/index.html))
-- **Maps:** [`maps/`](maps/)
+- **Maps:** [`maps/`](maps)
 
 ## Key findings
 
@@ -57,7 +57,7 @@ Unit: province, 38 rows, year 2025. File: [`data/dataset_kerawanan_banjir_indone
 | Damaged houses (`Rumah_Rusak_Akibat_Banjir`) | units | BNPB 2025 disaster compilation | Yes |
 | People affected (`Korban_Terdampak_Banjir`) | people | BNPB 2025 disaster compilation | Yes |
 
-Province boundaries: [`data/indonesia-38-provinces.geojson`](data/indonesia-38-provinces.geojson), from *Indonesia GeoJSON & TopoJSON Maps (38 Provinces)* by Deny Herianto, CC BY 4.0 ([`data/DATA_LICENSE.md`](data/DATA_LICENSE.md)). These are open boundaries for visualisation, not the official boundaries of Indonesia's Geospatial Information Agency (BIG).
+Province boundaries: [`data/indonesia-38-provinces.geojson`](data/indonesia-38-provinces.geojson), from *Indonesia GeoJSON & TopoJSON Maps (38 Provinces)* by Deny Herianto, CC BY 4.0 ([`docs/DATA_LICENSE.md`](docs/DATA_LICENSE.md)). These are open boundaries for visualisation, not the official boundaries of Indonesia's Geospatial Information Agency (BIG).
 
 ## Method
 
@@ -122,10 +122,10 @@ Each run writes tables and figures to `output/` (not tracked), the two maps to `
 | [`index.html`](index.html) | Redirects to the dashboard |
 | [`analysis/flood_vulnerability_2025.R`](analysis/flood_vulnerability_2025.R), [`.Rmd`](analysis/flood_vulnerability_2025.Rmd) | Analysis, English labels |
 | [`analysis/kerawanan_banjir_2025.R`](analysis/kerawanan_banjir_2025.R), [`.Rmd`](analysis/kerawanan_banjir_2025.Rmd) | Analysis, Indonesian labels |
-| [`data/`](data/) | Input data, province boundaries, and the generated dashboard data |
-| [`maps/`](maps/) | K-Means and Ward.D2 maps for `k = 2` (English `map_*`, Indonesian `peta_*`) |
+| [`data/`](data) | Input data, province boundaries, and the generated dashboard data |
+| [`maps/`](maps) | K-Means and Ward.D2 maps for `k = 2` (English `map_*`, Indonesian `peta_*`) |
 | [`tests/check_data.py`](tests/check_data.py) | Consistency check for the data and the dashboard |
-| [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) | Commit-by-commit change history |
+| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) ([Bahasa Indonesia](docs/CHANGELOG.id.md)) | Commit-by-commit change history |
 | [`LICENSE`](LICENSE) | MIT License for the code |
 
 ## Limitations

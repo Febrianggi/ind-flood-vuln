@@ -609,7 +609,7 @@ const T = {
     tableNote: "Klik judul kolom untuk mengurutkan, klik baris untuk membuka profil di tab Peta.",
     noRows: "Tidak ada provinsi yang cocok dengan saringan.",
     foot1: "Sumber data 2025: curah hujan CHIRPS v3.0 (Climate Hazards Center, UCSB); kepadatan penduduk dan luas wilayah dari BPS; kejadian banjir, rumah rusak, dan korban terdampak dari kompilasi data bencana BNPB. Label kerawanan bersifat relatif antarprovinsi, bukan ukuran risiko absolut.",
-    foot2: "Batas provinsi:", geoLink: "Indonesia GeoJSON & TopoJSON Maps (38 Provinces), Deny Herianto", footPhotos: "Atribusi foto landmark tercantum di data/DATA_LICENSE.id.md.", repoLink: "Kode R, Rmd, dan data di GitHub",
+    foot2: "Batas provinsi:", geoLink: "Indonesia GeoJSON & TopoJSON Maps (38 Provinces), Deny Herianto", footPhotos: "Atribusi foto landmark tercantum di docs/DATA_LICENSE.id.md.", repoLink: "Kode R, Rmd, dan data di GitHub",
     levels: { 2: ["Rendah", "Tinggi"], 3: ["Rendah", "Sedang", "Tinggi"], 4: ["Rendah", "Sedang", "Tinggi", "Sangat tinggi"], 5: ["Sangat rendah", "Rendah", "Sedang", "Tinggi", "Sangat tinggi"] },
     levelN: (i) => `Tingkat ${i}`,
     kmoStat: "KMO setelah luas wilayah keluar", eigStat: "Ragam dijelaskan PC1 + PC2",
@@ -655,7 +655,7 @@ const T = {
     tableNote: "Click a column heading to sort, click a row to open the profile on the Map tab.",
     noRows: "No province matches the filter.",
     foot1: "2025 data sources: rainfall from CHIRPS v3.0 (Climate Hazards Center, UCSB); population density and area from BPS (Statistics Indonesia); flood events, damaged houses, and people affected from the BNPB disaster compilation. Vulnerability labels are relative between provinces, not an absolute measure of risk.",
-    foot2: "Province boundaries:", geoLink: "Indonesia GeoJSON & TopoJSON Maps (38 Provinces), Deny Herianto", footPhotos: "Landmark photo credits are listed in data/DATA_LICENSE.md.", repoLink: "R code, Rmd, and data on GitHub",
+    foot2: "Province boundaries:", geoLink: "Indonesia GeoJSON & TopoJSON Maps (38 Provinces), Deny Herianto", footPhotos: "Landmark photo credits are listed in docs/DATA_LICENSE.md.", repoLink: "R code, Rmd, and data on GitHub",
     levels: { 2: ["Low", "High"], 3: ["Low", "Medium", "High"], 4: ["Low", "Medium", "High", "Very high"], 5: ["Very low", "Low", "Medium", "High", "Very high"] },
     levelN: (i) => `Level ${i}`,
     kmoStat: "KMO after dropping area", eigStat: "Variance explained by PC1 + PC2",
@@ -928,7 +928,7 @@ function drawSpotlight() {
   const i = S.sel, p = P[i], meta = PROV_META[p.name];
   const lv = labelOf(i), lvName = levelName(lv, S.k);
   const methLabel = S.method === "kmeans" ? "K-Means" : "Ward.D2";
-  const licFile = S.lang === "id" ? "../data/DATA_LICENSE.id.md" : "../data/DATA_LICENSE.md";
+  const licFile = S.lang === "id" ? "../docs/DATA_LICENSE.id.md" : "../docs/DATA_LICENSE.md";
   const dataLine = t().spotDataLine(p, lvName, methLabel, S.k);
 
   mapbox.classList.add("has-spot");

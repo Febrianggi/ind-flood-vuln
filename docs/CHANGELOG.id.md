@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [`6360b15` (2026-12-14): Menambahkan Lisensi MIT](#6360b15-2026-12-14-menambahkan-lisensi-mit)
 - [`170ee2c` (2026-12-13): Menghapus aturan dan variabel CSS yang tidak terpakai dari dasbor](#170ee2c-2026-12-13-menghapus-aturan-dan-variabel-css-yang-tidak-terpakai-dari-dasbor)
 - [`8ff0f40` (2026-12-13): Jendela kaca di atas foto lembah yang diam, tab di bilah atas](#8ff0f40-2026-12-13-jendela-kaca-di-atas-foto-lembah-yang-diam-tab-di-bilah-atas)
 - [`cd7b0ea` (2026-12-12): Menyelaraskan anggota bootstrap dan suara pemilihan klaster](#cd7b0ea-2026-12-12-menyelaraskan-anggota-bootstrap-dan-suara-pemilihan-klaster)
@@ -22,7 +23,27 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-14: Menambahkan Lisensi MIT
+## 2026-12-16: Merapikan lokasi berkas
+
+Memindahkan `README.id.md`, catatan perubahan, dan `DATA_LICENSE*.md` ke `docs/`, serta memperbarui tautan lisensi di `dashboard/index.html` dan seluruh tautan relatif README.
+
+<details><summary>Berkas berubah (9)</summary>
+
+- `M` `README.md` — Memperbarui tautan relatif dan struktur repositori
+- `M` `dashboard/index.html` — Memperbarui jalur aset/dokumen agar mengikuti lokasi baru
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Dipindahkan dari `CHANGELOG.id.md` ke `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan mencatat penataan lokasi berkas
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Dipindahkan dari `CHANGELOG.md` ke `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Mengisi hash commit sebelumnya dan mencatat penataan lokasi berkas
+- `R` `data/DATA_LICENSE.id.md` -> `docs/DATA_LICENSE.id.md` — Dipindahkan dari `data/DATA_LICENSE.id.md` ke `docs/DATA_LICENSE.id.md`
+- `R` `data/DATA_LICENSE.md` -> `docs/DATA_LICENSE.md` — Dipindahkan dari `data/DATA_LICENSE.md` ke `docs/DATA_LICENSE.md`
+- `R` `README.id.md` -> `docs/README.id.md` — Dipindahkan dari `README.id.md` ke `docs/README.id.md`
+
+</details>
+
+---
+
+## `6360b15` (2026-12-14): Menambahkan Lisensi MIT
 
 Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
 

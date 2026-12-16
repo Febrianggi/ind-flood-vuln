@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [`6360b15` (2026-12-14): Add MIT License](#6360b15-2026-12-14-add-mit-license)
 - [`170ee2c` (2026-12-13): Remove unused CSS rules and variables from the dashboard](#170ee2c-2026-12-13-remove-unused-css-rules-and-variables-from-the-dashboard)
 - [`8ff0f40` (2026-12-13): Glass window over the fixed valley photo, tabs in the top bar](#8ff0f40-2026-12-13-glass-window-over-the-fixed-valley-photo-tabs-in-the-top-bar)
 - [`cd7b0ea` (2026-12-12): Align bootstrap memberships and clarify cluster votes](#cd7b0ea-2026-12-12-align-bootstrap-memberships-and-clarify-cluster-votes)
@@ -22,7 +23,27 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-14: Add MIT License
+## 2026-12-16: Manage files location
+
+Moved `README.id.md`, changelogs, and `DATA_LICENSE*.md` into `docs/`, updating dashboard license links in `dashboard/index.html` and relative links across READMEs.
+
+<details><summary>Changed files (9)</summary>
+
+- `M` `README.md` — Updated relative links and repository structure
+- `M` `dashboard/index.html` — Updated asset and document paths to match the new locations
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Moved from `CHANGELOG.id.md` to `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Moved from `CHANGELOG.md` to `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `data/DATA_LICENSE.id.md` -> `docs/DATA_LICENSE.id.md` — Moved from `data/DATA_LICENSE.id.md` to `docs/DATA_LICENSE.id.md`
+- `R` `data/DATA_LICENSE.md` -> `docs/DATA_LICENSE.md` — Moved from `data/DATA_LICENSE.md` to `docs/DATA_LICENSE.md`
+- `R` `README.id.md` -> `docs/README.id.md` — Moved from `README.id.md` to `docs/README.id.md`
+
+</details>
+
+---
+
+## `6360b15` (2026-12-14): Add MIT License
 
 Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
 
