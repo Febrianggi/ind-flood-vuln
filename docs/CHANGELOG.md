@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [2026-12-18: Keep map focus and update only province selection details](#2026-12-18-keep-map-focus-and-update-only-province-selection-details)
+- [`11078b2` (2026-12-16): Manage files location](#11078b2-2026-12-16-manage-files-location)
 - [`6360b15` (2026-12-14): Add MIT License](#6360b15-2026-12-14-add-mit-license)
 - [`170ee2c` (2026-12-13): Remove unused CSS rules and variables from the dashboard](#170ee2c-2026-12-13-remove-unused-css-rules-and-variables-from-the-dashboard)
 - [`8ff0f40` (2026-12-13): Glass window over the fixed valley photo, tabs in the top bar](#8ff0f40-2026-12-13-glass-window-over-the-fixed-valley-photo-tabs-in-the-top-bar)
@@ -23,7 +24,21 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-16: Manage files location
+## 2026-12-18: Keep map focus and update only province selection details
+
+Selecting a province preserves keyboard focus on its path. The selection updates the map, scatterplot and table without rebuilding all controls.
+
+### What changed
+
+- **`dashboard/index.html`** Draw a non-interactive outline over the selected province and keep the original path in place.
+
+### Changed files (3)
+
+- `M` `dashboard/index.html` — Draw a non-interactive outline over the selected province and keep the original path in place.
+- `M` `docs/CHANGELOG.md` — Record the changes and link the previous commit.
+- `M` `docs/CHANGELOG.id.md` — Record the changes and link the previous commit.
+
+## `11078b2` (2026-12-16): Manage files location
 
 Moved `README.id.md`, changelogs, and `DATA_LICENSE*.md` into `docs/`, updating dashboard license links in `dashboard/index.html` and relative links across READMEs.
 

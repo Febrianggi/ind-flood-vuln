@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [2026-12-18: Pertahankan fokus peta dan perbarui rincian pilihan provinsi](#2026-12-18-pertahankan-fokus-peta-dan-perbarui-rincian-pilihan-provinsi)
+- [`11078b2` (2026-12-16): Merapikan lokasi berkas](#11078b2-2026-12-16-merapikan-lokasi-berkas)
 - [`6360b15` (2026-12-14): Menambahkan Lisensi MIT](#6360b15-2026-12-14-menambahkan-lisensi-mit)
 - [`170ee2c` (2026-12-13): Menghapus aturan dan variabel CSS yang tidak terpakai dari dasbor](#170ee2c-2026-12-13-menghapus-aturan-dan-variabel-css-yang-tidak-terpakai-dari-dasbor)
 - [`8ff0f40` (2026-12-13): Jendela kaca di atas foto lembah yang diam, tab di bilah atas](#8ff0f40-2026-12-13-jendela-kaca-di-atas-foto-lembah-yang-diam-tab-di-bilah-atas)
@@ -23,7 +24,21 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-16: Merapikan lokasi berkas
+## 2026-12-18: Pertahankan fokus peta dan perbarui rincian pilihan provinsi
+
+Pemilihan provinsi mempertahankan fokus keyboard pada wilayahnya. Sorotan peta, diagram pencar, dan tabel diperbarui tanpa membangun ulang semua kontrol.
+
+### Ringkasan perubahan
+
+- **`dashboard/index.html`** Gambar salinan visual tanpa interaksi di atas provinsi terpilih dan pertahankan posisi elemen asli.
+
+### Berkas berubah (3)
+
+- `M` `dashboard/index.html` — Gambar salinan visual tanpa interaksi di atas provinsi terpilih dan pertahankan posisi elemen asli.
+- `M` `docs/CHANGELOG.md` — Catat perubahan dan tautkan commit sebelumnya.
+- `M` `docs/CHANGELOG.id.md` — Catat perubahan dan tautkan commit sebelumnya.
+
+## `11078b2` (2026-12-16): Merapikan lokasi berkas
 
 Memindahkan `README.id.md`, catatan perubahan, dan `DATA_LICENSE*.md` ke `docs/`, serta memperbarui tautan lisensi di `dashboard/index.html` dan seluruh tautan relatif README.
 
