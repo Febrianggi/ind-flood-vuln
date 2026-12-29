@@ -1201,10 +1201,15 @@ function fillSelects() {
   $("#kbtns").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => setK(+b.dataset.k)));
   updateClearBtn();
 }
+const PANELS = { map: [drawMap, drawSpotlight, drawInspector], pca: [drawScatter], k: [drawCurve, drawXtab], data: [drawTable] };
+const stale = new Set();
+/* Draws the open tab if something changed since it was last drawn. */
+function drawOpen() { if (stale.delete(S.tab)) PANELS[S.tab].forEach((draw) => draw()); }
 function render() {
   applyText(); fillSelects();
   document.querySelectorAll("[data-method]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.method === S.method));
-  drawMap(); drawSpotlight(); drawInspector(); drawScatter(); drawCurve(); drawXtab(); drawTable();
+  Object.keys(PANELS).forEach((tab) => stale.add(tab));
+  drawOpen();
   writeHash();
 }
 function keepFocus(fn) {
@@ -1224,7 +1229,7 @@ function updateSelection() {
     node.classList.toggle("sel", active);
     node.setAttribute("r", active ? 8 : 6);
   });
-  scatterLabel();
+  scatterLabel?.();
   drawSpotlight();
   drawInspector();
   writeHash();
@@ -1245,6 +1250,7 @@ function setK(k) { keepFocus(() => { S.k = k; render(); }); }
 function setTab(name) {
   S.tab = name;
   document.querySelectorAll('[role="tab"]').forEach((b) => { const on = b.id === "t-" + name; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $("#" + b.getAttribute("aria-controls")).hidden = !on; });
+  drawOpen();
   if (name === "map") {
     if (S.sel !== null) focusProvince(S.sel);
     else resetMapView(true);

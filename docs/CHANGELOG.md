@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-18: Keep map focus and update only province selection details](#2026-12-18-keep-map-focus-and-update-only-province-selection-details)
+- [2026-12-29: Draw a tab only when it is open](#2026-12-29-draw-a-tab-only-when-it-is-open)
+- [`e2d0595` (2026-12-18): Keep map focus and update only province selection details](#e2d0595-2026-12-18-keep-map-focus-and-update-only-province-selection-details)
 - [`11078b2` (2026-12-16): Manage files location](#11078b2-2026-12-16-manage-files-location)
 - [`6360b15` (2026-12-14): Add MIT License](#6360b15-2026-12-14-add-mit-license)
 - [`170ee2c` (2026-12-13): Remove unused CSS rules and variables from the dashboard](#170ee2c-2026-12-13-remove-unused-css-rules-and-variables-from-the-dashboard)
@@ -24,7 +25,23 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-18: Keep map focus and update only province selection details
+## 2026-12-29: Draw a tab only when it is open
+
+Changing the number of clusters, the method, the language or the theme redrew all four tabs, although only one is visible.
+
+### What changed
+
+- **Tabs (`dashboard/index.html`):** only the open tab is redrawn. The others are drawn once when they are opened, with the latest choices.
+
+### Changed files (3)
+
+- `M` `dashboard/index.html` — mark hidden tabs and draw them on opening
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+
+---
+
+## `e2d0595` (2026-12-18): Keep map focus and update only province selection details
 
 Selecting a province preserves keyboard focus on its path. The selection updates the map, scatterplot and table without rebuilding all controls.
 
