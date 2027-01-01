@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-29: Draw a tab only when it is open](#2026-12-29-draw-a-tab-only-when-it-is-open)
+- [2027-01-01: Check the site before it is published](#2027-01-01-check-the-site-before-it-is-published)
+- [`29f4ce4` (2026-12-29): Draw a tab only when it is open](#29f4ce4-2026-12-29-draw-a-tab-only-when-it-is-open)
 - [`e2d0595` (2026-12-18): Keep map focus and update only province selection details](#e2d0595-2026-12-18-keep-map-focus-and-update-only-province-selection-details)
 - [`11078b2` (2026-12-16): Manage files location](#11078b2-2026-12-16-manage-files-location)
 - [`6360b15` (2026-12-14): Add MIT License](#6360b15-2026-12-14-add-mit-license)
@@ -25,7 +26,27 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-29: Draw a tab only when it is open
+## 2027-01-01: Check the site before it is published
+
+GitHub now opens the site before publishing it. When something is broken, the publish step does not run and the live site stays as it was.
+
+### What changed
+
+- **Site check (`tests/check_site.py`):** opens the pages at desktop and phone width and clicks every tab. It stops on script errors, missing files, dead links inside the site, empty pages and sideways scrolling.
+- **Workflow (`.github/workflows/pages.yml`):** publishing waits for the checks. Pull requests are checked and not published.
+
+### Changed files (6)
+
+- `A` `.github/workflows/pages.yml` — run the checks, then publish
+- `M` `README.md` — list the site check
+- `M` `docs/CHANGELOG.id.md` — this entry, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+- `M` `docs/README.id.md` — list the site check
+- `A` `tests/check_site.py` — open pages and tabs in Chrome and report what is broken
+
+---
+
+## `29f4ce4` (2026-12-29): Draw a tab only when it is open
 
 Changing the number of clusters, the method, the language or the theme redrew all four tabs, although only one is visible.
 

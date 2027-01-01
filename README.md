@@ -125,6 +125,7 @@ Each run writes tables and figures to `output/` (not tracked), the two maps to `
 | [`data/`](data) | Input data, province boundaries, and the generated dashboard data |
 | [`maps/`](maps) | K-Means and Ward.D2 maps for `k = 2` (English `map_*`, Indonesian `peta_*`) |
 | [`tests/check_data.py`](tests/check_data.py) | Consistency check for the data and the dashboard |
+| [`tests/check_site.py`](tests/check_site.py) | Opens every page and tab in Chrome; runs before each deploy |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) ([Bahasa Indonesia](docs/CHANGELOG.id.md)) | Commit-by-commit change history |
 | [`LICENSE`](LICENSE) | MIT License for the code |
 

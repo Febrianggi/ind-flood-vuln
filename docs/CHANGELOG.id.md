@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-29: Gambar tab hanya saat dibuka](#2026-12-29-gambar-tab-hanya-saat-dibuka)
+- [2027-01-01: Periksa situs sebelum diterbitkan](#2027-01-01-periksa-situs-sebelum-diterbitkan)
+- [`29f4ce4` (2026-12-29): Gambar tab hanya saat dibuka](#29f4ce4-2026-12-29-gambar-tab-hanya-saat-dibuka)
 - [`e2d0595` (2026-12-18): Pertahankan fokus peta dan perbarui rincian pilihan provinsi](#e2d0595-2026-12-18-pertahankan-fokus-peta-dan-perbarui-rincian-pilihan-provinsi)
 - [`11078b2` (2026-12-16): Merapikan lokasi berkas](#11078b2-2026-12-16-merapikan-lokasi-berkas)
 - [`6360b15` (2026-12-14): Menambahkan Lisensi MIT](#6360b15-2026-12-14-menambahkan-lisensi-mit)
@@ -25,7 +26,27 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-29: Gambar tab hanya saat dibuka
+## 2027-01-01: Periksa situs sebelum diterbitkan
+
+GitHub kini membuka situs sebelum menerbitkannya. Bila ada yang rusak, langkah penerbitan tidak berjalan dan situs yang tayang tetap seperti semula.
+
+### Ringkasan perubahan
+
+- **Pemeriksaan situs (`tests/check_site.py`):** membuka halaman pada lebar desktop dan ponsel lalu mengeklik setiap tab. Pemeriksaan berhenti bila ada galat skrip, berkas hilang, tautan mati di dalam situs, halaman kosong, atau halaman yang bergeser ke samping.
+- **Alur kerja (`.github/workflows/pages.yml`):** penerbitan menunggu pemeriksaan. Pull request diperiksa dan tidak diterbitkan.
+
+### Berkas berubah (6)
+
+- `A` `.github/workflows/pages.yml` — menjalankan pemeriksaan, lalu menerbitkan situs
+- `M` `README.md` — mencantumkan pemeriksaan situs
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/README.id.md` — mencantumkan pemeriksaan situs
+- `A` `tests/check_site.py` — membuka halaman dan tab di Chrome lalu melaporkan yang rusak
+
+---
+
+## `29f4ce4` (2026-12-29): Gambar tab hanya saat dibuka
 
 Mengubah jumlah cluster, metode, bahasa, atau tema menggambar ulang keempat tab, padahal hanya satu yang terlihat.
 

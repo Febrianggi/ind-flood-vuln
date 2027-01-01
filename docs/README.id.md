@@ -125,6 +125,7 @@ Setiap kali dijalankan, tabel dan gambar ditulis ke `output/` (tidak dilacak git
 | [`data/`](../data) | Data masukan, batas provinsi, dan data dasbor hasil analisis |
 | [`maps/`](../maps) | Peta K-Means dan Ward.D2 untuk `k = 2` (Indonesia `peta_*`, Inggris `map_*`) |
 | [`tests/check_data.py`](../tests/check_data.py) | Pemeriksaan konsistensi data dan dasbor |
+| [`tests/check_site.py`](../tests/check_site.py) | Membuka tiap halaman dan tab di Chrome; berjalan sebelum tiap deploy |
 | [`docs/CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
 | [`LICENSE`](../LICENSE) | Lisensi MIT untuk kode |
 
