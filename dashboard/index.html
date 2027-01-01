@@ -319,7 +319,7 @@ main { padding-bottom: 32px; }
 table.kv { width: 100%; border-collapse: collapse; font-size: .9rem; }
 table.kv td { padding: 6px 0; border-bottom: 1px solid var(--line); font-weight: 500; }
 table.kv td:nth-child(2) { text-align: right; font-weight: 700; }
-table.kv td:nth-child(3) { text-align: right; color: var(--muted); width: 4.5rem; font-size: .82rem; font-weight: 600; }
+table.kv td:nth-child(3) { text-align: right; color: var(--muted); width: 4.5rem; padding-left: 12px; white-space: nowrap; font-size: .82rem; font-weight: 600; }
 .zprof { margin-top: 14px; }
 .zprof svg { width: 100%; display: block; }
 .empty { color: var(--muted); font-weight: 500; }
@@ -357,8 +357,11 @@ main:has(> #state:not([hidden])) { min-height: 100vh; }
 .state.err { color: var(--text); font-weight: 700; }
 footer { padding: 12px 0 40px; color: var(--muted); font-size: .88rem; }
 /* the footer sits straight on the photo, with no window under it, so its glass is denser */
-footer .wrap { padding-top: 6px; padding-bottom: 6px; border-radius: 24px; background: var(--foot-glass); }
-footer p { max-width: 80ch; }
+/* as wide as the window above it */
+footer .wrap { width: calc(100% - 40px); max-width: 1200px; padding-top: 6px; padding-bottom: 6px; border-radius: 24px; background: var(--foot-glass); }
+@media (min-width: 821px) { footer p { text-align: justify; } }
+@media (min-width: 1240px) { footer .wrap { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; } }
+@media (max-width: 520px) { footer .wrap { width: calc(100% - 16px); } }
 
 @media (max-width: 960px) {
   .grid-map, .grid-2 { grid-template-columns: 1fr; }
@@ -571,8 +574,8 @@ footer p { max-width: 80ch; }
 <footer>
   <div class="wrap">
     <p data-t="foot1"></p>
-    <p><span data-t="foot2"></span> <a href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces" data-t="geoLink"></a> (CC BY 4.0). <span data-t="footPhotos"></span></p>
-    <p><a href="https://github.com/Febrianggi/ind-flood-vuln" data-t="repoLink"></a></p>
+    <div><p><span data-t="foot2"></span> <a href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces" data-t="geoLink"></a> (CC BY 4.0). <span data-t="footPhotos"></span></p>
+    <p><a href="https://github.com/Febrianggi/ind-flood-vuln" data-t="repoLink"></a></p></div>
   </div>
 </footer>
 
@@ -1047,13 +1050,15 @@ function drawScatter() {
     const h = hull(pts);
     if (h.length >= 3) el("polygon", { points: h.map((q) => q.slice(0, 2).join(",")).join(" "), fill: levelColor(l, S.k), "fill-opacity": .14, stroke: levelColor(l, S.k), "stroke-opacity": .6 }, svg);
   }
+  const arrowLabels = [];
   if ($("#arrows").checked) {
     const sc = 2.6;
     D.loadings.forEach((r) => {
       const x2 = X(r.PC1 * sc), y2 = Y(r.PC2 * sc);
+      // A label goes below its arrow tip, unless another tip is just below it.
+      const above = r.PC2 > 0 || D.loadings.some((o) => o.PC1 * r.PC1 > 0 && Y(o.PC2 * sc) > y2 && Y(o.PC2 * sc) < y2 + 20);
       el("line", { x1: X(0), y1: Y(0), x2, y2, stroke: css("--accent"), "stroke-width": 2, "marker-end": "url(#arr)" }, svg);
-      const tx = el("text", { x: x2 + (r.PC1 < 0 ? -4 : 4), y: y2 + (r.PC2 < 0 ? 14 : -6), "text-anchor": r.PC1 < 0 ? "end" : "start", fill: css("--accent"), "font-size": 12, "font-weight": 700 }, svg);
-      tx.textContent = t().v[LOADKEY[r.Variabel]][0];
+      arrowLabels.push({ x: x2 + (r.PC1 < 0 ? -4 : 4), y: y2 + (above ? -6 : 14), end: r.PC1 < 0, text: t().v[LOADKEY[r.Variabel]][0] });
     });
     const defs = el("defs", {}, svg), mk = el("marker", { id: "arr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, defs);
     el("path", { d: "M0,0L10,5L0,10Z", fill: css("--accent") }, mk);
@@ -1070,6 +1075,13 @@ function drawScatter() {
     const tt = el("title", {}, c); tt.textContent = `${p.name} (${levelName(labelOf(i), S.k)})`;
     c.addEventListener("click", () => select(i));
     c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(i); } });
+  });
+  // Drawn after the points, so no point covers a label, and pulled back inside the right edge.
+  arrowLabels.forEach((a) => {
+    const tx = el("text", { x: a.x, y: a.y, "text-anchor": a.end ? "end" : "start", fill: css("--accent"), stroke: css("--bg"), "stroke-width": 3, "stroke-linejoin": "round", "paint-order": "stroke", "pointer-events": "none", "font-size": 12, "font-weight": 700 }, svg);
+    tx.textContent = a.text;
+    const over = a.x + tx.getComputedTextLength() - (W - 4);
+    if (!a.end && over > 0) tx.setAttribute("x", a.x - over);
   });
   scatterLabel();
   legendLevels("#legend2");

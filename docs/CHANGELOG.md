@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2027-01-01: Check the site before it is published](#2027-01-01-check-the-site-before-it-is-published)
+- [2027-01-01: Fill the source box and repair two labels](#2027-01-01-fill-the-source-box-and-repair-two-labels)
+- [`952c5d6` (2027-01-01): Check the site before it is published](#952c5d6-2027-01-01-check-the-site-before-it-is-published)
 - [`29f4ce4` (2026-12-29): Draw a tab only when it is open](#29f4ce4-2026-12-29-draw-a-tab-only-when-it-is-open)
 - [`e2d0595` (2026-12-18): Keep map focus and update only province selection details](#e2d0595-2026-12-18-keep-map-focus-and-update-only-province-selection-details)
 - [`11078b2` (2026-12-16): Manage files location](#11078b2-2026-12-16-manage-files-location)
@@ -26,7 +27,24 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2027-01-01: Check the site before it is published
+## 2027-01-01: Fill the source box and repair two labels
+
+The text in the box with the data sources stopped at 80 characters, so the right half of the box stayed empty. Two labels in the other tabs were hard to read.
+
+### What changed
+
+- **Source box (`dashboard/index.html`):** the data sources stand on the left, the map and photo credits and the repository link on the right, with justified text. Below 1240 px they stay in one column, and on phones the text is left-aligned.
+- **Width (`dashboard/index.html`):** the box is now as wide as the window above it.
+- **Arrow labels (`dashboard/index.html`):** in the PCA space tab, "People affected" is no longer cut off or close to "Damaged houses", and points no longer cover the labels.
+- **Cluster stability (`dashboard/index.html`):** in the Choosing k tab, there is now space between the value and its rating, as in "0.612 intermediate".
+
+### Changed files (3)
+
+- `M` `dashboard/index.html` — source box, arrow labels and stability table
+- `M` `docs/CHANGELOG.md` — this entry and the hash of the previous one
+- `M` `docs/CHANGELOG.id.md` — the same in Indonesian
+
+## `952c5d6` (2027-01-01): Check the site before it is published
 
 GitHub now opens the site before publishing it. When something is broken, the publish step does not run and the live site stays as it was.
 

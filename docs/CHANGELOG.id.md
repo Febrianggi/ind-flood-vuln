@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2027-01-01: Periksa situs sebelum diterbitkan](#2027-01-01-periksa-situs-sebelum-diterbitkan)
+- [2027-01-01: Isi kotak sumber dan perbaiki dua label](#2027-01-01-isi-kotak-sumber-dan-perbaiki-dua-label)
+- [`952c5d6` (2027-01-01): Periksa situs sebelum diterbitkan](#952c5d6-2027-01-01-periksa-situs-sebelum-diterbitkan)
 - [`29f4ce4` (2026-12-29): Gambar tab hanya saat dibuka](#29f4ce4-2026-12-29-gambar-tab-hanya-saat-dibuka)
 - [`e2d0595` (2026-12-18): Pertahankan fokus peta dan perbarui rincian pilihan provinsi](#e2d0595-2026-12-18-pertahankan-fokus-peta-dan-perbarui-rincian-pilihan-provinsi)
 - [`11078b2` (2026-12-16): Merapikan lokasi berkas](#11078b2-2026-12-16-merapikan-lokasi-berkas)
@@ -26,7 +27,24 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2027-01-01: Periksa situs sebelum diterbitkan
+## 2027-01-01: Isi kotak sumber dan perbaiki dua label
+
+Teks di kotak sumber data berhenti di 80 karakter, sehingga separuh kanan kotak kosong. Dua label di tab lain juga sulit dibaca.
+
+### Ringkasan perubahan
+
+- **Kotak sumber (`dashboard/index.html`):** sumber data ada di kiri, kredit peta dan foto serta tautan repositori di kanan, dengan teks rata kanan kiri. Di bawah 1240 px tetap satu kolom, dan di ponsel teksnya rata kiri.
+- **Lebar (`dashboard/index.html`):** kotaknya kini selebar jendela di atasnya.
+- **Label panah (`dashboard/index.html`):** di tab Ruang PCA, label korban terdampak tidak lagi terpotong atau berdempetan dengan label rumah rusak, dan titik tidak lagi menutupi label.
+- **Stabilitas klaster (`dashboard/index.html`):** di tab Memilih k, kini ada jarak antara angka dan keterangannya, seperti "0,612 menengah".
+
+### Berkas berubah (3)
+
+- `M` `dashboard/index.html` — kotak sumber, label panah, dan tabel stabilitas
+- `M` `docs/CHANGELOG.md` — catatan yang sama dalam bahasa Inggris
+- `M` `docs/CHANGELOG.id.md` — catatan ini dan hash catatan sebelumnya
+
+## `952c5d6` (2027-01-01): Periksa situs sebelum diterbitkan
 
 GitHub kini membuka situs sebelum menerbitkannya. Bila ada yang rusak, langkah penerbitan tidak berjalan dan situs yang tayang tetap seperti semula.
 
