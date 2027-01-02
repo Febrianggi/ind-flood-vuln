@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2027-01-01: Isi kotak sumber dan perbaiki dua label](#2027-01-01-isi-kotak-sumber-dan-perbaiki-dua-label)
+- [2027-01-02: Sembunyikan scrollbar abu-abu](#2027-01-02-sembunyikan-scrollbar-abu-abu)
+- [`32c49c1` (2027-01-01): Isi kotak sumber dan perbaiki dua label](#32c49c1-2027-01-01-isi-kotak-sumber-dan-perbaiki-dua-label)
 - [`952c5d6` (2027-01-01): Periksa situs sebelum diterbitkan](#952c5d6-2027-01-01-periksa-situs-sebelum-diterbitkan)
 - [`29f4ce4` (2026-12-29): Gambar tab hanya saat dibuka](#29f4ce4-2026-12-29-gambar-tab-hanya-saat-dibuka)
 - [`e2d0595` (2026-12-18): Pertahankan fokus peta dan perbarui rincian pilihan provinsi](#e2d0595-2026-12-18-pertahankan-fokus-peta-dan-perbarui-rincian-pilihan-provinsi)
@@ -27,7 +28,24 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2027-01-01: Isi kotak sumber dan perbaiki dua label
+## 2027-01-02: Sembunyikan scrollbar abu-abu
+
+Scrollbar abu-abu di tepi kanan halaman sudah tidak tampil. Halaman tetap bisa digulir dengan roda mouse, sentuhan, dan keyboard.
+
+### Ringkasan perubahan
+
+- **Halaman dan panel (`dashboard/index.html`):** scrollbar halaman dan semua panel yang bergulir naik turun disembunyikan.
+- **Tabel lebar (`dashboard/index.html`):** bagian yang bergulir ke samping tetap punya garis tipis tanpa panah, supaya pengguna mouse tahu masih ada isi lain.
+
+### Berkas berubah (3)
+
+- `M` `dashboard/index.html` — menyembunyikan scrollbar
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash entri sebelumnya
+
+---
+
+## `32c49c1` (2027-01-01): Isi kotak sumber dan perbaiki dua label
 
 Teks di kotak sumber data berhenti di 80 karakter, sehingga separuh kanan kotak kosong. Dua label di tab lain juga sulit dibaca.
 

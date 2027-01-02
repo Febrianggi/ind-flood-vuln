@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2027-01-01: Fill the source box and repair two labels](#2027-01-01-fill-the-source-box-and-repair-two-labels)
+- [2027-01-02: Hide the grey scrollbar](#2027-01-02-hide-the-grey-scrollbar)
+- [`32c49c1` (2027-01-01): Fill the source box and repair two labels](#32c49c1-2027-01-01-fill-the-source-box-and-repair-two-labels)
 - [`952c5d6` (2027-01-01): Check the site before it is published](#952c5d6-2027-01-01-check-the-site-before-it-is-published)
 - [`29f4ce4` (2026-12-29): Draw a tab only when it is open](#29f4ce4-2026-12-29-draw-a-tab-only-when-it-is-open)
 - [`e2d0595` (2026-12-18): Keep map focus and update only province selection details](#e2d0595-2026-12-18-keep-map-focus-and-update-only-province-selection-details)
@@ -27,7 +28,24 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2027-01-01: Fill the source box and repair two labels
+## 2027-01-02: Hide the grey scrollbar
+
+The grey scrollbar at the right edge of the page is gone. Pages still scroll with the mouse wheel, touch and the keyboard.
+
+### What changed
+
+- **Page and panels (`dashboard/index.html`):** the scrollbar of the page and of every panel that scrolls up and down is hidden.
+- **Wide tables (`dashboard/index.html`):** areas that scroll sideways keep a thin bar without arrows, so a mouse user can see that there is more.
+
+### Changed files (3)
+
+- `M` `dashboard/index.html` — hides the scrollbars
+- `M` `docs/CHANGELOG.id.md` — this entry, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+
+---
+
+## `32c49c1` (2027-01-01): Fill the source box and repair two labels
 
 The text in the box with the data sources stopped at 80 characters, so the right half of the box stayed empty. Two labels in the other tabs were hard to read.
 

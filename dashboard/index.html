@@ -58,6 +58,13 @@
 .card, .tablewrap, .controls-bar {
   background: var(--glass); border: 1px solid var(--glass-rim); box-shadow: var(--shadow);
 }
+/* No grey side bar: pages still scroll by wheel, touch and keys. Only areas that scroll sideways keep a thin bar. */
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; } }
+html { scrollbar-width: none; }
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 0; height: 6px; }
+  ::-webkit-scrollbar-thumb { border-radius: 3px; background: rgb(128 128 128 / .5); }
+}
 * { box-sizing: border-box; }
 /* Custom cursor (SVG data URI, falls back to the system cursor). Touch screens never show it. */
 :root { --cur: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M3 2l16 9.5-7 1.4L8.6 19.5z%22 fill=%22%23fff%22 stroke=%22%2314233A%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14.5 21.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0M14.5 25.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14.5 21.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0M14.5 25.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0%22 fill=%22none%22 stroke=%22%232F6DB5%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 3 2, auto; --cur-pointer: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M3 2l16 9.5-7 1.4L8.6 19.5z%22 fill=%22%2314233A%22 stroke=%22%23fff%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14.5 21.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0M14.5 25.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14.5 21.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0M14.5 25.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0%22 fill=%22none%22 stroke=%22%23C25A0D%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 3 2, pointer; }
